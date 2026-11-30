@@ -31,10 +31,12 @@ class StockfishEngine:
         """
         Compute engine signature by streaming SHA-256 over entire binary file
         plus any NNUE network files referenced or present in directory.
+        Includes filenames, file sizes, and full contents with distinct boundaries.
         """
         hasher = hashlib.sha256()
         bin_p = Path(binary_path)
         if bin_p.exists() and bin_p.is_file():
+            hasher.update(f"bin:{bin_p.name}:{bin_p.stat().st_size}:".encode("utf-8"))
             with open(bin_p, "rb") as f:
                 while chunk := f.read(65536):
                     hasher.update(chunk)
@@ -48,9 +50,12 @@ class StockfishEngine:
         if bin_p.parent.exists():
             for nnue_path in sorted(bin_p.parent.glob("*.nnue")):
                 nnue_found = True
+                file_size = nnue_path.stat().st_size
+                nnue_hasher.update(f"file:{nnue_path.name}:{file_size}:".encode("utf-8"))
                 with open(nnue_path, "rb") as f:
                     while chunk := f.read(65536):
                         nnue_hasher.update(chunk)
+                nnue_hasher.update(b":endfile:")
         nnue_hash = nnue_hasher.hexdigest()[:16] if nnue_found else "embedded_nnue"
 
         return f"Stockfish_18_{bin_hash}_{nnue_hash}"

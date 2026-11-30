@@ -107,5 +107,47 @@ class TestChessBrilliantV2(unittest.TestCase):
         is_cand, reason = is_candidate_sacrifice(board, move)
         self.assertFalse(is_cand, f"Moving already hanging rook was falsely flagged: {reason}")
 
+    def test_material_concession_en_passant(self):
+        # White plays e5xf6 e.p. capturing pawn. Leaves rook on a1 safe or checks exposure.
+        fen = "rnbqkbnr/ppppp1p1/8/4Pp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3"
+        board = chess.Board(fen)
+        move = chess.Move.from_uci("e5f6")
+        self.assertTrue(board.is_en_passant(move))
+        res = self.classifier.verify_candidate(self.engine, fen, "e5f6")
+        # En passant pawn capture is an equal pawn trade / standard capture, not a concession
+        self.assertFalse(res["is_material_concession"], "Standard en passant capture must not be flagged as concession")
+
+    def test_material_concession_queen_capture_offering_rook(self):
+        # White captures Black Queen on d8 (Qxd8+), while White rook on c1 is en prise to Black bishop on a3
+        # Capturing Queen (+900) while offering Rook (+500) -> Net +400 for White -> NOT a concession
+        fen = "r2qkb1r/pp3ppp/8/8/8/b7/PP3PPP/2RQK2R w Kkq - 0 12"
+        board = chess.Board(fen)
+        move = chess.Move.from_uci("d1d8")
+        self.assertTrue(move in board.legal_moves)
+        res = self.classifier.verify_candidate(self.engine, fen, "d1d8")
+        self.assertFalse(res["is_material_concession"], "Queen capture offering rook must not be a material concession")
+
+    def test_material_concession_exchange_sacrifice(self):
+        # White sacrifices Rook for Knight on c6 (Rxc6): direct SEE = 320 - 500 = -180 cp
+        # Genuine exchange sacrifice concession on open c-file
+        fen_exc = "r1bqk2r/pp2bppp/2n1pn2/8/8/4PN2/PP2BPPP/2RQ1RK1 w kq - 0 1"
+        res = self.classifier.verify_candidate(self.engine, fen_exc, "c1c6")
+        self.assertTrue(res["is_material_concession"], "Rook for minor piece exchange sacrifice must be a material concession")
+
+    def test_material_concession_promotion_underpromotion(self):
+        # White promotes e7-e8=R instead of Queen, with no capture on square covered by d8 rook.
+        # Direct SEE of promotion to rook on empty square guarded by enemy rook
+        fen = "3r2k1/4P3/8/8/8/8/8/6K1 w - - 0 1"
+        res = self.classifier.verify_candidate(self.engine, fen, "e7e8r")
+        # Lands on square attacked by d8 rook without defense -> genuine sacrifice
+        self.assertTrue(res["is_material_concession"], "Promoting into immediate capture is a material concession")
+
+    def test_material_concession_multiple_pieces_en_prise(self):
+        # Move leaves both Bishop and Knight attacked. Net material offered must count highest en prise piece.
+        fen = "4r1k1/ppp2ppp/8/8/8/8/PPP1BPPP/1K6 w - - 0 1"
+        board = chess.Board(fen)
+        res = self.classifier.verify_candidate(self.engine, fen, "b2b3")
+        self.assertTrue(res["is_material_concession"], "Leaving hanging bishop without capturing must flag concession")
+
 if __name__ == "__main__":
     unittest.main()

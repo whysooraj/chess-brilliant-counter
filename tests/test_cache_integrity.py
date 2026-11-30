@@ -108,16 +108,37 @@ class TestEngineCacheIntegrity(unittest.TestCase):
             tmp_bin.write_bytes(b"A" * 70000)
             v1 = StockfishEngine._compute_engine_version(str(tmp_bin))
 
-            # Modify last byte only (at offset > 65536)
+            # 1. Modify last byte only (at offset > 65536)
             tmp_bin.write_bytes((b"A" * 69999) + b"B")
             v2 = StockfishEngine._compute_engine_version(str(tmp_bin))
             self.assertNotEqual(v1, v2, "Modifying byte after first 64KB must change engine version signature")
 
-            # Add an external NNUE file
-            nnue_file = Path(tmpdir) / "test.nnue"
-            nnue_file.write_bytes(b"NNUE_DATA_1")
+            # 2. Add an external NNUE file
+            nnue1 = Path(tmpdir) / "net_a.nnue"
+            nnue1.write_bytes(b"NNUE_A_DATA_V1")
             v3 = StockfishEngine._compute_engine_version(str(tmp_bin))
-            self.assertNotEqual(v2, v3, "Adding or changing NNUE file must change engine version signature")
+            self.assertNotEqual(v2, v3, "Adding NNUE file must change engine version signature")
+
+            # 3. Modify an existing NNUE file in-place (same length, different byte)
+            nnue1.write_bytes(b"NNUE_A_DATA_V2")
+            v4 = StockfishEngine._compute_engine_version(str(tmp_bin))
+            self.assertNotEqual(v3, v4, "Modifying existing NNUE file must change engine version signature")
+
+            # 4. Multiple NNUE files
+            nnue2 = Path(tmpdir) / "net_b.nnue"
+            nnue2.write_bytes(b"NNUE_B_DATA")
+            v5 = StockfishEngine._compute_engine_version(str(tmp_bin))
+            self.assertNotEqual(v4, v5, "Adding multiple NNUE files must change engine version signature")
+
+            # 5. File replacement / renaming preserving total directory size
+            # e.g., net_a: 14 bytes, net_b: 11 bytes (total 25)
+            # swap data or rename so sizes sum to 25 bytes
+            nnue1.unlink()
+            nnue2.unlink()
+            (Path(tmpdir) / "net_c.nnue").write_bytes(b"NNUE_B_DATA") # 11 bytes
+            (Path(tmpdir) / "net_d.nnue").write_bytes(b"NNUE_A_DATA_V2") # 14 bytes
+            v6 = StockfishEngine._compute_engine_version(str(tmp_bin))
+            self.assertNotEqual(v5, v6, "File boundary / filename changes preserving directory size must change signature")
 
 if __name__ == "__main__":
     unittest.main()
