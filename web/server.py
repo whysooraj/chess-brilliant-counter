@@ -13,9 +13,12 @@ from src.db import Database
 from src.parser import parse_game
 from src.engine import StockfishEngine
 
+from fastapi.staticfiles import StaticFiles
+
 app = FastAPI(title="Chess.com Brilliant Counter Web")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "web" / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "web" / "templates"))
 
 # In-memory job tracker for real-time progress
@@ -155,7 +158,7 @@ def run_analysis_worker(job_id: str, username: str, mode: str):
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="index.html", context={})
 
 @app.post("/api/analyze")
 def start_analysis(req: AnalysisRequest, background_tasks: BackgroundTasks):
