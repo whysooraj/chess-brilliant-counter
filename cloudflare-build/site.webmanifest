@@ -1,0 +1,21 @@
+{
+  "name": "brilliant.fun · Chess.com Brilliant Move Counter",
+  "short_name": "BrilliantCounter",
+  "description": "Stockfish 18 NNUE verification engine for authentic Chess.com sacrifices",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF5",
+  "theme_color": "#FF5E36",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
