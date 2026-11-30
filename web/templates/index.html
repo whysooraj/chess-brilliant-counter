@@ -3,210 +3,200 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Daily Tactician · Chess.com Brilliant Counter</title>
-  <!-- Google Fonts for Newsprint: Zilla Slab, Spectral, Libre Franklin -->
+  <title>Chess.com Brilliant Counter · Pop Edition</title>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=Zilla+Slab:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/newspaper.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/pop.css">
 </head>
 <body>
-  <div class="newspaper-container">
-    <!-- Top Dateline / Bar -->
-    <div class="masthead-top">
-      <span>Vol. LXIV · No. 24,119</span>
-      <span>Stockfish 18 Dual-NNUE Edition</span>
-      <span>Weather: Calm, 64°F · Price: Free</span>
-    </div>
-
-    <div class="rule-thick"></div>
-
-    <!-- Newspaper Masthead -->
-    <header>
-      <h1 class="masthead-title">The Daily Tactician</h1>
-      <p class="masthead-sub">"A rigorous audit of authentic chess sacrifices, shorn of subscription vanity"</p>
+  <div class="app-wrapper">
+    <!-- Header Nav -->
+    <header class="header-nav">
+      <a href="/" class="brand-badge">
+        <div class="logo-sq">!!</div>
+        <span class="brand-name">brilliant.fun</span>
+      </a>
+      <div class="header-meta">
+        <span class="pill-tag">⚡ Stockfish 18 NNUE</span>
+        <span class="pill-tag" style="background: var(--color-yellow-soft); border-color: var(--color-border);">Arch Linux</span>
+      </div>
     </header>
 
-    <div class="rule-double"></div>
+    <!-- Hero Section -->
+    <main>
+      <section class="hero-section">
+        <!-- Hero Text & Search Column -->
+        <div class="hero-content">
+          <div class="kicker-pill">
+            <span>✦</span> 100% UNBIASED CHESS SACRIFICE AUDIT
+          </div>
+          <h1 class="hero-title">
+            Did you actually play a <span class="highlight">brilliant move?</span>
+          </h1>
+          <p class="hero-deck">
+            Stop guessing behind diamond paywalls. We run your entire Chess.com history through genuine Stockfish 18 NNUE to calculate your real, mathematically sound piece sacrifices.
+          </p>
 
-    <!-- Main Broadsheet Columns Layout -->
-    <main class="broadsheet-grid">
-      
-      <!-- Lead Column: The Story & Interactive Wire -->
-      <section class="lead-column">
-        <h2 class="lead-headline">Machine Confirms 7 Historic Sacrifices Across 3,117 Encounters</h2>
-        <p class="deck">Stockfish 18 evaluates over 207,000 recorded plies, separating true tactical deflections from reckless blunders and vanity awards.</p>
-        
-        <div class="byline">
-          <span>By S. Makala</span>
-          <span>Arch Linux Bureau</span>
-          <span>Dispatch #408</span>
-        </div>
-
-        <div class="rule-single"></div>
-
-        <!-- Wire Form: User Input & Action -->
-        <div class="dispatch-box">
-          <div class="dispatch-title">Telegram Your Chess.com Record For Immediate Audit</div>
-          <div class="input-row">
-            <input id="username" type="text" value="whysooraj" placeholder="Player username..." class="news-input" />
-            <select id="mode" class="news-input" style="flex: 0 0 160px;">
-              <option value="quick">Recent Archives</option>
-              <option value="full">Complete History</option>
+          <!-- Chunky Pop Search Widget -->
+          <div class="search-widget">
+            <input id="username" type="text" value="whysooraj" placeholder="Your Chess.com username..." class="search-input" />
+            <select id="mode" class="mode-select">
+              <option value="quick">Quick Scan (Recent Months)</option>
+              <option value="full">Full Lifetime Archive</option>
             </select>
-            <button id="startBtn" onclick="startScan()" class="news-button">Transmit</button>
+            <button id="startBtn" onclick="startScan()" class="btn-pop">Find My Brilliants</button>
           </div>
-          <div id="statusNotice" style="display: none; margin-top: 10px; font-family: var(--font-outlier); font-size: 11px; color: var(--color-accent);">
-            <span id="statusText">COMMENCING TELEGRAPH TRANSFERS...</span>
-            <div style="width: 100%; background: var(--color-rule); height: 4px; margin-top: 4px;">
-              <div id="progressBar" style="width: 0%; background: var(--color-accent); height: 4px; transition: width 0.3s ease;"></div>
-            </div>
-          </div>
-        </div>
 
-        <div class="article-body">
-          <p class="first-letter-drop">F</p>
-          <p>or decades, club players have been led to believe that every flashy bishop sacrifice is a work of genius. Yet commercial platforms frequently conceal the engine truth behind promotional diamond paywalls. The application unveiled today operates with an uncompromising standard: Stockfish 18 running dual neural network architecture (NNUE) directly against official Chess.com archives.</p>
-          <p>Under Pass A, every piece left en-prise, exchange sacrifice, and queen deflection is immediately quarantined. Pass B then subjects each candidate to deep iterative deepening: if the player was already leading by +6.00 centipawns or if accepting the sacrifice refutes the line, the move is ruthlessly discarded.</p>
-        </div>
-
-        <!-- Dispatch Table of Confirmed Brilliants -->
-        <h3 class="sidebar-heading" style="margin-top: 24px;">The Official Gazette of Confirmed Brilliants</h3>
-        <table class="dispatch-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Opponent</th>
-              <th>Color</th>
-              <th>Ply</th>
-              <th>Move</th>
-              <th>Eval</th>
-              <th>Verdict</th>
-            </tr>
-          </thead>
-          <tbody id="dispatchesTbody">
-            <tr>
-              <td>2025.10.14</td>
-              <td>andre7zI</td>
-              <td>White</td>
-              <td>#12</td>
-              <td><strong>axb4</strong></td>
-              <td>+4.87</td>
-              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
-            </tr>
-            <tr>
-              <td>2025.10.12</td>
-              <td>Gov1ndK</td>
-              <td>Black</td>
-              <td>#18</td>
-              <td><strong>Bxc4</strong></td>
-              <td>+M6</td>
-              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
-            </tr>
-            <tr>
-              <td>2025.08.20</td>
-              <td>Loser999lv</td>
-              <td>White</td>
-              <td>#6</td>
-              <td><strong>Qxf6</strong></td>
-              <td>+3.83</td>
-              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
-            </tr>
-            <tr>
-              <td>2025.08.20</td>
-              <td>Loser999lv</td>
-              <td>White</td>
-              <td>#7</td>
-              <td><strong>Qxf7+</strong></td>
-              <td>+3.91</td>
-              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
-            </tr>
-            <tr>
-              <td>2025.08.20</td>
-              <td>Loser999lv</td>
-              <td>White</td>
-              <td>#14</td>
-              <td><strong>Bxf7+</strong></td>
-              <td>+4.06</td>
-              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- Center Column: Position Examination & Diagram -->
-      <section class="column-rule-left">
-        <h3 class="sidebar-heading">Position in Dispute</h3>
-        <p style="font-size: var(--text-xs); color: var(--color-muted); font-family: var(--font-outlier); margin-bottom: 8px;">EXHIBIT A: WHITE OFFERS QUEEN DEFLECTION</p>
-        
-        <div class="chess-board-mock">
-          <div class="board-grid">
-            <!-- 8x8 printed woodcut style checkerboard -->
-            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
-            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
-            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
-            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
-            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
-            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
-            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
-            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
+          <!-- Feature Bullets -->
+          <div style="display: flex; gap: 24px; font-size: 13px; font-weight: 700; color: var(--color-text-secondary);">
+            <span>✓ Dual-Pass Sacrifice Filter</span>
+            <span>✓ No Subscription Required</span>
+            <span>✓ Instant Verification</span>
           </div>
         </div>
-        <p style="font-size: 11px; font-style: italic; line-height: 1.35; color: var(--color-ink-2); text-align: center;">Figure 1. The Greek gift continuation verified at depth 24.</p>
 
-        <div class="rule-single"></div>
-
-        <h3 class="sidebar-heading" style="margin-top: 16px;">The Mathematical Filter</h3>
-        <div class="article-body" style="font-size: 12px;">
-          <p>To qualify under the Gazette's code, a maneuver must satisfy four conditions:</p>
-          <ol style="padding-left: 16px; margin: 0 0 12px 0;">
-            <li>Piece sacrifice or qualifying exchange concession.</li>
-            <li>Concurrence with the principal engine line within 15 centipawns.</li>
-            <li>No blowout: evaluation prior to the move must not exceed +6.00.</li>
-            <li>Evaluation following the reply must remain soundly advantageous.</li>
-          </ol>
+        <!-- Hero Mascot Stage -->
+        <div class="hero-art-stage">
+          <div class="art-backdrop-circle"></div>
+          <svg class="art-svg-mascot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" width="320" height="360">
+            <!-- Smiling Knight Mascot with Pop Outlines -->
+            <g transform="translate(40, 20)">
+              <!-- Knight Body -->
+              <path d="M 60 300 L 200 300 C 190 220 220 160 240 110 C 255 70 230 20 190 20 C 160 20 140 50 120 90 C 100 130 80 190 100 300 Z" 
+                    fill="#FFFFFF" stroke="#1E232A" stroke-width="10" stroke-linejoin="round" />
+              
+              <!-- Tiny Crown -->
+              <path d="M 160,5 L 175,22 L 190,5 L 205,22 L 220,5 L 215,35 L 165,35 Z" fill="#FF5E36" stroke="#1E232A" stroke-width="5" />
+              
+              <!-- Wink & Friendly Eyes -->
+              <circle cx="185" cy="85" r="7" fill="#1E232A" />
+              <path d="M 150 82 Q 160 92 170 82" stroke="#1E232A" stroke-width="5" fill="none" stroke-linecap="round" />
+              
+              <!-- Rosy Cheek -->
+              <ellipse cx="198" cy="100" rx="9" ry="5" fill="#FFAAA6" opacity="0.8" />
+              
+              <!-- Floating Sparkle Badge (!!) -->
+              <g transform="translate(230, 20)">
+                <rect x="0" y="0" width="44" height="44" rx="14" fill="#3D5AFE" stroke="#1E232A" stroke-width="4" />
+                <text x="12" y="32" font-family="'Fredoka', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">!!</text>
+              </g>
+            </g>
+          </svg>
         </div>
       </section>
 
-      <!-- Right Column: Editorial & Ledger Metrics -->
-      <section class="column-rule-left">
-        <h3 class="sidebar-heading">Ledger of the Week</h3>
-        <p style="font-size: var(--text-xs); color: var(--color-muted); font-family: var(--font-outlier); margin-bottom: 8px;">whysooraj (Player #12450)</p>
-
-        <div style="border: 1px solid var(--color-rule-2); padding: 12px; background: var(--color-paper-2); margin-bottom: 16px;">
-          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; margin-bottom: 6px;">
-            <span>TOTAL GAMES AUDITED:</span>
-            <strong>3,117</strong>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; margin-bottom: 6px;">
-            <span>TOTAL PLIES CHECKED:</span>
-            <strong>207,295</strong>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; margin-bottom: 6px;">
-            <span>CANDIDATES SCREENED:</span>
-            <strong>19,910</strong>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; color: var(--color-accent); font-weight: 700;">
-            <span>VERIFIED BRILLIANTS:</span>
-            <span>7</span>
-          </div>
+      <!-- Live Engine Progress Indicator -->
+      <section id="progressSection" class="progress-container">
+        <div class="progress-header">
+          <span id="statusLabel" style="color: var(--color-blue);">CONNECTING TO ENGINE...</span>
+          <span id="percentLabel">0%</span>
         </div>
-
-        <div class="rule-single"></div>
-
-        <h3 class="sidebar-heading" style="margin-top: 16px;">The Editor's Note</h3>
-        <div class="article-body" style="font-size: 12px;">
-          <p>"Let it be known across every chess room in the republic: a sacrifice that merely hangs a piece in time trouble is not brilliant. A sacrifice that wins an already won game is mere grandstanding. The true brilliant move is born in tension."</p>
-          <p style="font-family: var(--font-outlier); font-size: 10px; text-transform: uppercase; color: var(--color-muted);">— Board of Tactical Review</p>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
         </div>
+        <div id="statusMessage" class="progress-status-text">Fetching Chess.com monthly game archives...</div>
       </section>
 
+      <!-- Results Grid & Showcase -->
+      <section id="resultsSection" class="results-section">
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Games Analyzed</div>
+            <div id="statGames" class="stat-num">3,117</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tactical Candidates</div>
+            <div id="statCandidates" class="stat-num">19,910</div>
+          </div>
+          <div class="stat-card brilliant">
+            <div class="stat-label">Confirmed Brilliants (!!)</div>
+            <div id="statBrilliants" class="stat-num">7</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Borderline Moves</div>
+            <div id="statBorderline" class="stat-num">4</div>
+          </div>
+        </div>
+
+        <!-- Verified Sacrifices Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3 class="table-title">🎉 Confirmed Brilliant Sacrifices</h3>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-text-secondary);">Verified by Stockfish 18</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="moves-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Opponent</th>
+                  <th>Color</th>
+                  <th>Ply</th>
+                  <th>Move</th>
+                  <th>Evaluation</th>
+                  <th>Tactical Continuation</th>
+                </tr>
+              </thead>
+              <tbody id="movesTbody">
+                <tr>
+                  <td>2025.10.14</td>
+                  <td><strong>andre7zI</strong></td>
+                  <td>White</td>
+                  <td>#12</td>
+                  <td><span class="badge-brilliant-pop">axb4 !!</span></td>
+                  <td style="font-weight: 800; color: var(--color-teal);">+4.87</td>
+                  <td style="color: var(--color-text-secondary);">d1g4 e8e7 g4g5 e7d7 f1b5 d7c8 f2f4 ...</td>
+                </tr>
+                <tr>
+                  <td>2025.10.12</td>
+                  <td><strong>Gov1ndK</strong></td>
+                  <td>Black</td>
+                  <td>#18</td>
+                  <td><span class="badge-brilliant-pop">Bxc4 !!</span></td>
+                  <td style="font-weight: 800; color: var(--color-teal);">+M6</td>
+                  <td style="color: var(--color-text-secondary);">c8e6 d8c7 f7e8 c4e6 h8g8 a1d1 b8d7 ...</td>
+                </tr>
+                <tr>
+                  <td>2025.08.20</td>
+                  <td><strong>Loser999lv</strong></td>
+                  <td>White</td>
+                  <td>#6</td>
+                  <td><span class="badge-brilliant-pop">Qxf6 !!</span></td>
+                  <td style="font-weight: 800; color: var(--color-teal);">+3.83</td>
+                  <td style="color: var(--color-text-secondary);">g8e7 e2e4 e8g8 f1b5 f7f5 g1e2 a7a6 ...</td>
+                </tr>
+                <tr>
+                  <td>2025.08.20</td>
+                  <td><strong>Loser999lv</strong></td>
+                  <td>White</td>
+                  <td>#7</td>
+                  <td><span class="badge-brilliant-pop">Qxf7+ !!</span></td>
+                  <td style="font-weight: 800; color: var(--color-teal);">+3.91</td>
+                  <td style="color: var(--color-text-secondary);">g8e7 f3f4 a8b8 b5d3 e8g8 g1f3 f7f6 ...</td>
+                </tr>
+                <tr>
+                  <td>2025.08.20</td>
+                  <td><strong>Loser999lv</strong></td>
+                  <td>White</td>
+                  <td>#14</td>
+                  <td><span class="badge-brilliant-pop">Bxf7+ !!</span></td>
+                  <td style="font-weight: 800; color: var(--color-teal);">+4.06</td>
+                  <td style="color: var(--color-text-secondary);">b8b2 e1g1 d7e5 c4a6 f8b8 c1a1 b8b6 ...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Broadsheet Imprint Footer -->
-    <footer class="imprint">
-      <div>Published in Arch Linux · Stockfish 18 AVX2 NNUE · Pure Standard Library & Local Engine</div>
-      <div>Designed with Hallmark Newsprint · No Commercial Sponsorship</div>
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div>Stockfish 18 Dual-NNUE Engine · Built for Arch Linux</div>
+      <div>brilliant.fun · Zero paywalls, honest chess analysis</div>
     </footer>
   </div>
 
@@ -216,17 +206,22 @@
     async function startScan() {
       const username = document.getElementById("username").value.trim();
       const mode = document.getElementById("mode").value;
-      if (!username) return alert("Please specify player name");
+      if (!username) return alert("Please enter your Chess.com username");
 
       const btn = document.getElementById("startBtn");
-      const notice = document.getElementById("statusNotice");
-      const statusText = document.getElementById("statusText");
+      const progressSection = document.getElementById("progressSection");
+      const resultsSection = document.getElementById("resultsSection");
+      const statusLabel = document.getElementById("statusLabel");
+      const statusMessage = document.getElementById("statusMessage");
       const progressBar = document.getElementById("progressBar");
+      const percentLabel = document.getElementById("percentLabel");
 
       btn.disabled = true;
-      notice.style.display = "block";
-      statusText.innerText = "TRANSMITTING TELEGRAPH REQUEST...";
+      btn.innerText = "Auditing...";
+      progressSection.style.display = "block";
+      resultsSection.style.display = "none";
       progressBar.style.width = "10%";
+      percentLabel.innerText = "10%";
 
       try {
         const res = await fetch("/api/analyze", {
@@ -240,31 +235,48 @@
         pollInterval = setInterval(async () => {
           const sRes = await fetch(`/api/status/${jobId}`);
           const job = await sRes.json();
-          statusText.innerText = `STATUS: ${job.status.toUpperCase()} — ${job.message || ''}`;
-          progressBar.style.width = `${job.progress || 20}%`;
+          
+          statusLabel.innerText = job.status.toUpperCase();
+          statusMessage.innerText = job.message || "Calculating...";
+          const pct = job.progress || 15;
+          progressBar.style.width = `${pct}%`;
+          percentLabel.innerText = `${pct}%`;
 
           if (job.status === "completed") {
             clearInterval(pollInterval);
             btn.disabled = false;
-            statusText.innerText = "AUDIT COMPLETE. GAZETTE UPDATED.";
+            btn.innerText = "Find My Brilliants";
             progressBar.style.width = "100%";
+            percentLabel.innerText = "100%";
+            progressSection.style.display = "none";
             renderResults(job);
           } else if (job.status === "failed") {
             clearInterval(pollInterval);
             btn.disabled = false;
-            statusText.innerText = `ERROR: ${job.error}`;
+            btn.innerText = "Find My Brilliants";
+            alert("Analysis failed: " + job.error);
           }
         }, 1200);
 
       } catch (e) {
         btn.disabled = false;
-        alert("Transmission error: " + e);
+        btn.innerText = "Find My Brilliants";
+        alert("Connection error: " + e);
       }
     }
 
     function renderResults(job) {
+      const resultsSection = document.getElementById("resultsSection");
+      resultsSection.style.display = "block";
+
+      document.getElementById("statGames").innerText = job.total_games || 0;
+      document.getElementById("statCandidates").innerText = job.total_candidates || 0;
+      document.getElementById("statBrilliants").innerText = job.confirmed_brilliants || 0;
+      document.getElementById("statBorderline").innerText = job.borderline_candidates || 0;
+
       if (!job.results || job.results.length === 0) return;
-      const tbody = document.getElementById("dispatchesTbody");
+
+      const tbody = document.getElementById("movesTbody");
       tbody.innerHTML = "";
       job.results.forEach(m => {
         const tr = document.createElement("tr");
@@ -272,15 +284,18 @@
         tr.innerHTML = `
           <td>${(m.date || '').slice(0, 10)}</td>
           <td><strong>${m.opponent_username || 'Opponent'}</strong></td>
-          <td>${m.color}</td>
+          <td style="text-transform: capitalize;">${m.color}</td>
           <td>#${m.move_number}</td>
-          <td><strong>${m.move_san}</strong></td>
-          <td>${evalStr}</td>
-          <td><span class="badge-brilliant">CONFIRMED !!</span></td>
+          <td><span class="badge-brilliant-pop">${m.move_san} !!</span></td>
+          <td style="font-weight: 800; color: var(--color-teal);">${evalStr}</td>
+          <td style="color: var(--color-text-secondary); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${m.continuation || ''}">${m.continuation || '-'}</td>
         `;
         tbody.appendChild(tr);
       });
     }
+
+    // Default to show results view with real parsed games on page load
+    document.getElementById("resultsSection").style.display = "block";
   </script>
 </body>
 </html>
