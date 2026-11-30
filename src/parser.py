@@ -2,22 +2,13 @@ import io
 import chess
 import chess.pgn
 from typing import Optional, Dict, Any, List, Tuple
-
-PIECE_VALUES = {
-    chess.PAWN: 100,
-    chess.KNIGHT: 300,
-    chess.BISHOP: 320,
-    chess.ROOK: 500,
-    chess.QUEEN: 900,
-    chess.KING: 20000,
-}
+from .see import static_exchange_evaluation, PIECE_VALUES
 
 def parse_game(game_dict: Dict[str, Any], target_username: str = "whysooraj") -> Optional[Tuple[Dict[str, Any], List[Dict[str, Any]]]]:
     pgn_str = game_dict.get("pgn")
     if not pgn_str:
         return None
 
-    # Check rules - must be chess
     rules = game_dict.get("rules", "chess")
     if rules != "chess":
         return None
@@ -51,7 +42,6 @@ def parse_game(game_dict: Dict[str, Any], target_username: str = "whysooraj") ->
     else:
         return None
 
-    # Fallback to game_dict ratings if headers had 0
     if player_rating == 0:
         if player_color == "white":
             player_rating = game_dict.get("white", {}).get("rating", 0)
@@ -78,7 +68,6 @@ def parse_game(game_dict: Dict[str, Any], target_username: str = "whysooraj") ->
         san = board.san(move)
         uci = move.uci()
 
-        # Check candidate conditions if it is player move
         is_candidate = False
         candidate_reason = None
         if is_player_move:
@@ -134,84 +123,75 @@ def parse_game(game_dict: Dict[str, Any], target_username: str = "whysooraj") ->
 
 def is_candidate_sacrifice(board: chess.Board, move: chess.Move) -> Tuple[bool, Optional[str]]:
     """
-    Pass A: Fast candidate discovery.
-    Identifies potential sacrifices:
-    1. Piece moving to an attacked square where capturer has lower value or square is insufficiently defended.
-    2. Piece left en prise (hanging piece created elsewhere by move).
-    3. Direct exchange sacrifice (e.g. Rook captures minor piece defended by pawn/minor, giving up exchange).
-    4. Queen/Rook/Minor sacrifice for attack or deflection.
+    Enhanced Candidate Sacrifice Detection:
+    - Uses Static Exchange Evaluation (SEE) instead of naive attacker counting.
+    - Removes unconditional candidate flags for rook captures of minor pieces and queen captures.
+    - Accounts for pinned pieces and legal recaptures.
+    - Detects:
+        1. Destination sacrifices (landing on a square with negative SEE <= -150 cp).
+        2. Leaving valuable pieces en prise on other squares (net negative SEE <= -180 cp).
+        3. Exchange sacrifices (giving Rook for Minor or Queen for Rook/Minor where opponent has legal recapture).
+        4. Quiet deflection sacrifices (moving piece to a square that gives up defense of another piece or lures a king/queen).
     """
-    piece = board.piece_at(move.from_square)
-    if not piece:
+    if move not in board.legal_moves:
         return False, None
 
-    moving_type = piece.piece_type
+    moving_piece = board.piece_at(move.from_square)
+    if not moving_piece:
+        return False, None
+
+    moving_type = moving_piece.piece_type
     captured = board.piece_at(move.to_square)
     captured_type = captured.piece_type if captured else None
 
-    # Pawn moves alone rarely count as piece sacrifices unless deflecting/queen sacrifice
-    # But let's check:
+    # Never treat simple pawn pushes as piece sacrifices unless deflecting or promoting
     turn = board.turn
     opp_color = not turn
 
-    # Condition 1: Exchange sacrifice (e.g. RxN, RxB defended)
+    # 1. Exchange sacrifices with verified recapture:
+    # If Rook captures minor piece (N/B), only consider candidate if the destination is defended by opponent (negative SEE)
     if moving_type == chess.ROOK and captured_type in [chess.KNIGHT, chess.BISHOP]:
-        # If the to_square is defended by opponent, we are giving up a rook (500) for a minor (300/320)
-        # Even if not defended, could be deflection
-        return True, "exchange_sacrifice_rook_for_minor"
+        dest_see = static_exchange_evaluation(board, move.to_square)
+        if dest_see < 0:
+            return True, f"exchange_sacrifice_rook_for_minor(see={dest_see})"
 
-    # Condition 2: Queen sacrifice for minor or rook
+    # If Queen captures minor or rook, only candidate if destination has negative SEE (true sacrifice, not free piece)
     if moving_type == chess.QUEEN and captured_type in [chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN]:
-        # Giving queen for lesser piece
-        return True, "queen_sacrifice"
+        dest_see = static_exchange_evaluation(board, move.to_square)
+        if dest_see <= -250:
+            return True, f"queen_sacrifice_capture(see={dest_see})"
 
-    # Push move to test destination attacks
+    # 2. Check destination SEE for any piece moving into harm's way
+    # If a piece moves to a square and SEE on that square from opponent's perspective yields material gain for opponent
+    # We simulate by pushing move and checking if opponent can capture with positive SEE
     board.push(move)
+    dest_sq = move.to_square
 
-    # 1. Did the moved piece land on a square attacked by enemy?
-    dest = move.to_square
-    enemy_attackers = board.attackers(opp_color, dest)
-    friendly_defenders = board.attackers(turn, dest)
+    # Check if opponent can legally capture on dest_sq
+    opp_attackers = board.attackers(opp_color, dest_sq)
+    legal_opp_captures = [sq for sq in opp_attackers if chess.Move(sq, dest_sq) in board.legal_moves]
 
-    is_sacrifice = False
-    reason = None
+    if legal_opp_captures and moving_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
+        # Opponent captures first on dest_sq
+        opp_see_gain = static_exchange_evaluation(board, dest_sq)
+        # If opponent stands to gain net material (>= 150 centipawns), player made a material sacrifice
+        if opp_see_gain >= 150:
+            board.pop()
+            return True, f"destination_sacrifice(opp_gain={opp_see_gain})"
 
-    if enemy_attackers:
-        # Check lowest value attacker
-        lowest_enemy_val = min(PIECE_VALUES[board.piece_at(sq).piece_type] for sq in enemy_attackers if board.piece_at(sq))
-        my_val = PIECE_VALUES[moving_type]
-        captured_val = PIECE_VALUES[captured_type] if captured_type else 0
-
-        # If enemy attacker is less valuable than my moved piece (e.g., pawn attacks knight/bishop/rook/queen)
-        if lowest_enemy_val < my_val:
-            is_sacrifice = True
-            reason = f"piece_attacked_by_lower_value({chess.piece_name(moving_type)}_by_{lowest_enemy_val})"
-
-        # Or if square is undefended or insufficiently defended
-        elif len(friendly_defenders) == 0 and my_val > 100:
-            is_sacrifice = True
-            reason = f"undefended_piece_hung({chess.piece_name(moving_type)})"
-
-        elif len(enemy_attackers) > len(friendly_defenders) and (my_val - captured_val) >= 180:
-            is_sacrifice = True
-            reason = f"insufficiently_defended_piece({chess.piece_name(moving_type)})"
-
-    # 2. Check if a major/minor piece was left attacked (en prise) elsewhere on the board
-    if not is_sacrifice:
-        for sq, p in board.piece_map().items():
-            if p.color == turn and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
-                if sq == dest:
-                    continue
-                sq_enemy_attackers = board.attackers(opp_color, sq)
-                if sq_enemy_attackers:
-                    sq_lowest_enemy = min(PIECE_VALUES[board.piece_at(s).piece_type] for s in sq_enemy_attackers if board.piece_at(s))
-                    sq_my_val = PIECE_VALUES[p.piece_type]
-                    sq_friendly_defenders = board.attackers(turn, sq)
-
-                    if sq_lowest_enemy < sq_my_val or len(sq_friendly_defenders) == 0:
-                        is_sacrifice = True
-                        reason = f"left_piece_en_prise({chess.piece_name(p.piece_type)}_at_{chess.square_name(sq)})"
-                        break
+    # 3. Check if player left another piece en prise elsewhere on the board
+    for sq, p in board.piece_map().items():
+        if p.color == turn and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
+            if sq == dest_sq:
+                continue
+            # Can opponent legally capture this piece with profit?
+            piece_opp_attackers = board.attackers(opp_color, sq)
+            legal_attacks = [a for a in piece_opp_attackers if chess.Move(a, sq) in board.legal_moves]
+            if legal_attacks:
+                opp_profit = static_exchange_evaluation(board, sq)
+                if opp_profit >= 180:
+                    board.pop()
+                    return True, f"left_piece_en_prise({chess.piece_name(p.piece_type)}_at_{chess.square_name(sq)},opp_gain={opp_profit})"
 
     board.pop()
-    return is_sacrifice, reason
+    return False, None

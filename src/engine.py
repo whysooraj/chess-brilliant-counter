@@ -48,17 +48,9 @@ class StockfishEngine:
         except Exception:
             self._start_engine()
 
-    def evaluate_position(self, fen: str, time_limit: float = 1.0, depth_limit: Optional[int] = None) -> Dict[str, Any]:
+    def evaluate_position(self, fen: str, time_limit: float = 1.0, depth_limit: Optional[int] = None, multipv: int = 1) -> Dict[str, Any]:
         """
-        Evaluate a position with Stockfish.
-        Returns:
-            best_move: chess.Move or uci string
-            score_cp: centipawns from point of view of the side to move (positive = side to move is winning)
-            mate_score: mate in N if applicable
-            pv: principal variation moves list as uci
-            depth: depth reached
-            nodes: nodes searched
-            nps: nodes per second
+        Evaluate a position with Stockfish. Supports multipv for checking move uniqueness.
         """
         self.restart_if_needed()
         board = chess.Board(fen)
@@ -72,32 +64,50 @@ class StockfishEngine:
         limit = chess.engine.Limit(**limit_kwargs)
 
         try:
-            info = self.engine.analyse(board, limit)
+            if multipv > 1:
+                analyses = self.engine.analyse(board, limit, multipv=multipv)
+            else:
+                analyses = [self.engine.analyse(board, limit)]
         except Exception:
             self._start_engine()
-            info = self.engine.analyse(board, limit)
+            if multipv > 1:
+                analyses = self.engine.analyse(board, limit, multipv=multipv)
+            else:
+                analyses = [self.engine.analyse(board, limit)]
 
-        score = info.get("score")
-        pov_score = score.relative if score else None
+        pv_lines = []
+        for info in analyses:
+            score = info.get("score")
+            pov_score = score.relative if score else None
+            score_cp = pov_score.score(mate_score=10000) if pov_score else 0
+            mate_score = pov_score.mate() if pov_score and pov_score.is_mate() else None
+            pv = info.get("pv", [])
+            bm = pv[0].uci() if pv else ""
+            pv_lines.append({
+                "best_move": bm,
+                "score_cp": score_cp,
+                "mate_score": mate_score,
+                "pv": " ".join([m.uci() for m in pv]),
+                "depth": info.get("depth", 0),
+                "nodes": info.get("nodes", 0)
+            })
 
-        score_cp = pov_score.score() if pov_score and not pov_score.is_mate() else None
-        mate_score = pov_score.mate() if pov_score and pov_score.is_mate() else None
-
-        pv = info.get("pv", [])
-        best_move = pv[0].uci() if pv else (info.get("bestmove").uci() if "bestmove" in info else "")
+        primary = pv_lines[0] if pv_lines else {
+            "best_move": "", "score_cp": 0, "mate_score": None, "pv": "", "depth": 0, "nodes": 0
+        }
 
         return {
             "fen": fen,
-            "best_move": best_move,
-            "score_cp": score_cp,
-            "mate_score": mate_score,
-            "depth": info.get("depth", 0),
-            "nodes": info.get("nodes", 0),
-            "nps": info.get("nps", 0),
-            "pv": " ".join([m.uci() for m in pv])
+            "best_move": primary["best_move"],
+            "score_cp": primary["score_cp"],
+            "mate_score": primary["mate_score"],
+            "depth": primary["depth"],
+            "nodes": primary["nodes"],
+            "pv": primary["pv"],
+            "multipv_lines": pv_lines
         }
 
-    def evaluate_specific_move(self, fen: str, move_uci: str, time_limit: float = 1.0) -> Dict[str, Any]:
+    def evaluate_specific_move(self, fen: str, move_uci: str, time_limit: float = 1.0, depth_limit: Optional[int] = None) -> Dict[str, Any]:
         """
         Evaluate the position resulting after applying move_uci.
         Returns score from the perspective of the player who played move_uci.
@@ -106,11 +116,9 @@ class StockfishEngine:
         move = chess.Move.from_uci(move_uci)
         board.push(move)
 
-        # After push, it's opponent's turn.
-        res = self.evaluate_position(board.fen(), time_limit=time_limit)
+        res = self.evaluate_position(board.fen(), time_limit=time_limit, depth_limit=depth_limit)
 
-        # Opponent's score is pov from opponent. So player's score is -score.
-        player_cp = -res["score_cp"] if res["score_cp"] is not None else None
+        player_cp = -res["score_cp"] if res["score_cp"] is not None else 0
         player_mate = -res["mate_score"] if res["mate_score"] is not None else None
 
         return {

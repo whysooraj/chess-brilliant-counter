@@ -524,14 +524,12 @@
       if (!email || !pass) return alert("Please fill in both email and password");
 
       const username = email.split("@")[0];
-      // Save authenticated profile
       localStorage.setItem("brilliant_user", username);
       localStorage.setItem("brilliant_user_email", email);
       
       closeAuthModal();
       checkAuthState();
       
-      // Auto-populate search box if empty
       const searchBox = document.getElementById("username");
       if (searchBox && !searchBox.value) {
         searchBox.value = username;
@@ -566,7 +564,7 @@
         loadOfflineDataset();
         progressSection.style.display = "none";
         document.getElementById("resultsSection").scrollIntoView({ behavior: 'smooth' });
-      }, 300);
+      }, 200);
     }
 
     // Scan Logic
@@ -575,7 +573,6 @@
       const mode = document.getElementById("mode").value;
       if (!username) return alert("Please enter your Chess.com username");
 
-      // Fast path: If whysooraj or offline mode selected, load instantly without re-querying Chess.com
       if (username.toLowerCase() === "whysooraj" || mode === "offline") {
         loadWhysoorajDataset();
         return;
@@ -636,7 +633,6 @@
       }
     }
 
-    
     // Brilliant Dataset & Pagination State
     let allBrilliants = [];
     let currentPage = 1;
@@ -653,7 +649,6 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         allBrilliants = await res.json();
         
-        // Update stats
         document.getElementById("statGames").innerText = "3,117";
         document.getElementById("statCandidates").innerText = "19,910";
         document.getElementById("statBrilliants").innerText = allBrilliants.length.toLocaleString();
@@ -686,18 +681,34 @@
         
         let evalStr = "-";
         if (typeof m.eval_after === "number") {
-          evalStr = m.eval_after > 0 ?  : ;
+          evalStr = m.eval_after > 0 ? `+${(m.eval_after/100).toFixed(2)}` : `${(m.eval_after/100).toFixed(2)}`;
         } else if (m.eval_after) {
           evalStr = m.eval_after;
         }
 
-        tr.innerHTML = ;
+        const dateStr = (m.date || '').slice(0, 10);
+        const oppUser = m.opponent_username || 'Opponent';
+        const oppRating = m.opponent_rating || '?';
+        const colorStr = m.color || 'white';
+        const moveNum = m.move_number || Math.floor((m.ply || 0) / 2) + 1;
+        const moveSan = m.move_san || m.best_uci;
+        const cont = m.continuation || '-';
+
+        tr.innerHTML = `
+          <td>${dateStr}</td>
+          <td><strong>${oppUser}</strong> <span style="font-size:11px; color:#888;">(${oppRating})</span></td>
+          <td style="text-transform: capitalize;">${colorStr}</td>
+          <td>#${moveNum}</td>
+          <td><span class="badge-brilliant-pop">${moveSan} !!</span></td>
+          <td style="font-weight: 800; color: var(--color-teal);">${evalStr}</td>
+          <td style="color: var(--color-text-secondary); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="Click to open interactive analysis board">${cont}</td>
+        `;
         tbody.appendChild(tr);
       });
 
       const pageInfo = document.getElementById("pageInfo");
       if (pageInfo) {
-        pageInfo.innerText = ;
+        pageInfo.innerText = `Showing ${start + 1}-${end} of ${total.toLocaleString()} brilliant moves (Page ${currentPage} of ${totalPages})`;
       }
       const prevBtn = document.getElementById("btnPrevPage");
       const nextBtn = document.getElementById("btnNextPage");
@@ -717,20 +728,19 @@
       if (!item) return;
 
       document.getElementById("boardModal").style.display = "flex";
-      document.getElementById("modalMoveTitle").innerText = ;
-      document.getElementById("modalGameMeta").innerText = ;
+      document.getElementById("modalMoveTitle").innerText = `${item.move_san || item.best_uci} !!`;
+      document.getElementById("modalGameMeta").innerText = `vs ${item.opponent_username || 'Opponent'} (${item.opponent_rating || '?'}) · ${item.date || ''}`;
 
       let evalNum = typeof item.eval_after === "number" ? (item.eval_after/100).toFixed(2) : item.eval_after;
-      if (typeof item.eval_after === "number" && item.eval_after > 0) evalNum = ;
+      if (typeof item.eval_after === "number" && item.eval_after > 0) evalNum = `+${evalNum}`;
       document.getElementById("modalEvalNumber").innerText = evalNum;
 
-      // Evaluation gauge width calculation
       let scoreVal = typeof item.eval_after === "number" ? item.eval_after : 100;
       let percent = Math.min(Math.max(50 + (scoreVal / 20), 5), 95);
-      document.getElementById("modalEvalFill").style.width = ;
+      document.getElementById("modalEvalFill").style.width = `${percent}%`;
 
       document.getElementById("modalSacrificeExpl").innerText = 
-        ;
+        `Brilliant sacrifice played by ${item.color} on move ${item.move_number || Math.floor((item.ply || 0)/2) + 1}. Verified by Stockfish 18 as the highest-equity continuation.`;
 
       document.getElementById("modalContinuationLine").innerText = item.continuation || "Direct mate / resignation follow-up";
 
@@ -800,7 +810,6 @@
           board.orientation(item.color || 'white');
           board.position(item.fen_before, false);
         }
-        // Auto-play brilliant move after 400ms
         setTimeout(() => {
           stepBoard('brilliant');
         }, 400);
@@ -845,11 +854,9 @@
       });
     }
 
-    // Call dataset load on page start
     window.addEventListener("DOMContentLoaded", () => {
       loadOfflineDataset();
     });
-
   </script>
 </body>
 </html>
