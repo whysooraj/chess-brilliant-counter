@@ -17,7 +17,7 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
     Accurately accounts for:
     - Normal captures
     - En passant captures (captured pawn is not on the destination square)
-    - Specific promotions and underpromotions (via move.promotion)
+    - Specific promotions and underpromotions on initial move and subsequent recaptures
     - Absolute pins and king safety checks on recaptures
     Returns centipawns from the perspective of the side making `move`:
     - Positive = material won
@@ -37,7 +37,6 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
     # 1. Identify captured piece (handling En Passant)
     is_ep = board.is_en_passant(move)
     if is_ep:
-        # En passant capture: the captured pawn is on the adjacent square on the same file
         captured_val = PIECE_VALUES[chess.PAWN]
     else:
         captured = board.piece_at(to_sq)
@@ -48,9 +47,8 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
     sim = board.copy(stack=False)
     sim.push(move)
 
-    # 2. Value of attacking piece and promotion bonus handling
+    # 2. Attacking piece value and promotion bonus handling
     if move.promotion:
-        # Promotion specified on the initial move (respecting underpromotions!)
         promoted_val = PIECE_VALUES.get(move.promotion, PIECE_VALUES[chess.QUEEN])
         gain[0] += (promoted_val - PIECE_VALUES[chess.PAWN])
         attacker_val = promoted_val
@@ -69,8 +67,9 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
                 continue
             p_val = PIECE_VALUES.get(p.piece_type, 0)
             if p_val < min_v:
-                # Promotion legal move check for pawn recaptures
                 if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
+                    # In an exchange on the promotion rank, the recapturing side chooses Queen
+                    # to maximize recapture value unless underpromotion avoids stalemate (rare in tactical exchanges)
                     cand = chess.Move(sq, to_sq, promotion=chess.QUEEN)
                 else:
                     cand = chess.Move(sq, to_sq)
@@ -86,7 +85,12 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
         gain.append(attacker_val)
         p = sim.piece_at(best_sq)
         if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
-            attacker_val = PIECE_VALUES[chess.QUEEN]
+            # Recapturing pawn promoted
+            prom_piece = best_cand.promotion or chess.QUEEN
+            prom_val = PIECE_VALUES.get(prom_piece, PIECE_VALUES[chess.QUEEN])
+            attacker_val = prom_val
+            # Account for the net material value of the promoted piece
+            gain[-1] += (prom_val - PIECE_VALUES[chess.PAWN])
         else:
             attacker_val = PIECE_VALUES.get(p.piece_type, 0)
 

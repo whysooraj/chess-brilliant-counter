@@ -74,3 +74,13 @@ class TestChessBrilliantV2(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_already_hanging_piece_not_new_sacrifice(self):
+        # White knight on a4 is ALREADY hanging to Black queen on a5 before White moves.
+        # White plays h2-h3 (quiet pawn push on other side of board).
+        # Since Na4 was already hanging, h2-h3 must NOT be flagged as a newly sacrificed piece candidate!
+        fen = "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10"
+        board = chess.Board(fen)
+        move = chess.Move.from_uci("h2h3")
+        is_cand, reason = is_candidate_sacrifice(board, move)
+        self.assertFalse(is_cand, f"Move h2h3 was falsely flagged as sacrifice due to pre-existing hanging piece: {reason}")

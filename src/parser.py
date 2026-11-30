@@ -125,11 +125,14 @@ def is_candidate_sacrifice(board: chess.Board, move: chess.Move) -> Tuple[bool, 
     """
     Candidate Sacrifice Detection:
     Calculates material balance AFTER simulating the actual move on the board.
-    Does NOT evaluate captures on the pre-move board as if the piece were already there.
+    Compares hanging piece state before and after the move to NEVER flag a piece
+    that was ALREADY hanging prior to the move as newly sacrificed.
+
     Detects:
-    1. Direct destination sacrifices: Moving into an exchange where the move has net negative SEE (see_move < 0).
-    2. Left en prise: By moving, leaves a major/minor piece on another square that opponent can legally capture with positive profit (see_square >= 180).
-    3. Deflection / Delayed concession: Sacrificing defense of a piece.
+    1. Direct destination sacrifices: Moving into an exchange where the move has net negative SEE (see_move <= -150).
+    2. Newly left en prise: By moving, leaves a major/minor piece on another square that was NOT already hanging
+       prior to the move (or whose capture profit increased by >= 180 cp).
+    3. Deflection / Concession of defense: Sacrificing defense of a piece.
     """
     if move not in board.legal_moves:
         return False, None
@@ -144,20 +147,43 @@ def is_candidate_sacrifice(board: chess.Board, move: chess.Move) -> Tuple[bool, 
     if move_see <= -150:
         return True, f"destination_sacrifice(see={move_see})"
 
-    # 2. Check consequences AFTER pushing the move to resulting board state:
-    board.push(move)
-    opp_side = board.turn
-    player_side = not opp_side
+    # 2. Check piece exposure BEFORE the move
+    # To prevent flagging an already-hanging piece as newly sacrificed:
+    player_side = board.turn
+    opp_side = not player_side
 
-    # Check every player piece currently on the board:
-    # Did this move leave a valuable piece hanging / en prise with positive capture profit for opponent?
+    # Find hanging profits before move
+    # In pre-move state, it's player_side to move. To test opponent profit on squares,
+    # we inspect attackers from opp_side.
+    pre_hanging_profits = {}
     for sq, p in board.piece_map().items():
         if p.color == player_side and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
-            # Can opponent profit by capturing this piece?
-            opp_profit = see_square(board, sq)
-            if opp_profit >= 180:
+            # Can opponent profit if they captured this piece right now?
+            opp_attackers = board.attackers(opp_side, sq)
+            if opp_attackers:
+                # Flip turn temporarily to evaluate opponent profit on that square
+                board.turn = opp_side
+                profit = see_square(board, sq)
+                board.turn = player_side
+                if profit >= 180:
+                    pre_hanging_profits[sq] = profit
+
+    # 3. Simulate move and check consequences AFTER pushing:
+    board.push(move)
+
+    for sq, p in board.piece_map().items():
+        if p.color == player_side and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
+            # Was this piece already hanging before this move was made?
+            old_profit = pre_hanging_profits.get(sq, 0)
+            if old_profit >= 180:
+                # Already hanging before move! Not newly sacrificed by this move.
+                continue
+
+            # Check new profit for opponent on sq
+            new_profit = see_square(board, sq)
+            if new_profit >= 180:
                 board.pop()
-                return True, f"left_piece_en_prise({chess.piece_name(p.piece_type)}_at_{chess.square_name(sq)},opp_gain={opp_profit})"
+                return True, f"newly_left_en_prise({chess.piece_name(p.piece_type)}_at_{chess.square_name(sq)},gain={new_profit})"
 
     board.pop()
     return False, None
