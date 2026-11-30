@@ -96,7 +96,8 @@ def check_dataset_integrity(dataset_path: str = "validation_suite/validation_dat
     return report
 
 if __name__ == "__main__":
-    rep = check_dataset_integrity()
+    import sys
+    rep = check_dataset_integrity(*sys.argv[1:2])
     print("Dataset Integrity Check:")
     print(f"Total Records: {rep['total_records']} | Unique: {rep['unique_positions']}")
     print(f"Duplicates: {rep['duplicate_count']}")

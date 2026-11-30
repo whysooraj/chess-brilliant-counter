@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "dataset_sha256": "41fdf6260b154b8d4895e41ac79732f16cf2a0475c3033dfd3d9d8d876b4a365",
+  "source_db_content_sha256": "6cb0a04580b019119dd73811ebf7ce208c1ed3fec00c175e1d41d5901e442d5f",
+  "per_category": 50,
+  "records": 225
+}

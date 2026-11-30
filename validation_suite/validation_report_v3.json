@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "version": "Version 3",
+    "timestamp": "2026-12-01 01:51:27",
+    "dataset_path": "validation_suite/validation_dataset_v3.json",
+    "dataset_sha256": "41fdf6260b154b8d4895e41ac79732f16cf2a0475c3033dfd3d9d8d876b4a365",
+    "seed": 42,
+    "source_db_content_sha256": "6cb0a04580b019119dd73811ebf7ce208c1ed3fec00c175e1d41d5901e442d5f",
+    "engine_version": "Stockfish_18_aebcb2cba23491cc_embedded_nnue",
+    "threads": 4,
+    "hash_mb": 1024,
+    "deep_time": 1.0,
+    "multipv": 2,
+    "duplicates": 0,
+    "replay_verified": 25,
+    "external_verified": 0,
+    "human_reviewed": 0,
+    "positive_games": 25,
+    "runtime_seconds": 307.45
+  },
+  "summary": {
+    "total_records": 225,
+    "positives": 25,
+    "negatives": 200,
+    "distinct_negative_games": 200,
+    "strict": {
+      "true_positives": 20,
+      "false_positives": 0,
+      "false_negatives": 5,
+      "true_negatives": 200,
+      "total_positives": 25,
+      "total_negatives": 200,
+      "precision": 1.0,
+      "precision_95ci": [
+        0.8389,
+        1.0
+      ],
+      "recall": 0.8,
+      "recall_95ci": [
+        0.6087,
+        0.9114
+      ],
+      "specificity": 1.0,
+      "specificity_95ci": [
+        0.9812,
+        1.0
+      ],
+      "f1_score": 0.8889
+    },
+    "broad": {
+      "true_positives": 22,
+      "false_positives": 1,
+      "false_negatives": 3,
+      "true_negatives": 199,
+      "total_positives": 25,
+      "total_negatives": 200,
+      "precision": 0.9565,
+      "precision_95ci": [
+        0.7901,
+        0.9923
+      ],
+      "recall": 0.88,
+      "recall_95ci": [
+        0.7004,
+        0.9583
+      ],
+      "specificity": 0.995,
+      "specificity_95ci": [
+        0.9722,
+        0.9991
+      ],
+      "f1_score": 0.9167
+    },
+    "negative_breakdown": {
+      "quiet_positional_move": {
+        "total_tested": 50,
+        "distinct_games": 50,
+        "leaked_strict": 0,
+        "strict_specificity": 1.0,
+        "strict_specificity_95ci": [
+          0.9287,
+          1.0
+        ],
+        "leaked_broad": 0,
+        "broad_specificity": 1.0,
+        "broad_specificity_95ci": [
+          0.9287,
+          1.0
+        ]
+      },
+      "advantageous_material_capture": {
+        "total_tested": 50,
+        "distinct_games": 50,
+        "leaked_strict": 0,
+        "strict_specificity": 1.0,
+        "strict_specificity_95ci": [
+          0.9287,
+          1.0
+        ],
+        "leaked_broad": 0,
+        "broad_specificity": 1.0,
+        "broad_specificity_95ci": [
+          0.9287,
+          1.0
+        ]
+      },
+      "equal_material_trade": {
+        "total_tested": 50,
+        "distinct_games": 50,
+        "leaked_strict": 0,
+        "strict_specificity": 1.0,
+        "strict_specificity_95ci": [
+          0.9287,
+          1.0
+        ],
+        "leaked_broad": 0,
+        "broad_specificity": 1.0,
+        "broad_specificity_95ci": [
+          0.9287,
+          1.0
+        ]
+      },
+      "hung_piece_blunder": {
+        "total_tested": 50,
+        "distinct_games": 50,
+        "leaked_strict": 0,
+        "strict_specificity": 1.0,
+        "strict_specificity_95ci": [
+          0.9287,
+          1.0
+        ],
+        "leaked_broad": 1,
+        "broad_specificity": 0.98,
+        "broad_specificity_95ci": [
+          0.895,
+          0.9965
+        ]
+      }
+    },
+    "misclassified": [
+      {
+        "id": "brill_008_anderssen_kieseritzky_qf6",
+        "category": "queen_sacrifice_mate",
+        "source": "Adolf Anderssen vs Lionel Kieseritzky (1851.06.21)",
+        "source_game_id": "brill_008_anderssen_kieseritzky_qf6",
+        "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+        "move_uci": "f3f6",
+        "move_san": "Qf6+",
+        "expected": "brilliant",
+        "predicted": "borderline",
+        "notes": "Position was already crushing before move (eval=9998); Sacrifice played in already winning position",
+        "eval_before": 9998,
+        "eval_after": 9999,
+        "acceptance_eval": 9999
+      },
+      {
+        "id": "brill_010_nezhmetdinov_chernikov_qxf6",
+        "category": "queen_sacrifice_positional",
+        "source": "Rashid Nezhmetdinov vs Oleg L Chernikov (1962.06.01)",
+        "source_game_id": "brill_010_nezhmetdinov_chernikov_qxf6",
+        "fen": "r1b2rk1/pp1ppp1p/5bp1/q7/3nP2Q/1BN1B3/PPP2PPP/R4RK1 w - - 4 12",
+        "move_uci": "h4f6",
+        "move_san": "Qxf6",
+        "expected": "brilliant",
+        "predicted": "borderline",
+        "notes": "Near-best genuine sacrifice within rating tolerance",
+        "eval_before": 31,
+        "eval_after": 9,
+        "acceptance_eval": 142
+      },
+      {
+        "id": "brill_012_tal_larsen_nd5",
+        "category": "central_knight_sacrifice",
+        "source": "Mikhail Tal vs Bent Larsen (1965.08.08)",
+        "source_game_id": "brill_012_tal_larsen_nd5",
+        "fen": "rqb2rk1/3nbppp/p2pp3/6P1/1p1BPP2/2NB1Q2/PPP4P/2KR3R w - - 0 16",
+        "move_uci": "c3d5",
+        "move_san": "Nd5",
+        "expected": "brilliant",
+        "predicted": "rejected",
+        "notes": "Not best move (drop=137cp, best=c3e2); Position after move lacks compensation (eval=-82)",
+        "eval_before": 55,
+        "eval_after": -82,
+        "acceptance_eval": -114
+      },
+      {
+        "id": "brill_019_marshall_burn_bxh7",
+        "category": "greek_gift_sound",
+        "source": "Frank James Marshall vs Amos Burn (1900.06.01)",
+        "source_game_id": "brill_019_marshall_burn_bxh7",
+        "fen": "rn1q1rk1/pb3ppp/1p3b2/2pp4/3P3P/2NBPN2/PP3PP1/R2QK2R w KQ - 0 11",
+        "move_uci": "d3h7",
+        "move_san": "Bxh7+",
+        "expected": "brilliant",
+        "predicted": "rejected",
+        "notes": "Not best move (drop=59cp, best=h4h5); Position after move lacks compensation (eval=-75)",
+        "eval_before": -16,
+        "eval_after": -75,
+        "acceptance_eval": -78
+      },
+      {
+        "id": "brill_020_geller_euwe_rh8",
+        "category": "rook_decoy_sacrifice",
+        "source": "Efim Geller vs Max Euwe (1953.09.02)",
+        "source_game_id": "brill_020_geller_euwe_rh8",
+        "fen": "2r1nr2/pb1p1kpQ/4qp1B/1p6/3P3R/P5N1/6PP/R5K1 b - - 2 22",
+        "move_uci": "f8h8",
+        "move_san": "Rh8",
+        "expected": "brilliant",
+        "predicted": "rejected",
+        "notes": "Not best move (drop=54cp, best=c8c3)",
+        "eval_before": 65,
+        "eval_after": 11,
+        "acceptance_eval": 16
+      },
+      {
+        "id": "neg_blunder_005_169060371348",
+        "category": "hung_piece_blunder",
+        "source": "D_man9577 vs whysooraj (2026.05.22)",
+        "source_game_id": "169060371348",
+        "fen": "8/8/8/p7/P2p3R/2k4P/5PPK/8 w - - 3 35",
+        "move_uci": "h4d4",
+        "move_san": "Rxd4",
+        "expected": "rejected",
+        "predicted": "borderline",
+        "notes": "Position was already crushing before move (eval=1525); Sacrifice played in already winning position",
+        "eval_before": 1525,
+        "eval_after": 5478,
+        "acceptance_eval": 8087
+      }
+    ]
+  }
+}
