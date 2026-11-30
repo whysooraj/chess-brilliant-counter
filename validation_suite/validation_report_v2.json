@@ -1,0 +1,307 @@
+{
+  "timestamp": "2026-12-01 01:27:20",
+  "dataset_metadata": {
+    "path": "validation_suite/validation_dataset_v2.json",
+    "sha256": "a5c10284efb4de1521cdfd92d29bbaffe79e22d5c73c54f28e4b2df274f25be5",
+    "total_records": 225,
+    "unique_positions": 225,
+    "duplicates": 0,
+    "invalid_fens": 0,
+    "illegal_moves": 0,
+    "expected_positives": 25,
+    "expected_negatives": 200,
+    "class_distribution": {
+      "brilliant": 25,
+      "rejected": 200,
+      "borderline": 0
+    },
+    "category_distribution": {
+      "queen_deflection_sacrifice": 2,
+      "queen_sacrifice_attack": 1,
+      "queen_sacrifice_mate": 2,
+      "rook_clearance_sacrifice": 1,
+      "rook_deflection_sacrifice": 1,
+      "double_bishop_sacrifice": 1,
+      "queen_deflection_mate": 1,
+      "queen_sacrifice_positional": 1,
+      "knight_sacrifice_king_hunt": 1,
+      "central_knight_sacrifice": 1,
+      "bishop_clearance_sacrifice": 1,
+      "bishop_deflection_sacrifice": 1,
+      "queen_sacrifice_king_trap": 1,
+      "knight_sacrifice_mating_attack": 1,
+      "queen_sacrifice_shatter_kingside": 1,
+      "queen_and_rook_sacrifice": 1,
+      "greek_gift_sound": 1,
+      "rook_decoy_sacrifice": 1,
+      "queen_sacrifice_double_check_mate": 1,
+      "queen_sacrifice_king_hunt": 1,
+      "rook_sacrifice_deflection": 1,
+      "rook_interference_sacrifice": 1,
+      "queen_deflection_back_rank": 1,
+      "quiet_positional_move": 50,
+      "advantageous_material_capture": 50,
+      "equal_material_trade": 50,
+      "hung_piece_blunder": 50
+    },
+    "distinct_games_by_category": {
+      "queen_deflection_sacrifice": 2,
+      "queen_sacrifice_attack": 1,
+      "queen_sacrifice_mate": 2,
+      "rook_clearance_sacrifice": 1,
+      "rook_deflection_sacrifice": 1,
+      "double_bishop_sacrifice": 1,
+      "queen_deflection_mate": 1,
+      "queen_sacrifice_positional": 1,
+      "knight_sacrifice_king_hunt": 1,
+      "central_knight_sacrifice": 1,
+      "bishop_clearance_sacrifice": 1,
+      "bishop_deflection_sacrifice": 1,
+      "queen_sacrifice_king_trap": 1,
+      "knight_sacrifice_mating_attack": 1,
+      "queen_sacrifice_shatter_kingside": 1,
+      "queen_and_rook_sacrifice": 1,
+      "greek_gift_sound": 1,
+      "rook_decoy_sacrifice": 1,
+      "queen_sacrifice_double_check_mate": 1,
+      "queen_sacrifice_king_hunt": 1,
+      "rook_sacrifice_deflection": 1,
+      "rook_interference_sacrifice": 1,
+      "queen_deflection_back_rank": 1,
+      "quiet_positional_move": 50,
+      "advantageous_material_capture": 50,
+      "equal_material_trade": 50,
+      "hung_piece_blunder": 50
+    }
+  },
+  "engine_metadata": {
+    "engine_version": "Stockfish_18_aebcb2cba23491cc_embedded_nnue",
+    "threads": 4,
+    "hash_mb": 1024,
+    "default_time": 0.3,
+    "deep_time": 1.0,
+    "multipv": 2
+  },
+  "metrics_confirmed_brilliant_strict": {
+    "true_positives": 20,
+    "false_positives": 1,
+    "true_negatives": 199,
+    "false_negatives": 5,
+    "total_positives": 25,
+    "total_negatives": 200,
+    "precision": 0.9524,
+    "precision_95ci": [
+      0.7733,
+      0.9915
+    ],
+    "recall": 0.8,
+    "recall_95ci": [
+      0.6087,
+      0.9114
+    ],
+    "f1_score": 0.8696,
+    "specificity": 0.995,
+    "specificity_95ci": [
+      0.9722,
+      0.9991
+    ]
+  },
+  "metrics_candidate_broad_coverage": {
+    "true_positives": 22,
+    "false_positives": 1,
+    "true_negatives": 199,
+    "false_negatives": 3,
+    "total_positives": 25,
+    "total_negatives": 200,
+    "precision": 0.9565,
+    "precision_95ci": [
+      0.7901,
+      0.9923
+    ],
+    "recall": 0.88,
+    "recall_95ci": [
+      0.7004,
+      0.9583
+    ],
+    "f1_score": 0.9167,
+    "specificity": 0.995,
+    "specificity_95ci": [
+      0.9722,
+      0.9991
+    ]
+  },
+  "negative_leakage_by_category": {
+    "quiet_positional_move": {
+      "total_tested": 50,
+      "distinct_games": 50,
+      "leaked_strict": 0,
+      "leaked_strict_rate_pct": 0.0,
+      "strict_specificity_pct": 100.0,
+      "strict_specificity_95ci": [
+        0.9287,
+        1.0
+      ],
+      "leaked_broad": 0,
+      "leaked_broad_rate_pct": 0.0,
+      "broad_specificity_pct": 100.0,
+      "broad_specificity_95ci": [
+        0.9287,
+        1.0
+      ]
+    },
+    "advantageous_material_capture": {
+      "total_tested": 50,
+      "distinct_games": 50,
+      "leaked_strict": 0,
+      "leaked_strict_rate_pct": 0.0,
+      "strict_specificity_pct": 100.0,
+      "strict_specificity_95ci": [
+        0.9287,
+        1.0
+      ],
+      "leaked_broad": 0,
+      "leaked_broad_rate_pct": 0.0,
+      "broad_specificity_pct": 100.0,
+      "broad_specificity_95ci": [
+        0.9287,
+        1.0
+      ]
+    },
+    "equal_material_trade": {
+      "total_tested": 50,
+      "distinct_games": 50,
+      "leaked_strict": 0,
+      "leaked_strict_rate_pct": 0.0,
+      "strict_specificity_pct": 100.0,
+      "strict_specificity_95ci": [
+        0.9287,
+        1.0
+      ],
+      "leaked_broad": 0,
+      "leaked_broad_rate_pct": 0.0,
+      "broad_specificity_pct": 100.0,
+      "broad_specificity_95ci": [
+        0.9287,
+        1.0
+      ]
+    },
+    "hung_piece_blunder": {
+      "total_tested": 50,
+      "distinct_games": 50,
+      "leaked_strict": 1,
+      "leaked_strict_rate_pct": 2.0,
+      "strict_specificity_pct": 98.0,
+      "strict_specificity_95ci": [
+        0.895,
+        0.9965
+      ],
+      "leaked_broad": 1,
+      "leaked_broad_rate_pct": 2.0,
+      "broad_specificity_pct": 98.0,
+      "broad_specificity_95ci": [
+        0.895,
+        0.9965
+      ]
+    }
+  },
+  "total_runtime_seconds": 477.94,
+  "misclassified_count": 6,
+  "misclassified_positions": [
+    {
+      "id": "brill_008_anderssen_kieseritzky_qf6",
+      "category": "queen_sacrifice_mate",
+      "source": "Adolf Anderssen vs Lionel Kieseritzky (1851.06.21)",
+      "source_game_id": "brill_008_anderssen_kieseritzky_qf6",
+      "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+      "move_uci": "f3f6",
+      "move_san": "Qf6+",
+      "expected": "brilliant",
+      "predicted": "borderline",
+      "notes": "Position was already crushing before move (eval=9998); Sacrifice played in already winning position",
+      "eval_before": 9998,
+      "eval_after": 9999,
+      "acceptance_eval": 9999,
+      "reasoning": "Anderssen sacrifices queen on f6: 22... Nxf6 23. Be7# delivering pure minor piece checkmate."
+    },
+    {
+      "id": "brill_010_nezhmetdinov_chernikov_qxf6",
+      "category": "queen_sacrifice_positional",
+      "source": "Rashid Nezhmetdinov vs Oleg L Chernikov (1962.06.01)",
+      "source_game_id": "brill_010_nezhmetdinov_chernikov_qxf6",
+      "fen": "r1b2rk1/pp1ppp1p/5bp1/q7/3nP2Q/1BN1B3/PPP2PPP/R4RK1 w - - 4 12",
+      "move_uci": "h4f6",
+      "move_san": "Qxf6",
+      "expected": "brilliant",
+      "predicted": "borderline",
+      "notes": "Near-best genuine sacrifice within rating tolerance",
+      "eval_before": 31,
+      "eval_after": 9,
+      "acceptance_eval": 142,
+      "reasoning": "Nezhmetdinov sacrifices queen for bishop and knight, launching an unanswerable initiative."
+    },
+    {
+      "id": "brill_012_tal_larsen_nd5",
+      "category": "central_knight_sacrifice",
+      "source": "Mikhail Tal vs Bent Larsen (1965.08.08)",
+      "source_game_id": "brill_012_tal_larsen_nd5",
+      "fen": "rqb2rk1/3nbppp/p2pp3/6P1/1p1BPP2/2NB1Q2/PPP4P/2KR3R w - - 0 16",
+      "move_uci": "c3d5",
+      "move_san": "Nd5",
+      "expected": "brilliant",
+      "predicted": "rejected",
+      "notes": "Not best move (drop=137cp, best=c3e2); Position after move lacks compensation (eval=-82)",
+      "eval_before": 55,
+      "eval_after": -82,
+      "acceptance_eval": -114,
+      "reasoning": "Tal offers knight on d5: 16... exd5 17. exd5 f5 18. Rde1 Rf7 19. h4 Bb7 with powerful initiative against Black's king."
+    },
+    {
+      "id": "brill_019_marshall_burn_bxh7",
+      "category": "greek_gift_sound",
+      "source": "Frank James Marshall vs Amos Burn (1900.06.01)",
+      "source_game_id": "brill_019_marshall_burn_bxh7",
+      "fen": "rn1q1rk1/pb3ppp/1p3b2/2pp4/3P3P/2NBPN2/PP3PP1/R2QK2R w KQ - 0 11",
+      "move_uci": "d3h7",
+      "move_san": "Bxh7+",
+      "expected": "brilliant",
+      "predicted": "rejected",
+      "notes": "Not best move (drop=59cp, best=h4h5); Position after move lacks compensation (eval=-75)",
+      "eval_before": -16,
+      "eval_after": -75,
+      "acceptance_eval": -78,
+      "reasoning": "Textbook sound Greek Gift with h4 pawn supported: 11. Bxh7+! Kxh7 12. Ng5+ Kh6 13. Qc2 g6 14. h5."
+    },
+    {
+      "id": "brill_020_geller_euwe_rh8",
+      "category": "rook_decoy_sacrifice",
+      "source": "Efim Geller vs Max Euwe (1953.09.02)",
+      "source_game_id": "brill_020_geller_euwe_rh8",
+      "fen": "2r1nr2/pb1p1kpQ/4qp1B/1p6/3P3R/P5N1/6PP/R5K1 b - - 2 22",
+      "move_uci": "f8h8",
+      "move_san": "Rh8",
+      "expected": "brilliant",
+      "predicted": "rejected",
+      "notes": "Not best move (drop=54cp, best=c8c3)",
+      "eval_before": 65,
+      "eval_after": 11,
+      "acceptance_eval": 16,
+      "reasoning": "Euwe offers rook on h8: 23. Qxh8 Rc2! activating rook on the 7th rank with decisive counter-attack."
+    },
+    {
+      "id": "neg_blunder_040_169937055206",
+      "category": "hung_piece_blunder",
+      "source": "Alishawwww vs whysooraj (2026.06.09)",
+      "source_game_id": "169937055206",
+      "fen": "3r3r/p5p1/2pQ1bk1/4N2p/4q3/8/P4PPP/R3R1K1 b - - 0 21",
+      "move_uci": "e4e5",
+      "move_san": "Qxe5",
+      "expected": "rejected",
+      "predicted": "brilliant",
+      "notes": "Confirmed genuine sacrifice with sound continuation",
+      "eval_before": 2,
+      "eval_after": 0,
+      "acceptance_eval": -3,
+      "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+    }
+  ]
+}
