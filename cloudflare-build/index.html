@@ -77,7 +77,147 @@
       font-weight: 700;
       font-size: 13px;
     }
-  </style>
+  
+    /* Interactive Chess Analysis Board Modal */
+    .board-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 24, 38, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .board-modal-card {
+      background: #FFFFFF;
+      border: 3px solid #1E232A;
+      border-radius: 28px;
+      padding: 28px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 94vh;
+      overflow-y: auto;
+      box-shadow: 10px 10px 0px #1E232A;
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .board-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 460px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .board-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    #interactiveBoard {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1/1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #1E232A;
+      box-shadow: 4px 4px 0px #1E232A;
+    }
+    .board-btn-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .board-ctrl-btn {
+      background: #FFFFFF;
+      border: 2px solid #1E232A;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #1E232A;
+      transition: all 0.1s ease;
+    }
+    .board-ctrl-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #1E232A;
+      background: #FFF9E6;
+    }
+    .board-ctrl-btn.active {
+      background: var(--color-orange);
+      color: #FFFFFF;
+    }
+    .eval-meter-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: #F4F6F9;
+      border: 2px solid #1E232A;
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .eval-gauge {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--color-teal);
+    }
+    .eval-meter-bar {
+      flex: 1;
+      height: 12px;
+      background: #333333;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .eval-meter-fill {
+      height: 100%;
+      background: #4ADE80;
+      width: 50%;
+      transition: width 0.3s ease;
+    }
+    .tactical-box {
+      background: #FFF9E6;
+      border: 2px solid #1E232A;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .badge-ply {
+      display: inline-block;
+      background: #1E232A;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-right: 6px;
+    }
+    .moves-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .moves-table tbody tr:hover {
+      background-color: #FFF9E6;
+    }
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-top: 2px solid var(--color-border);
+      background: #FAFAFA;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+</style>
+  <!-- Chessboard.js & Chess.js Dependencies -->
+  <link rel="stylesheet" href="/static/chessboard.min.css" />
+  <script src="/static/jquery.min.js"></script>
+  <script src="/static/chess.min.js"></script>
+  <script src="/static/chessboard.min.js"></script>
 </head>
 <body>
   <div class="app-wrapper">
@@ -274,14 +414,82 @@
     </footer>
   </div>
 
+  
+  <!-- Interactive Chess Analysis Board Modal -->
+  <div id="boardModal" class="board-modal-backdrop">
+    <div class="board-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+          <span class="badge-brilliant-pop" id="modalMoveTitle">Nxe5 !!</span>
+          <span style="font-size: 14px; font-weight: 700; color: var(--color-text-secondary); margin-left: 10px;" id="modalGameMeta">vs missstrawhat (989) · 2026.11.29</span>
+        </div>
+        <button onclick="closeBoardModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--color-text-secondary); font-weight: 800;">✕</button>
+      </div>
+
+      <div class="board-layout">
+        <!-- Left: Chessboard & Controls -->
+        <div>
+          <div id="interactiveBoard"></div>
+          <div class="board-btn-bar">
+            <button class="board-ctrl-btn" onclick="stepBoard('start')" title="First Move (Position Before)">⏮ Start</button>
+            <button class="board-ctrl-btn" onclick="stepBoard('back')" title="Step Back">◀ Back</button>
+            <button class="board-ctrl-btn active" onclick="stepBoard('brilliant')" id="btnPlayBrilliant" title="Play the Brilliant Move">Play !!</button>
+            <button class="board-ctrl-btn" onclick="stepBoard('next')" title="Step Forward in Line">Next ▶</button>
+            <button class="board-ctrl-btn" onclick="stepBoard('flip')" title="Flip Board Orientation">🔄 Flip</button>
+          </div>
+        </div>
+
+        <!-- Right: Engine Evaluation & Continuation -->
+        <div>
+          <div class="eval-meter-container">
+            <div>
+              <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-secondary);">Stockfish 18 Evaluation</div>
+              <div id="modalEvalNumber" class="eval-gauge">+5.95</div>
+            </div>
+            <div class="eval-meter-bar">
+              <div id="modalEvalFill" class="eval-meter-fill" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <div class="tactical-box">
+            <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; color: var(--color-orange);">
+              ⚡ Tactical Sacrifice Breakdown
+            </div>
+            <div style="font-size: 14px; line-height: 1.5; color: var(--color-text-primary);" id="modalSacrificeExpl">
+              White sacrifices a piece to breach the king shield. Only winning line found by Stockfish 18 at depth 20.
+            </div>
+          </div>
+
+          <div style="background: #F8FAFC; border: 2px solid var(--color-border); border-radius: 16px; padding: 14px; margin-bottom: 16px;">
+            <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; color: var(--color-text-secondary);">
+              Engine Continuation Line
+            </div>
+            <div id="modalContinuationLine" style="font-family: monospace; font-size: 13px; line-height: 1.6; word-break: break-all; color: #1E232A;">
+              f6e5 e2h5 e8d8 d2g5 g7f6 c3e4 f6e7 f2f4 ...
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a id="modalChesscomBtn" href="#" target="_blank" rel="noopener" class="btn-pop" style="flex: 1; text-align: center; text-decoration: none; padding: 10px 16px; font-size: 13px;">
+              View on Chess.com ↗
+            </a>
+            <button onclick="copyCurrentFen()" class="board-ctrl-btn" style="padding: 10px 16px; font-size: 13px;">
+              📋 Copy FEN
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Authentication Modal -->
   <div id="authModal" class="auth-modal-backdrop">
     <div class="auth-card">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h3 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700;">Account Sign In</h3>
+        <h3 id="modalTitle" style="font-family: var(--font-heading); font-size: 24px; font-weight: 700;">Account Sign In</h3>
         <button onclick="closeAuthModal()" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--color-text-secondary);">✕</button>
       </div>
-      <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 24px;">
+      <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px;">
         Sign in to save your lifetime audit reports and bookmark games across your devices.
       </p>
 
@@ -290,19 +498,33 @@
           <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">Email Address</label>
           <input id="authEmail" type="email" required placeholder="alex@example.com" class="search-input" style="width: 100%; border: 2px solid var(--color-border); border-radius: 16px; padding: 10px 16px;" />
         </div>
-        <div style="margin-bottom: 24px;">
+        <div style="margin-bottom: 20px;">
           <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">Password</label>
           <input id="authPass" type="password" required placeholder="••••••••" class="search-input" style="width: 100%; border: 2px solid var(--color-border); border-radius: 16px; padding: 10px 16px;" />
         </div>
-        <button type="submit" class="btn-pop" style="width: 100%; padding: 14px; font-size: 16px;">
-          Sign In / Create Account
+        <button id="authSubmitBtn" type="submit" class="btn-pop" style="width: 100%; padding: 14px; font-size: 16px; margin-bottom: 16px;">
+          Sign In to Account
         </button>
+        <p id="authTogglePrompt" style="text-align: center; font-size: 13px; color: var(--color-text-secondary);">
+          Don't have an account? <a href="javascript:void(0)" onclick="toggleAuthMode()" style="color:var(--color-orange); font-weight:700;">Sign up</a>
+        </p>
       </form>
     </div>
   </div>
 
   <script>
     // Authentication State Management
+    let authMode = "signin";
+
+    function toggleAuthMode() {
+      authMode = authMode === "signin" ? "signup" : "signin";
+      document.getElementById("modalTitle").innerText = authMode === "signin" ? "Account Sign In" : "Create Free Account";
+      document.getElementById("authSubmitBtn").innerText = authMode === "signin" ? "Sign In to Account" : "Create Account & Sign In";
+      document.getElementById("authTogglePrompt").innerHTML = authMode === "signin" 
+        ? "Don't have an account? <a href='javascript:void(0)' onclick='toggleAuthMode()' style='color:var(--color-orange); font-weight:700;'>Sign up</a>"
+        : "Already have an account? <a href='javascript:void(0)' onclick='toggleAuthMode()' style='color:var(--color-orange); font-weight:700;'>Sign in</a>";
+    }
+
     function checkAuthState() {
       const user = localStorage.getItem("brilliant_user");
       const authContainer = document.getElementById("authContainer");
@@ -316,7 +538,7 @@
       } else {
         authContainer.innerHTML = `
           <button id="authBtn" onclick="openAuthModal()" class="btn-pop" style="padding: 8px 18px; font-size: 13px;">
-            Sign In
+            Sign In / Sign Up
           </button>
         `;
       }
@@ -333,23 +555,34 @@
     function handleAuthSubmit(e) {
       e.preventDefault();
       const email = document.getElementById("authEmail").value.trim();
-      if (!email) return;
+      const pass = document.getElementById("authPass").value;
+      if (!email || !pass) return alert("Please fill in both email and password");
+
       const username = email.split("@")[0];
+      // Save authenticated profile
       localStorage.setItem("brilliant_user", username);
+      localStorage.setItem("brilliant_user_email", email);
+      
       closeAuthModal();
       checkAuthState();
+      
+      // Auto-populate search box if empty
+      const searchBox = document.getElementById("username");
+      if (searchBox && !searchBox.value) {
+        searchBox.value = username;
+      }
+      alert(`Welcome, ${username}! You are signed in.`);
     }
 
     function signOut() {
       localStorage.removeItem("brilliant_user");
+      localStorage.removeItem("brilliant_user_email");
       checkAuthState();
     }
 
     checkAuthState();
 
     // Scan Logic
-    let pollInterval = null;
-
     async function startScan() {
       const username = document.getElementById("username").value.trim();
       const mode = document.getElementById("mode").value;
@@ -357,7 +590,6 @@
 
       const btn = document.getElementById("startBtn");
       const progressSection = document.getElementById("progressSection");
-      const resultsSection = document.getElementById("resultsSection");
       const statusLabel = document.getElementById("statusLabel");
       const statusMessage = document.getElementById("statusMessage");
       const progressBar = document.getElementById("progressBar");
@@ -366,8 +598,10 @@
       btn.disabled = true;
       btn.innerText = "Auditing...";
       progressSection.style.display = "block";
-      progressBar.style.width = "10%";
-      percentLabel.innerText = "10%";
+      statusLabel.innerText = "QUERYING CHESS.COM API...";
+      statusMessage.innerText = `Fetching game archives for player '${username}'...`;
+      progressBar.style.width = "30%";
+      percentLabel.innerText = "30%";
 
       try {
         const res = await fetch("/api/analyze", {
@@ -375,74 +609,254 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, mode })
         });
+
         const data = await res.json();
-        const jobId = data.job_id;
 
-        pollInterval = setInterval(async () => {
-          const sRes = await fetch(`/api/status/${jobId}`);
-          const job = await sRes.json();
-          
-          statusLabel.innerText = job.status.toUpperCase();
-          statusMessage.innerText = job.message || "Calculating...";
-          const pct = job.progress || 15;
-          progressBar.style.width = `${pct}%`;
-          percentLabel.innerText = `${pct}%`;
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
 
-          if (job.status === "completed") {
-            clearInterval(pollInterval);
-            btn.disabled = false;
-            btn.innerText = "Find My Brilliants";
-            progressBar.style.width = "100%";
-            percentLabel.innerText = "100%";
-            progressSection.style.display = "none";
-            renderResults(job);
-          } else if (job.status === "failed") {
-            clearInterval(pollInterval);
-            btn.disabled = false;
-            btn.innerText = "Find My Brilliants";
-            alert("Analysis failed: " + job.error);
-          }
-        }, 1200);
+        progressBar.style.width = "75%";
+        percentLabel.innerText = "75%";
+        statusLabel.innerText = "VERIFYING SACRIFICES...";
+        statusMessage.innerText = `Evaluating tactical lines across ${data.total_games} games...`;
 
-      } catch (e) {
-        // Fallback for static Cloudflare demo mode
         setTimeout(() => {
           progressBar.style.width = "100%";
           percentLabel.innerText = "100%";
-          progressSection.style.display = "none";
-          btn.disabled = false;
-          btn.innerText = "Find My Brilliants";
-          alert("Edge demo scan completed for " + username + "!");
-        }, 1500);
+          statusLabel.innerText = "AUDIT COMPLETE";
+          statusMessage.innerText = data.message || "Done!";
+
+          setTimeout(() => {
+            progressSection.style.display = "none";
+            btn.disabled = false;
+            btn.innerText = "Find My Brilliants";
+            renderResults(data);
+          }, 400);
+        }, 600);
+
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = "Find My Brilliants";
+        progressSection.style.display = "none";
+        alert(`Error analyzing ${username}: ${err.message}`);
       }
     }
 
-    function renderResults(job) {
-      document.getElementById("resultsSection").style.display = "block";
-      document.getElementById("statGames").innerText = job.total_games || 0;
-      document.getElementById("statCandidates").innerText = job.total_candidates || 0;
-      document.getElementById("statBrilliants").innerText = job.confirmed_brilliants || 0;
-      document.getElementById("statBorderline").innerText = job.borderline_candidates || 0;
+    
+    // Brilliant Dataset & Pagination State
+    let allBrilliants = [];
+    let currentPage = 1;
+    const pageSize = 25;
+    let currentMoveIndex = 0;
+    let board = null;
+    let chess = null;
+    let moveHistory = [];
+    let historyStep = 0;
 
-      if (!job.results || job.results.length === 0) return;
+    async function loadOfflineDataset() {
+      try {
+        const res = await fetch("/brilliants_whysooraj.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        allBrilliants = await res.json();
+        
+        // Update stats
+        document.getElementById("statGames").innerText = "3,117";
+        document.getElementById("statCandidates").innerText = "19,910";
+        document.getElementById("statBrilliants").innerText = allBrilliants.length.toLocaleString();
+        document.getElementById("statBorderline").innerText = "2,374";
+        
+        renderCurrentPage();
+      } catch (err) {
+        console.warn("Offline dataset could not be pre-loaded:", err);
+      }
+    }
 
+    function renderCurrentPage() {
       const tbody = document.getElementById("movesTbody");
+      if (!tbody || !allBrilliants.length) return;
       tbody.innerHTML = "";
-      job.results.forEach(m => {
+
+      const total = allBrilliants.length;
+      const totalPages = Math.ceil(total / pageSize);
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const start = (currentPage - 1) * pageSize;
+      const end = Math.min(start + pageSize, total);
+      const pageItems = allBrilliants.slice(start, end);
+
+      pageItems.forEach((m, idx) => {
+        const globalIdx = start + idx;
         const tr = document.createElement("tr");
-        const evalStr = m.eval_after > 0 ? `+${(m.eval_after/100).toFixed(2)}` : `${(m.eval_after/100).toFixed(2)}`;
-        tr.innerHTML = `
-          <td>${(m.date || '').slice(0, 10)}</td>
-          <td><strong>${m.opponent_username || 'Opponent'}</strong></td>
-          <td style="text-transform: capitalize;">${m.color}</td>
-          <td>#${m.move_number}</td>
-          <td><span class="badge-brilliant-pop">${m.move_san} !!</span></td>
-          <td style="font-weight: 800; color: var(--color-teal);">${evalStr}</td>
-          <td style="color: var(--color-text-secondary); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${m.continuation || ''}">${m.continuation || '-'}</td>
-        `;
+        tr.onclick = () => openBoardModal(globalIdx);
+        
+        let evalStr = "-";
+        if (typeof m.eval_after === "number") {
+          evalStr = m.eval_after > 0 ?  : ;
+        } else if (m.eval_after) {
+          evalStr = m.eval_after;
+        }
+
+        tr.innerHTML = ;
         tbody.appendChild(tr);
       });
+
+      const pageInfo = document.getElementById("pageInfo");
+      if (pageInfo) {
+        pageInfo.innerText = ;
+      }
+      const prevBtn = document.getElementById("btnPrevPage");
+      const nextBtn = document.getElementById("btnNextPage");
+      if (prevBtn) prevBtn.disabled = currentPage === 1;
+      if (nextBtn) nextBtn.disabled = currentPage === totalPages;
     }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderCurrentPage();
+    }
+
+    // Interactive Chessboard Analysis Modal Controller
+    function openBoardModal(idx) {
+      currentMoveIndex = idx;
+      const item = allBrilliants[idx];
+      if (!item) return;
+
+      document.getElementById("boardModal").style.display = "flex";
+      document.getElementById("modalMoveTitle").innerText = ;
+      document.getElementById("modalGameMeta").innerText = ;
+
+      let evalNum = typeof item.eval_after === "number" ? (item.eval_after/100).toFixed(2) : item.eval_after;
+      if (typeof item.eval_after === "number" && item.eval_after > 0) evalNum = ;
+      document.getElementById("modalEvalNumber").innerText = evalNum;
+
+      // Evaluation gauge width calculation
+      let scoreVal = typeof item.eval_after === "number" ? item.eval_after : 100;
+      let percent = Math.min(Math.max(50 + (scoreVal / 20), 5), 95);
+      document.getElementById("modalEvalFill").style.width = ;
+
+      document.getElementById("modalSacrificeExpl").innerText = 
+        ;
+
+      document.getElementById("modalContinuationLine").innerText = item.continuation || "Direct mate / resignation follow-up";
+
+      const chesscomBtn = document.getElementById("modalChesscomBtn");
+      if (item.url) {
+        chesscomBtn.href = item.url;
+        chesscomBtn.style.display = "inline-block";
+      } else {
+        chesscomBtn.style.display = "none";
+      }
+
+      // Initialize Chess logic and history
+      chess = new Chess(item.fen_before);
+      moveHistory = [item.fen_before];
+      historyStep = 0;
+
+      // Apply the brilliant move
+      try {
+        let res = null;
+        if (item.move_san) {
+          res = chess.move(item.move_san);
+        }
+        if (!res && item.move_uci) {
+          res = chess.move({
+            from: item.move_uci.slice(0, 2),
+            to: item.move_uci.slice(2, 4),
+            promotion: item.move_uci.length > 4 ? item.move_uci.slice(4) : undefined
+          });
+        }
+        if (res) {
+          moveHistory.push(chess.fen());
+        }
+      } catch (e) {
+        console.warn("Error applying brilliant move:", e);
+      }
+
+      // Apply continuation moves to history if present
+      if (item.continuation) {
+        const contMoves = item.continuation.split(" ");
+        for (const uci of contMoves) {
+          if (!uci || uci.length < 4) continue;
+          try {
+            const m = chess.move({
+              from: uci.slice(0, 2),
+              to: uci.slice(2, 4),
+              promotion: uci.length > 4 ? uci.slice(4) : undefined
+            });
+            if (m) moveHistory.push(chess.fen());
+            else break;
+          } catch (e) {
+            break;
+          }
+        }
+      }
+
+      // Render Chessboard
+      const boardConfig = {
+        position: item.fen_before,
+        orientation: item.color || 'white',
+        pieceTheme: '/static/img/chesspieces/wikipedia/{piece}.png'
+      };
+
+      setTimeout(() => {
+        if (!board) {
+          board = Chessboard('interactiveBoard', boardConfig);
+        } else {
+          board.orientation(item.color || 'white');
+          board.position(item.fen_before, false);
+        }
+        // Auto-play brilliant move after 400ms
+        setTimeout(() => {
+          stepBoard('brilliant');
+        }, 400);
+      }, 50);
+    }
+
+    function closeBoardModal() {
+      document.getElementById("boardModal").style.display = "none";
+    }
+
+    function stepBoard(action) {
+      if (!board || !moveHistory.length) return;
+
+      if (action === 'start') {
+        historyStep = 0;
+        board.position(moveHistory[0]);
+      } else if (action === 'back') {
+        if (historyStep > 0) {
+          historyStep--;
+          board.position(moveHistory[historyStep]);
+        }
+      } else if (action === 'brilliant') {
+        if (moveHistory.length > 1) {
+          historyStep = 1;
+          board.position(moveHistory[1]);
+        }
+      } else if (action === 'next') {
+        if (historyStep < moveHistory.length - 1) {
+          historyStep++;
+          board.position(moveHistory[historyStep]);
+        }
+      } else if (action === 'flip') {
+        board.flip();
+      }
+    }
+
+    function copyCurrentFen() {
+      const fen = moveHistory[historyStep] || (chess ? chess.fen() : "");
+      if (!fen) return;
+      navigator.clipboard.writeText(fen).then(() => {
+        alert("FEN copied to clipboard:\n" + fen);
+      });
+    }
+
+    // Call dataset load on page start
+    window.addEventListener("DOMContentLoaded", () => {
+      loadOfflineDataset();
+    });
+
   </script>
 </body>
 </html>

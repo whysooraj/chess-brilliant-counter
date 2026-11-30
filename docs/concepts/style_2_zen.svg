@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;display=swap');
+      .serif { font-family: 'Playfair Display', serif; }
+      .sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+    <radialGradient id="zenGlow" cx="70%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#EBF1ED" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#F7F9F7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background: Calm Linen / Wabi-sabi Off-White -->
+  <rect width="1600" height="1000" fill="#F8FAF8" />
+  <rect width="1600" height="1000" fill="url(#zenGlow)" />
+
+  <!-- Subtle Minimalist Grid Lines -->
+  <line x1="120" y1="0" x2="120" y2="1000" stroke="#E2E7E2" stroke-width="1" />
+  <line x1="800" y1="0" x2="800" y2="1000" stroke="#E2E7E2" stroke-width="0.7" stroke-dasharray="4 8" />
+  <line x1="1480" y1="0" x2="1480" y2="1000" stroke="#E2E7E2" stroke-width="1" />
+
+  <!-- Navigation Bar -->
+  <g transform="translate(160, 60)">
+    <circle cx="12" cy="14" r="10" fill="#2E4F3E" />
+    <text x="36" y="21" class="sans" font-size="19" font-weight="600" fill="#1C2D24" letter-spacing="-0.3px">kōhai.</text>
+    
+    <text x="1100" y="20" class="sans" font-size="14" fill="#66776E">Stockfish 18 NNUE</text>
+    <text x="1240" y="20" class="sans" font-size="14" fill="#66776E">Arch Linux</text>
+  </g>
+
+  <!-- Hero Content -->
+  <g transform="translate(160, 200)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="160" height="32" rx="16" fill="#E8EFEA" />
+    <text x="18" y="20" class="sans" font-size="12" font-weight="600" fill="#2E4F3E">STYLE 2 · NORDIC ZEN</text>
+
+    <!-- Main Title -->
+    <text x="0" y="110" class="serif" font-size="68" fill="#1C2D24" font-weight="600" letter-spacing="-1.5px">Silence the noise.</text>
+    <text x="0" y="185" class="serif" font-size="68" fill="#2E4F3E" font-style="italic" font-weight="500">Find the truth.</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="250" class="sans" font-size="19" fill="#5A6D63" font-weight="300" line-height="1.6">
+      A calm, unhurried engine inspecting every sacrifice in your Chess.com journey.
+    </text>
+    <text x="0" y="280" class="sans" font-size="19" fill="#5A6D63" font-weight="300">
+      Zero gamification. No artificial badges. Only pure calculation.
+    </text>
+
+    <!-- Floating Zen Input Bar -->
+    <g transform="translate(0, 350)">
+      <rect x="0" y="0" width="560" height="64" rx="18" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5" />
+      <text x="28" y="38" class="sans" font-size="16" fill="#88998F">whysooraj</text>
+      
+      <rect x="420" y="8" width="132" height="48" rx="14" fill="#2E4F3E" />
+      <text x="455" y="37" class="sans" font-size="14" font-weight="600" fill="#FFFFFF">Reflect →</text>
+    </g>
+
+    <!-- Metrics Row -->
+    <g transform="translate(0, 480)">
+      <g>
+        <text x="0" y="32" class="serif" font-size="36" fill="#1C2D24" font-weight="600">3,117</text>
+        <text x="0" y="56" class="sans" font-size="13" fill="#75887E">Games parsed</text>
+      </g>
+      <g transform="translate(180, 0)">
+        <text x="0" y="32" class="serif" font-size="36" fill="#1C2D24" font-weight="600">207,295</text>
+        <text x="0" y="56" class="sans" font-size="13" fill="#75887E">Plies inspected</text>
+      </g>
+      <g transform="translate(380, 0)">
+        <text x="0" y="32" class="serif" font-size="36" fill="#2E4F3E" font-weight="600">7 !!</text>
+        <text x="0" y="56" class="sans" font-size="13" fill="#75887E">True brilliants</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Artistic Minimalist Ceramic Chess Sculpture on the Right -->
+  <g transform="translate(960, 240)">
+    <!-- Soft shadow -->
+    <ellipse cx="260" cy="500" rx="180" ry="24" fill="#E2EAE4" />
+    
+    <!-- White Minimal Knight Piece -->
+    <path d="M 220 480 L 300 480 C 290 420 310 370 330 330 C 350 290 340 240 310 200 C 290 170 260 160 230 180 C 210 195 200 230 190 270 C 180 320 170 380 200 440 Z" 
+          fill="#FFFFFF" stroke="#D1DDD5" stroke-width="2" />
+    <circle cx="270" cy="220" r="4" fill="#2E4F3E" />
+    
+    <!-- Subtle matcha ribbon accent -->
+    <path d="M160,280 Q240,240 340,300" stroke="#7BA68D" stroke-width="4" fill="none" stroke-linecap="round" />
+  </g>
+</svg>
