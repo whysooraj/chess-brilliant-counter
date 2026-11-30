@@ -10,57 +10,95 @@ PIECE_VALUES: Dict[int, int] = {
     chess.KING: 20000,
 }
 
-def static_exchange_evaluation(board: chess.Board, to_square: chess.Square, target_piece_type: Optional[int] = None) -> int:
+def see_move(board: chess.Board, move: chess.Move) -> int:
     """
-    Standard Static Exchange Evaluation (SEE) using recursive/iterative minimax.
-    Determines the net material gain or loss resulting from a series of captures on `to_square`.
-    Returns value in centipawns (positive = side to move gains material, negative = loses material).
+    Standard Static Exchange Evaluation (SEE) using iterative minimax.
+    Determines net material balance resulting from an exchange sequence initiated by `move`.
+    Returns value in centipawns from the perspective of the side making `move`:
+    - Positive = material won
+    - Negative = material sacrificed / lost
+    - Zero = equal exchange
     """
-    if target_piece_type is None:
-        target_piece = board.piece_at(to_square)
-        if not target_piece:
-            return 0
-        target_piece_type = target_piece.piece_type
+    if move not in board.legal_moves:
+        return 0
 
-    gain: List[int] = [PIECE_VALUES.get(target_piece_type, 0)]
-    d = 0
+    from_sq = move.from_square
+    to_sq = move.to_square
 
-    # Clone board state for simulation
-    sim_board = board.copy(stack=False)
-    current_side = sim_board.turn
+    piece = board.piece_at(from_sq)
+    if not piece:
+        return 0
+
+    captured = board.piece_at(to_sq)
+    captured_val = PIECE_VALUES.get(captured.piece_type, 0) if captured else 0
+
+    gain: List[int] = [captured_val]
+
+    sim = board.copy(stack=False)
+    sim.push(move)
+    attacker_val = PIECE_VALUES.get(piece.piece_type, 0)
+
+    # Pawn promotion handling for the initial move
+    if piece.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
+        # Promotion to Queen adds queen value minus pawn
+        gain[0] += (PIECE_VALUES[chess.QUEEN] - PIECE_VALUES[chess.PAWN])
+        attacker_val = PIECE_VALUES[chess.QUEEN]
 
     while True:
-        # Find least valuable legal attacker for current_side on to_square
-        attackers = sim_board.attackers(current_side, to_square)
-        if not attackers:
-            break
-
-        best_attacker_sq = None
-        min_val = 999999
+        attackers = sim.attackers(sim.turn, to_sq)
+        best_sq = None
+        min_v = 999999
         for sq in attackers:
-            p = sim_board.piece_at(sq)
-            if p and PIECE_VALUES[p.piece_type] < min_val:
-                # Check if capture is legal (pin verification)
-                candidate_move = chess.Move(sq, to_square)
-                if candidate_move in sim_board.legal_moves:
-                    min_val = PIECE_VALUES[p.piece_type]
-                    best_attacker_sq = sq
+            p = sim.piece_at(sq)
+            if p and PIECE_VALUES.get(p.piece_type, 0) < min_v:
+                # Promotion legal move check
+                if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
+                    cand = chess.Move(sq, to_sq, promotion=chess.QUEEN)
+                else:
+                    cand = chess.Move(sq, to_sq)
 
-        if best_attacker_sq is None:
+                if cand in sim.legal_moves:
+                    min_v = PIECE_VALUES.get(p.piece_type, 0)
+                    best_sq = sq
+
+        if best_sq is None:
             break
 
-        attacker_piece = sim_board.piece_at(best_attacker_sq)
-        attacker_type = attacker_piece.piece_type
+        gain.append(attacker_val)
+        p = sim.piece_at(best_sq)
+        if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
+            attacker_val = PIECE_VALUES[chess.QUEEN]
+            sim.push(chess.Move(best_sq, to_sq, promotion=chess.QUEEN))
+        else:
+            attacker_val = PIECE_VALUES.get(p.piece_type, 0)
+            sim.push(chess.Move(best_sq, to_sq))
 
-        # Make capture
-        sim_board.push(chess.Move(best_attacker_sq, to_square))
-        d += 1
-        gain.append(PIECE_VALUES.get(attacker_type, 0) - gain[d - 1])
-        current_side = sim_board.turn
+    # Minimax backpropagation (exact Stockfish):
+    # A side will only recapture if it improves their score (score >= 0).
+    score = 0
+    for val in reversed(gain[1:]):
+        score = max(0, val - score)
+    return gain[0] - score
 
-    # Minimax backpropagation
-    while d > 1:
-        d -= 1
-        gain[d - 1] = max(gain[d - 1], -gain[d])
+def see_square(board: chess.Board, sq: chess.Square) -> int:
+    """
+    Evaluates net profit if side to move captures on `sq` with their least valuable legal attacker.
+    Returns 0 if no legal captures exist or if all captures lose material.
+    """
+    attackers = board.attackers(board.turn, sq)
+    best_move = None
+    min_v = 999999
+    for a in attackers:
+        p = board.piece_at(a)
+        if p and PIECE_VALUES.get(p.piece_type, 0) < min_v:
+            if p.piece_type == chess.PAWN and chess.square_rank(sq) in (0, 7):
+                m = chess.Move(a, sq, promotion=chess.QUEEN)
+            else:
+                m = chess.Move(a, sq)
+            if m in board.legal_moves:
+                min_v = PIECE_VALUES.get(p.piece_type, 0)
+                best_move = m
 
-    return gain[0] if gain else 0
+    if not best_move:
+        return 0
+    return max(0, see_move(board, best_move))

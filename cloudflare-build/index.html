@@ -368,6 +368,16 @@
                 </tr></tbody>
             </table>
           </div>
+          <!-- Pagination Control Bar -->
+          <div class="pagination-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-top: 2px solid var(--color-border); background: #FAFAFA; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-text-secondary);" id="pageInfo">
+              Showing 1-25 of 2,329 brilliant moves (Page 1 of 94)
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="board-ctrl-btn" id="btnPrevPage" onclick="changePage(-1)">◀ Prev</button>
+              <button class="board-ctrl-btn" id="btnNextPage" onclick="changePage(1)">Next ▶</button>
+            </div>
+          </div>
         </div>
       </section>
     </main>

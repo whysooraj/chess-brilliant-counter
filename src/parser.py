@@ -2,7 +2,7 @@ import io
 import chess
 import chess.pgn
 from typing import Optional, Dict, Any, List, Tuple
-from .see import static_exchange_evaluation, PIECE_VALUES
+from .see import see_move, see_square, PIECE_VALUES
 
 def parse_game(game_dict: Dict[str, Any], target_username: str = "whysooraj") -> Optional[Tuple[Dict[str, Any], List[Dict[str, Any]]]]:
     pgn_str = game_dict.get("pgn")
@@ -123,15 +123,13 @@ def parse_game(game_dict: Dict[str, Any], target_username: str = "whysooraj") ->
 
 def is_candidate_sacrifice(board: chess.Board, move: chess.Move) -> Tuple[bool, Optional[str]]:
     """
-    Enhanced Candidate Sacrifice Detection:
-    - Uses Static Exchange Evaluation (SEE) instead of naive attacker counting.
-    - Removes unconditional candidate flags for rook captures of minor pieces and queen captures.
-    - Accounts for pinned pieces and legal recaptures.
-    - Detects:
-        1. Destination sacrifices (landing on a square with negative SEE <= -150 cp).
-        2. Leaving valuable pieces en prise on other squares (net negative SEE <= -180 cp).
-        3. Exchange sacrifices (giving Rook for Minor or Queen for Rook/Minor where opponent has legal recapture).
-        4. Quiet deflection sacrifices (moving piece to a square that gives up defense of another piece or lures a king/queen).
+    Candidate Sacrifice Detection:
+    Calculates material balance AFTER simulating the actual move on the board.
+    Does NOT evaluate captures on the pre-move board as if the piece were already there.
+    Detects:
+    1. Direct destination sacrifices: Moving into an exchange where the move has net negative SEE (see_move < 0).
+    2. Left en prise: By moving, leaves a major/minor piece on another square that opponent can legally capture with positive profit (see_square >= 180).
+    3. Deflection / Delayed concession: Sacrificing defense of a piece.
     """
     if move not in board.legal_moves:
         return False, None
@@ -140,58 +138,26 @@ def is_candidate_sacrifice(board: chess.Board, move: chess.Move) -> Tuple[bool, 
     if not moving_piece:
         return False, None
 
-    moving_type = moving_piece.piece_type
-    captured = board.piece_at(move.to_square)
-    captured_type = captured.piece_type if captured else None
+    # 1. Direct Move SEE check:
+    # Does making this move directly sacrifice material on the destination square?
+    move_see = see_move(board, move)
+    if move_see <= -150:
+        return True, f"destination_sacrifice(see={move_see})"
 
-    # Never treat simple pawn pushes as piece sacrifices unless deflecting or promoting
-    turn = board.turn
-    opp_color = not turn
-
-    # 1. Exchange sacrifices with verified recapture:
-    # If Rook captures minor piece (N/B), only consider candidate if the destination is defended by opponent (negative SEE)
-    if moving_type == chess.ROOK and captured_type in [chess.KNIGHT, chess.BISHOP]:
-        dest_see = static_exchange_evaluation(board, move.to_square)
-        if dest_see < 0:
-            return True, f"exchange_sacrifice_rook_for_minor(see={dest_see})"
-
-    # If Queen captures minor or rook, only candidate if destination has negative SEE (true sacrifice, not free piece)
-    if moving_type == chess.QUEEN and captured_type in [chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN]:
-        dest_see = static_exchange_evaluation(board, move.to_square)
-        if dest_see <= -250:
-            return True, f"queen_sacrifice_capture(see={dest_see})"
-
-    # 2. Check destination SEE for any piece moving into harm's way
-    # If a piece moves to a square and SEE on that square from opponent's perspective yields material gain for opponent
-    # We simulate by pushing move and checking if opponent can capture with positive SEE
+    # 2. Check consequences AFTER pushing the move to resulting board state:
     board.push(move)
-    dest_sq = move.to_square
+    opp_side = board.turn
+    player_side = not opp_side
 
-    # Check if opponent can legally capture on dest_sq
-    opp_attackers = board.attackers(opp_color, dest_sq)
-    legal_opp_captures = [sq for sq in opp_attackers if chess.Move(sq, dest_sq) in board.legal_moves]
-
-    if legal_opp_captures and moving_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
-        # Opponent captures first on dest_sq
-        opp_see_gain = static_exchange_evaluation(board, dest_sq)
-        # If opponent stands to gain net material (>= 150 centipawns), player made a material sacrifice
-        if opp_see_gain >= 150:
-            board.pop()
-            return True, f"destination_sacrifice(opp_gain={opp_see_gain})"
-
-    # 3. Check if player left another piece en prise elsewhere on the board
+    # Check every player piece currently on the board:
+    # Did this move leave a valuable piece hanging / en prise with positive capture profit for opponent?
     for sq, p in board.piece_map().items():
-        if p.color == turn and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
-            if sq == dest_sq:
-                continue
-            # Can opponent legally capture this piece with profit?
-            piece_opp_attackers = board.attackers(opp_color, sq)
-            legal_attacks = [a for a in piece_opp_attackers if chess.Move(a, sq) in board.legal_moves]
-            if legal_attacks:
-                opp_profit = static_exchange_evaluation(board, sq)
-                if opp_profit >= 180:
-                    board.pop()
-                    return True, f"left_piece_en_prise({chess.piece_name(p.piece_type)}_at_{chess.square_name(sq)},opp_gain={opp_profit})"
+        if p.color == player_side and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
+            # Can opponent profit by capturing this piece?
+            opp_profit = see_square(board, sq)
+            if opp_profit >= 180:
+                board.pop()
+                return True, f"left_piece_en_prise({chess.piece_name(p.piece_type)}_at_{chess.square_name(sq)},opp_gain={opp_profit})"
 
     board.pop()
     return False, None

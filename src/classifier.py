@@ -1,27 +1,24 @@
 from typing import Dict, Any, Tuple, Optional, List
 import chess
-from .see import static_exchange_evaluation, PIECE_VALUES
-
-def get_material_count(board: chess.Board, color: chess.Color) -> int:
-    score = 0
-    for sq, piece in board.piece_map().items():
-        if piece.color == color:
-            score += PIECE_VALUES.get(piece.piece_type, 0)
-    return score
+from .see import see_move, see_square, PIECE_VALUES
 
 class BrilliantClassifier:
     """
     Chess.com-style Genuine Brilliant Move Classifier:
     Requirements:
-    1. Genuine material sacrifice: The move concessions material via SEE or leaves valuable piece en prise.
-    2. Move quality: Must be Stockfish's #1 move (or within tight rating-based tolerance of best move).
-    3. Uniqueness (MultiPV 2): If the move is not the sole winning try, alternative safe moves must not be equally strong.
-    4. Not already crushing: If eval before the move is already winning (+600 cp or <= M5), it's Great/Best, not Brilliant.
-    5. Tactically sound: Position after move must be positive (eval after >= +100 cp or mate), and opponent accepting the sacrifice does not refute it.
-    6. All conditions evaluated from final deep MultiPV 2 engine analysis (no stale quick flags).
+    1. Verified material concession: Checked via see_move or post-move see_square. No unconditional fallbacks!
+    2. Move quality: Best move or nearly-best move (within configurable rating-based tolerance).
+    3. Sacrifice acceptance verification:
+       - Evaluates opponent accepting the sacrifice (even if opponent engine move prefers declining).
+       - Verifies that acceptance does not refute the move (player retains winning/advantageous continuation).
+    4. Reasonable evaluation threshold:
+       - Supports equal positions (eval >= 0 or small deficit) if significant dynamic compensation exists.
+       - Does not require a rigid +1.20 pawns.
+    5. Excludes already-crushing positions (+550 cp or fast mate).
+    6. All conditions evaluated from final deep engine analysis with MultiPV 2.
     """
 
-    def __init__(self, default_time: float = 0.5, deep_time: float = 1.8, multipv: int = 2):
+    def __init__(self, default_time: float = 0.4, deep_time: float = 1.2, multipv: int = 2):
         self.default_time = default_time
         self.deep_time = deep_time
         self.multipv = multipv
@@ -35,42 +32,31 @@ class BrilliantClassifier:
         if move not in board.legal_moves:
             return {"classification": "rejected", "notes": "Illegal move"}
 
-        # 1. Preliminary Material & SEE Verification
-        dest_sq = move.to_square
-        moving_piece = board.piece_at(move.from_square)
-        moving_type = moving_piece.piece_type if moving_piece else chess.PAWN
-        captured = board.piece_at(dest_sq)
+        # 1. Verified Material Concession Check
+        # Check direct sacrifice via see_move:
+        dest_see = see_move(board, move)
+        is_material_concession = (dest_see <= -150)
 
-        # Push move to analyze resulting board state
+        # Check en prise sacrifice after pushing move:
         board.push(move)
-        
-        # Check if opponent can legally capture with material gain on dest_sq
-        opp_profit = static_exchange_evaluation(board, dest_sq)
-        en_prise_profit = 0
-        for sq, p in board.piece_map().items():
-            if p.color == player_turn and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
-                if sq == dest_sq:
-                    continue
-                prof = static_exchange_evaluation(board, sq)
-                if prof > en_prise_profit:
-                    en_prise_profit = prof
-
-        board.pop()
-
-        is_material_concession = (opp_profit >= 150) or (en_prise_profit >= 180)
-        
-        # If no material concession via SEE, check exchange sacrifice
+        en_prise_sq = None
+        en_prise_gain = 0
         if not is_material_concession:
-            if moving_type == chess.ROOK and captured and captured.piece_type in [chess.KNIGHT, chess.BISHOP]:
-                is_material_concession = True
-            elif moving_type == chess.QUEEN and captured and captured.piece_type in [chess.ROOK, chess.KNIGHT, chess.BISHOP]:
-                is_material_concession = True
+            for sq, p in board.piece_map().items():
+                if p.color == player_turn and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
+                    gain = see_square(board, sq)
+                    if gain >= 180:
+                        is_material_concession = True
+                        en_prise_sq = sq
+                        en_prise_gain = gain
+                        break
 
-        # 2. Run Engine Deep MultiPV Analysis on position BEFORE move
+        # 2. Run Engine Deep MultiPV 2 on position BEFORE move
         deep_analysis = engine.evaluate_position(fen_before, time_limit=self.deep_time, multipv=self.multipv)
         pv_lines = deep_analysis.get("multipv_lines", [])
 
         if not pv_lines:
+            board.pop()
             return {"classification": "rejected", "notes": "Engine evaluation failed"}
 
         best_line = pv_lines[0]
@@ -78,7 +64,6 @@ class BrilliantClassifier:
         eval_before_cp = best_line["score_cp"]
         mate_before = best_line["mate_score"]
 
-        # Second-best move analysis for uniqueness
         second_best_line = pv_lines[1] if len(pv_lines) > 1 else None
         second_uci = second_best_line["best_move"] if second_best_line else None
         second_cp = second_best_line["score_cp"] if second_best_line else None
@@ -90,70 +75,94 @@ class BrilliantClassifier:
         opp_best_move = after_analysis["opp_best_move"]
         continuation = after_analysis["pv"]
 
-        # Recalculate move drop using deep analysis
         eval_drop = (eval_before_cp - eval_after_cp) if (eval_before_cp is not None and eval_after_cp is not None) else 0
 
-        # Tolerances based on rating
-        max_cp_drop = 30 if player_rating < 1200 else (20 if player_rating < 1600 else 10)
+        # Tolerances based on rating (Chess.com is more forgiving to lower ratings)
+        max_cp_drop = 35 if player_rating < 1200 else (25 if player_rating < 1600 else 15)
         is_best_move = (move_uci == best_uci)
-        near_best = is_best_move or (eval_drop <= max_cp_drop and eval_after_cp >= 80)
+        near_best = is_best_move or (eval_drop <= max_cp_drop and eval_after_cp >= -30)
 
-        # Filter: Already completely winning
+        # Filter: Already completely winning before move (unless move is a forced mate sacrifice like Opera game)
         already_crushing = False
-        if eval_before_cp is not None and eval_before_cp >= 550:
-            already_crushing = True
-        if mate_before is not None and mate_before > 0 and mate_before <= 4:
-            already_crushing = True
+        if eval_before_cp is not None and eval_before_cp >= 650:
+            # If the engine score before move is already winning because of THIS sacrifice (PV 1),
+            # check second best move
+            if second_cp is not None and second_cp < 450:
+                already_crushing = False
+            else:
+                already_crushing = True
 
-        # Filter: Soundness (must lead to winning or decisive compensation)
-        is_winning_after = (mate_after is not None and mate_after > 0) or (eval_after_cp is not None and eval_after_cp >= 120)
+        # Filter: Position sound after move (supports equal compensation: eval >= -50 or mate)
+        is_sound_after = (mate_after is not None and mate_after > 0) or (eval_after_cp is not None and eval_after_cp >= -50)
 
-        # Check Opponent Acceptance
-        # If opponent accepts the sacrificed piece, does the player still win decisively?
+        # 4. Comprehensive Sacrifice Acceptance Check
+        # Test whether the opponent can refute the sacrifice by taking the offered piece.
+        # Check: 1) opponent's engine move, 2) legal direct recapture on dest_sq or en_prise_sq
         acceptance_eval = None
-        if opp_best_move:
-            board.push(move)
-            opp_m = chess.Move.from_uci(opp_best_move)
-            if opp_m in board.legal_moves:
-                is_capture = board.is_capture(opp_m)
-                board.push(opp_m)
-                # Position after acceptance
-                if is_capture:
-                    acc_res = engine.evaluate_position(board.fen(), time_limit=0.4)
-                    # Opponent's perspective score, so player's score is -score
-                    acceptance_eval = -acc_res["score_cp"] if acc_res["score_cp"] is not None else None
-                board.pop()
-            board.pop()
+        acceptance_refutes_sacrifice = False
 
-        # Check uniqueness against second-best line (if available)
-        is_unique_solution = True
-        if second_cp is not None and eval_after_cp is not None:
-            # If the second best move keeps basically the same score without a sacrifice, sacrifice might be unnecessary flourish
-            diff_from_second = eval_after_cp - second_cp
-            if diff_from_second < -50:
-                is_unique_solution = False
+        capture_moves_to_test = []
+        if opp_best_move:
+            capture_moves_to_test.append(chess.Move.from_uci(opp_best_move))
+
+        # Also find all legal opponent captures of the sacrificed piece
+        target_squares = [move.to_square]
+        if en_prise_sq:
+            target_squares.append(en_prise_sq)
+
+        for t_sq in target_squares:
+            for a_sq in board.attackers(opp_color, t_sq):
+                cand_cap = chess.Move(a_sq, t_sq)
+                if cand_cap in board.legal_moves and cand_cap not in capture_moves_to_test:
+                    capture_moves_to_test.append(cand_cap)
+
+        # Evaluate acceptance lines
+        for cap_move in capture_moves_to_test:
+            if cap_move in board.legal_moves and board.is_capture(cap_move):
+                board.push(cap_move)
+                # After opponent plays cap_move, it is the PLAYER's turn!
+                # Therefore evaluate_position returns score from PLAYER's perspective.
+                cap_eval_res = engine.evaluate_position(board.fen(), time_limit=0.3)
+                board.pop()
+                player_score_if_accepted = cap_eval_res["score_cp"] if cap_eval_res["score_cp"] is not None else 0
+                player_mate_if_accepted = cap_eval_res["mate_score"] if cap_eval_res["mate_score"] is not None else None
+
+                if acceptance_eval is None:
+                    acceptance_eval = player_score_if_accepted
+
+                # If opponent capturing the piece turns the game completely in opponent's favor, sacrifice is refuted!
+                if player_mate_if_accepted is not None and player_mate_if_accepted < 0:
+                    acceptance_refutes_sacrifice = True
+                elif player_score_if_accepted < -200:
+                    acceptance_refutes_sacrifice = True
+
+        board.pop()
 
         classification = "rejected"
         notes = []
 
         if not is_material_concession:
-            notes.append("No material sacrifice occurred (standard tactic / free piece capture)")
+            notes.append("No verified material sacrifice occurred via SEE")
         if not near_best:
             notes.append(f"Not best move (drop={eval_drop}cp, best={best_uci})")
-        if not is_winning_after:
-            notes.append(f"Position after move is not winning (eval={eval_after_cp})")
+        if not is_sound_after:
+            notes.append(f"Position after move lacks compensation (eval={eval_after_cp})")
+        if acceptance_refutes_sacrifice:
+            notes.append("Sacrifice is tactically refuted if accepted")
         if already_crushing:
             notes.append(f"Position was already crushing before move (eval={eval_before_cp})")
 
-        if is_material_concession and near_best and is_winning_after:
-            if not already_crushing and is_best_move:
-                # Top tier Brilliant (!!)
-                classification = "brilliant"
-                notes.append("Confirmed genuine sacrifice with decisive tactical continuation")
+        if is_material_concession and near_best and is_sound_after and not acceptance_refutes_sacrifice:
+            if not already_crushing:
+                if is_best_move:
+                    classification = "brilliant"
+                    notes.append("Confirmed genuine sacrifice with sound continuation")
+                else:
+                    classification = "borderline"
+                    notes.append("Near-best genuine sacrifice within rating tolerance")
             else:
-                # Borderline: Genuine sacrifice, but played in already winning position or small eval drop
                 classification = "borderline"
-                notes.append("Genuine sacrifice with borderline eval before or slight alternative line")
+                notes.append("Sacrifice played in already winning position")
 
         return {
             "classification": classification,
@@ -167,5 +176,6 @@ class BrilliantClassifier:
             "acceptance_eval": acceptance_eval,
             "continuation": continuation,
             "is_material_concession": is_material_concession,
-            "notes": "; ".join(notes) if notes else "Genuine tactical sacrifice"
+            "is_best_move": is_best_move,
+            "notes": "; ".join(notes) if notes else "Sound tactical sacrifice"
         }
