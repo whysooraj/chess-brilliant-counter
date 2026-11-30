@@ -13,7 +13,7 @@ import chess
 
 console = Console()
 
-def run_rescan(limit: int = 100):
+def run_rescan(limit: int = 500):
     db = Database("data/chess_brilliants.db")
     conn = db.get_connection()
     engine = StockfishEngine(threads=4, hash_mb=1024, db_conn=conn)
@@ -30,12 +30,14 @@ def run_rescan(limit: int = 100):
     """, (limit,))
     candidates = cur.fetchall()
 
-    console.print(f"[bold cyan]Running V2 Benchmark on {len(candidates)} candidates...[/bold cyan]")
+    console.print(f"[bold cyan]Running V2 Rescan on {len(candidates)} candidates...[/bold cyan]")
     start_time = time.time()
 
     brilliant_count = 0
     borderline_count = 0
     rejected_count = 0
+    eliminated_by_see = 0
+    sent_to_stockfish = 0
     durations = []
 
     results_to_save = []
@@ -51,6 +53,7 @@ def run_rescan(limit: int = 100):
         is_cand, cand_reason = is_candidate_sacrifice(b, m)
 
         if not is_cand:
+            eliminated_by_see += 1
             classification = "rejected"
             notes = "Filtered: Not a material sacrifice via SEE (free capture, equal trade, or already hanging piece)"
             best_uci = uci
@@ -61,6 +64,7 @@ def run_rescan(limit: int = 100):
             continuation = ""
             rejected_count += 1
         else:
+            sent_to_stockfish += 1
             ver = classifier.verify_candidate(engine, fen_before, uci, player_rating=player_rating)
             classification = ver["classification"]
             notes = ver.get("notes", "")
@@ -113,8 +117,10 @@ def run_rescan(limit: int = 100):
     avg_time = sum(durations) / len(durations) if durations else 0
     max_time = max(durations) if durations else 0
 
-    console.print(f"[bold green]V2 Benchmark Complete![/bold green]")
+    console.print(f"[bold green]V2 Scaled Benchmark Complete![/bold green]")
     console.print(f"Total processed: {len(candidates)}")
+    console.print(f"Eliminated by SEE / Identity: {eliminated_by_see}")
+    console.print(f"Sent to Stockfish: {sent_to_stockfish}")
     console.print(f"Confirmed Brilliant (!!): {brilliant_count}")
     console.print(f"Borderline: {borderline_count}")
     console.print(f"Rejected: {rejected_count}")
@@ -124,4 +130,4 @@ def run_rescan(limit: int = 100):
     engine.close()
 
 if __name__ == "__main__":
-    run_rescan(100)
+    run_rescan(300)

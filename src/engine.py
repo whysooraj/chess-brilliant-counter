@@ -19,7 +19,9 @@ class StockfishEngine:
 
         self.threads = threads
         self.hash_mb = hash_mb
-        self.engine_version = "Stockfish_18_AVX2"
+        # Derive engine signature from binary hash to automatically invalidate cache on binary change
+        bin_bytes = Path(self.binary_path).read_bytes()[:65536] if os.path.exists(self.binary_path) else b''
+        self.engine_version = f"Stockfish_18_{hashlib.sha256(bin_bytes).hexdigest()[:16]}"
         self.engine: Optional[chess.engine.SimpleEngine] = None
         self.db_conn = db_conn
         self._start_engine()
