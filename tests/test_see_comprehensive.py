@@ -75,3 +75,12 @@ class TestSEEComprehensive(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_pawn_recapture_on_promotion_rank(self):
+        # White pawn on e7 captures Black rook on d8 promoting to Queen: net gain 1300
+        # If Black recaptures on d8 with Queen:
+        # e.g. Black Queen on a5 recaptures on d8 (Qa5xd8):
+        # White gains 500 (Rook) + 800 (promotion to Q) - 900 (lost White Queen to Black Qa5) = +400!
+        b = chess.Board("3r2k1/4P3/8/q7/8/8/8/4K3 w - - 0 1")
+        m = chess.Move.from_uci("e7d8q")
+        self.assertEqual(see_move(b, m), 400)

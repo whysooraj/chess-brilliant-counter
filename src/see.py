@@ -14,11 +14,13 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
     """
     Standard Static Exchange Evaluation (SEE) using iterative minimax backpropagation.
     Determines net material balance resulting from an exchange sequence initiated by `move`.
-    Accurately accounts for:
-    - Normal captures
-    - En passant captures (captured pawn is not on the destination square)
-    - Specific promotions and underpromotions on initial move and subsequent recaptures
-    - Absolute pins and king safety checks on recaptures
+
+    Promotion approximation note:
+    - The initial move respects the exact promotion piece specified by `move.promotion`.
+    - For subsequent pawn recaptures on the promotion rank, Queen promotion is used as a standard
+      material-maximizing approximation. While standard for static material evaluations, it does not
+      replace full tactical tree search by Stockfish for underpromotion stalemate/check subtleties.
+
     Returns centipawns from the perspective of the side making `move`:
     - Positive = material won
     - Negative = material sacrificed / lost
@@ -68,8 +70,6 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
             p_val = PIECE_VALUES.get(p.piece_type, 0)
             if p_val < min_v:
                 if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
-                    # In an exchange on the promotion rank, the recapturing side chooses Queen
-                    # to maximize recapture value unless underpromotion avoids stalemate (rare in tactical exchanges)
                     cand = chess.Move(sq, to_sq, promotion=chess.QUEEN)
                 else:
                     cand = chess.Move(sq, to_sq)
@@ -85,11 +85,8 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
         gain.append(attacker_val)
         p = sim.piece_at(best_sq)
         if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
-            # Recapturing pawn promoted
-            prom_piece = best_cand.promotion or chess.QUEEN
-            prom_val = PIECE_VALUES.get(prom_piece, PIECE_VALUES[chess.QUEEN])
+            prom_val = PIECE_VALUES[chess.QUEEN]
             attacker_val = prom_val
-            # Account for the net material value of the promoted piece
             gain[-1] += (prom_val - PIECE_VALUES[chess.PAWN])
         else:
             attacker_val = PIECE_VALUES.get(p.piece_type, 0)

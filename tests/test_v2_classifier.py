@@ -16,7 +16,6 @@ class TestChessBrilliantV2(unittest.TestCase):
         cls.engine.close()
 
     def test_free_rook_capture_not_sacrifice(self):
-        # Free capture: c4e4 Bxe4 is not a sacrifice
         fen = "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6"
         board = chess.Board(fen)
         move = chess.Move.from_uci("c4e4")
@@ -24,7 +23,6 @@ class TestChessBrilliantV2(unittest.TestCase):
         self.assertFalse(is_cand, "Free rook capture was falsely flagged as a sacrifice")
 
     def test_defended_piece_not_sacrifice(self):
-        # Defended capture: d4e5 dxe5 is not a sacrifice
         fen = "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4"
         board = chess.Board(fen)
         move = chess.Move.from_uci("d4e5")
@@ -72,15 +70,42 @@ class TestChessBrilliantV2(unittest.TestCase):
         res = self.classifier.verify_candidate(self.engine, fen, move_uci, player_rating=1500)
         self.assertEqual(res["classification"], "rejected", "Quiet non-sacrifice must be rejected")
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_already_hanging_piece_not_new_sacrifice(self):
-        # White knight on a4 is ALREADY hanging to Black queen on a5 before White moves.
-        # White plays h2-h3 (quiet pawn push on other side of board).
-        # Since Na4 was already hanging, h2-h3 must NOT be flagged as a newly sacrificed piece candidate!
+        # White knight on a4 is ALREADY hanging to Black queen on a5.
+        # White plays h2-h3 (quiet move elsewhere). Must NOT be flagged as new sacrifice!
         fen = "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10"
         board = chess.Board(fen)
         move = chess.Move.from_uci("h2h3")
         is_cand, reason = is_candidate_sacrifice(board, move)
-        self.assertFalse(is_cand, f"Move h2h3 was falsely flagged as sacrifice due to pre-existing hanging piece: {reason}")
+        self.assertFalse(is_cand, f"Move h2h3 was falsely flagged: {reason}")
+
+    def test_moving_already_hanging_knight_to_attacked_square(self):
+        # White knight on a4 is ALREADY hanging to Black queen on a5.
+        # White moves that same knight to c5 (where it is attacked by pawn b6).
+        # Since Na4 was already hanging, moving it to c5 is NOT a new sacrifice!
+        fen = "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10"
+        board = chess.Board(fen)
+        move = chess.Move.from_uci("a4c5")
+        is_cand, reason = is_candidate_sacrifice(board, move)
+        self.assertFalse(is_cand, f"Moving already hanging knight was falsely flagged: {reason}")
+
+    def test_moving_already_hanging_bishop_to_attacked_square(self):
+        # White bishop on a4 is ALREADY hanging to Black queen on a5.
+        # Moving bishop to c6 (attacked by pawn b7/d7) is not a new sacrifice.
+        fen = "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10"
+        board = chess.Board(fen)
+        move = chess.Move.from_uci("a4c6")
+        is_cand, reason = is_candidate_sacrifice(board, move)
+        self.assertFalse(is_cand, f"Moving already hanging bishop was falsely flagged: {reason}")
+
+    def test_moving_already_hanging_rook_to_attacked_square(self):
+        # White rook on a4 is ALREADY hanging to Black queen on a5.
+        # Moving rook to c4 (attacked by pawn d5) is not a new sacrifice.
+        fen = "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10"
+        board = chess.Board(fen)
+        move = chess.Move.from_uci("a4c4")
+        is_cand, reason = is_candidate_sacrifice(board, move)
+        self.assertFalse(is_cand, f"Moving already hanging rook was falsely flagged: {reason}")
+
+if __name__ == "__main__":
+    unittest.main()
