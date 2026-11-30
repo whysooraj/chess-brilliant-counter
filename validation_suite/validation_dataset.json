@@ -7,7 +7,7 @@
     "source": "Paul Morphy vs Duke Karl / Count Isouard (Paris 1858)",
     "category": "queen_deflection_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Morphy sacrifices queen to deflect the d7 knight, forcing 16... Nxb8 17. Rd8# checkmate."
+    "reasoning": "Morphy deflects the d7 knight with 16. Qb8+! forcing 16... Nxb8 17. Rd8# checkmate."
   },
   {
     "id": "brill_002_fischer_byrne_be6",
@@ -17,7 +17,7 @@
     "source": "Donald Byrne vs Bobby Fischer (New York 1956)",
     "category": "queen_sacrifice_attack",
     "expected_classification": "brilliant",
-    "reasoning": "Fischer leaves queen en prise on b6 with 17... Be6!!; after 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ Black launches decisive mating attack."
+    "reasoning": "Fischer leaves queen en prise on b6 with 17... Be6!!; after 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ Black mounts an unstoppable attack."
   },
   {
     "id": "brill_003_carlsen_karjakin_qh6",
@@ -37,7 +37,7 @@
     "source": "Stefan Levitsky vs Frank Marshall (Breslau 1912)",
     "category": "queen_deflection_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Marshall places queen where it can be captured 3 different ways (hxg3, fxg3, Qxg3), all leading to crushing knight forks or mate."
+    "reasoning": "Marshall drops queen onto g3 where it can be captured 3 ways (hxg3, fxg3, Qxg3), all leading to crushing forks or mate."
   },
   {
     "id": "brill_005_kasparov_topalov_rxd4",
@@ -47,7 +47,7 @@
     "source": "Garry Kasparov vs Veselin Topalov (Wijk aan Zee 1999)",
     "category": "rook_clearance_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Kasparov gives up rook on d4 to drag Black king across the board with 25. Re7+ Kb6 26. Qxd4+ Kxa5."
+    "reasoning": "Kasparov sacrifices rook on d4 to initiate king hunt: 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+."
   },
   {
     "id": "brill_006_rotlewi_rubinstein_rxc3",
@@ -57,7 +57,7 @@
     "source": "Georg Rotlewi vs Akiba Rubinstein (Lodz 1907)",
     "category": "rook_deflection_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Rubinstein gives up rook and queen on consecutive moves (22... Rxc3! 23. gxh4 Rd2!! 24. Qxd2 Bxe4+)."
+    "reasoning": "Rubinstein sacrifices rook with 22... Rxc3!! leading to 23. gxh4 Rd2!! 24. Qxd2 Bxe4+ 25. Qg2 Rh3."
   },
   {
     "id": "brill_007_lasker_bauer_bxh7",
@@ -87,7 +87,7 @@
     "source": "Adolf Anderssen vs Jean Dufresne (Berlin 1852)",
     "category": "queen_deflection_mate",
     "expected_classification": "brilliant",
-    "reasoning": "Anderssen gives up queen on d7 to force king into double check: 21... Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7#."
+    "reasoning": "Anderssen gives up queen on d7: 21... Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7#."
   },
   {
     "id": "brill_010_nezhmetdinov_chernikov_qxf6",
@@ -97,20 +97,10 @@
     "source": "Rashid Nezhmetdinov vs Oleg Chernikov (Rostov-on-Don 1962)",
     "category": "queen_sacrifice_positional",
     "expected_classification": "brilliant",
-    "reasoning": "Nezhmetdinov gives up queen for bishop and knight, launching an unanswerable initiative with bishops and knights."
+    "reasoning": "Nezhmetdinov sacrifices queen for bishop and knight, launching an unanswerable initiative."
   },
   {
-    "id": "brill_011_kasparov_karpov_nd3",
-    "fen": "r2qr1k1/5ppp/p4n2/1pbP1bB1/1n6/N1N2B2/PP1Q1PPP/3R1RK1 b - - 1 16",
-    "move_uci": "b4d3",
-    "move_san": "Nd3",
-    "source": "Anatoly Karpov vs Garry Kasparov (Moscow 1985)",
-    "category": "octopus_knight_outpost",
-    "expected_classification": "brilliant",
-    "reasoning": "Kasparov plants the historic octopus knight on d3, dominating White's entire position."
-  },
-  {
-    "id": "brill_012_deep_blue_kasparov_nxe6",
+    "id": "brill_011_deep_blue_kasparov_nxe6",
     "fen": "r1bqkb1r/pp1n1pp1/2p1pn1p/6N1/3P4/3B1N2/PPP2PPP/R1BQK2R w KQkq - 0 8",
     "move_uci": "g5e6",
     "move_san": "Nxe6",
@@ -120,17 +110,7 @@
     "reasoning": "Deep Blue sacrifices knight on e6 to shatter Kasparov's kingside and expose king in the center."
   },
   {
-    "id": "brill_013_shirov_topalov_bh3",
-    "fen": "8/8/4kpp1/3p1b2/p6P/2B5/6P1/6K1 b - - 0 47",
-    "move_uci": "f5h3",
-    "move_san": "Bh3",
-    "source": "Veselin Topalov vs Alexei Shirov (Linares 1998)",
-    "category": "endgame_clearance_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Shirov throws away bishop on h3 to vacate f5 for the king and force White's g2 pawn off its square."
-  },
-  {
-    "id": "brill_014_tal_larsen_nd5",
+    "id": "brill_012_tal_larsen_nd5",
     "fen": "rqb2rk1/3nbppp/p2pp3/6P1/1p1BPP2/2NB1Q2/PPP4P/2KR3R w - - 0 16",
     "move_uci": "c3d5",
     "move_san": "Nd5",
@@ -140,7 +120,7 @@
     "reasoning": "Tal offers knight on d5: 16... exd5 17. exd5 f5 18. Rde1 Rf7 19. h4 Bb7 with crushing kingside breakthrough."
   },
   {
-    "id": "brill_015_anand_aronian_bc5",
+    "id": "brill_013_anand_aronian_bc5",
     "fen": "2rq1rk1/pb1n1ppN/3bp3/1p6/3P1Pn1/P1NB4/1PQ3PP/R1B2RK1 b - - 0 15",
     "move_uci": "d6c5",
     "move_san": "Bc5",
@@ -150,7 +130,7 @@
     "reasoning": "Anand sacrifices bishop on c5 followed by 16... Nde5!! to overpower White's center and king."
   },
   {
-    "id": "brill_016_botvinnik_capablanca_ba3",
+    "id": "brill_014_botvinnik_capablanca_ba3",
     "fen": "8/p3q1kp/1p2Pnp1/3pQ3/2pP4/1nP3N1/1B4PP/6K1 w - - 5 30",
     "move_uci": "b2a3",
     "move_san": "Ba3",
@@ -160,7 +140,7 @@
     "reasoning": "Botvinnik deflects Capablanca's queen away from the d6 pawn with 30. Ba3!! Qxa3 31. Nh5+ gxh5 32. Qg5+ Kf8 33. Qxf6+."
   },
   {
-    "id": "brill_017_petrosian_pachman_qxf6",
+    "id": "brill_015_petrosian_pachman_qxf6",
     "fen": "r1br4/1p2npkp/3Bpbp1/pqp5/2N1R3/1P1P1QP1/1PP2PBP/R5K1 w - - 6 19",
     "move_uci": "f3f6",
     "move_san": "Qxf6+",
@@ -170,7 +150,7 @@
     "reasoning": "Petrosian gives up queen with 19. Qxf6+! Kxf6 20. Be5+ Kg5 21. Bg7! creating an unstoppable mating net."
   },
   {
-    "id": "brill_018_spassky_petrosian_ng5",
+    "id": "brill_016_spassky_petrosian_ng5",
     "fen": "r2qrb1k/1p1b2p1/p3p1Qp/7n/3pN3/1B6/PPP4P/1K3RR1 w - - 0 24",
     "move_uci": "e4g5",
     "move_san": "Ng5",
@@ -180,7 +160,7 @@
     "reasoning": "Spassky sacrifices knight on g5: 24... hxg5 25. Rxg5 Nf6 26. Rxf6 Qxf6 27. Rh5+ Kg8 28. Bxf7+."
   },
   {
-    "id": "brill_019_morphy_paulsen_qxf3",
+    "id": "brill_017_morphy_paulsen_qxf3",
     "fen": "4r1k1/p1pb1ppp/Qbp1r3/8/1P6/2Pq1B2/R2P1PPP/2B2RK1 b - - 4 17",
     "move_uci": "d3f3",
     "move_san": "Qxf3",
@@ -190,7 +170,7 @@
     "reasoning": "Morphy blows up White's kingside shelter with 17... Qxf3! 18. gxf3 Rg6+ 19. Kh1 Bh3 with decisive mating net."
   },
   {
-    "id": "brill_020_polugaevsky_nezhmetdinov_rxf4",
+    "id": "brill_018_polugaevsky_nezhmetdinov_rxf4",
     "fen": "r5k1/ppp2r1p/3p3b/3Pn3/1n2PPp1/1P2K1P1/PBB1N2q/R2Q3R b - - 2 24",
     "move_uci": "f7f4",
     "move_san": "Rxf4",
@@ -200,7 +180,7 @@
     "reasoning": "Nezhmetdinov sacrifices rook on f4, allowing his queen on h2 to be taken (25. Rxh2 Rf3+ 26. Kd4 Bg7!!)."
   },
   {
-    "id": "brill_021_marshall_burn_bxh7",
+    "id": "brill_019_marshall_burn_bxh7",
     "fen": "rn1q1rk1/pb3ppp/1p3b2/2pp4/3P3P/2NBPN2/PP3PP1/R2QK2R w KQ - 0 11",
     "move_uci": "d3h7",
     "move_san": "Bxh7+",
@@ -210,7 +190,7 @@
     "reasoning": "Textbook sound Greek Gift with h4 pawn supported: 11. Bxh7+! Kxh7 12. Ng5+ Kh6 13. Qc2 g6 14. h5."
   },
   {
-    "id": "brill_022_geller_euwe_rh8",
+    "id": "brill_020_geller_euwe_rh8",
     "fen": "2r1nr2/pb1p1kpQ/4qp1B/1p6/3P3R/P5N1/6PP/R5K1 b - - 2 22",
     "move_uci": "f8h8",
     "move_san": "Rh8",
@@ -220,2283 +200,2053 @@
     "reasoning": "Euwe offers rook on h8: 23. Qxh8 Rc2! activating rook on the 7th rank with decisive counter-attack."
   },
   {
-    "id": "brill_023_bodens_mate_sac",
-    "fen": "2kr1b1r/pp1n1ppp/2p1pn2/8/5B2/2NP1B1P/PPP2PP1/R4RK1 w - - 0 12",
-    "move_uci": "f3c6",
-    "move_san": "Bxc6",
-    "source": "Tactical Study: Boden's Mate motif",
-    "category": "bishop_sacrifice_mate",
+    "id": "brill_021_reti_tartakower_qd8",
+    "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+    "move_uci": "d3d8",
+    "move_san": "Qd8+",
+    "source": "Richard Reti vs Savielly Tartakower (Vienna 1910)",
+    "category": "queen_sacrifice_double_check_mate",
     "expected_classification": "brilliant",
-    "reasoning": "Bxc6! sacrifices bishop to shatter c-file pawns and deliver mate with Ba6#."
+    "reasoning": "Reti sacrifices queen with 9. Qd8+! Kxd8 10. Bg5+ Kc7 11. Bd8# checkmate."
   },
   {
-    "id": "brill_024_blackburne_queen_deflection",
-    "fen": "r4rk1/pp1b1ppp/1q2p3/3pP3/8/1P1B4/P4PPP/R2QR1K1 w - - 0 18",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Tactical Study: Blackburne kingside assault",
-    "category": "greek_gift_attack",
+    "id": "brill_022_lasker_thomas_qh7",
+    "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+    "move_uci": "h5h7",
+    "move_san": "Qxh7+",
+    "source": "Edward Lasker vs Sir George Thomas (London 1912)",
+    "category": "queen_sacrifice_king_hunt",
     "expected_classification": "brilliant",
-    "reasoning": "Bxh7+! Kxh7 18. Qh5+ Kg8 19. Re3 with decisive mating attack."
+    "reasoning": "Lasker sacrifices queen with 11. Qxh7+! Kxh7 12. Nxf6+ Kh6 13. Neg4+ Kg5 14. h4+ Kf4 15. g3+ Kf3 16. Be2+ Kg2 17. Rh2+ Kg1 18. Kd2#."
   },
   {
-    "id": "brill_025_rook_deflection_back_rank",
-    "fen": "5rk1/5ppp/8/8/8/8/1R3PPP/4R1K1 w - - 0 1",
-    "move_uci": "e1e8",
-    "move_san": "Re8",
-    "source": "Endgame Study: Rook overload",
-    "category": "rook_overload_sacrifice",
+    "id": "brill_023_steinitz_bardeleben_re7",
+    "fen": "r1r1k3/pp1qn2p/5pp1/3p2N1/6Q1/8/PP3PPP/2R1R1K1 w - - 2 22",
+    "move_uci": "e1e7",
+    "move_san": "Rxe7+",
+    "source": "Wilhelm Steinitz vs Curt von Bardeleben (Hastings 1895)",
+    "category": "rook_sacrifice_deflection",
     "expected_classification": "brilliant",
-    "reasoning": "Re8!! sacrifices rook into capture to deflect f8 defender and mate on b8."
+    "reasoning": "Steinitz deflects Black pieces with 22. Rxe7+! leading to perpetual rook attacks and decisive material win."
   },
   {
-    "id": "brill_hist_026",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #26",
-    "category": "minor_piece_sacrifice",
+    "id": "brill_024_fischer_benko_rf6",
+    "fen": "r3qr1k/pp3pbp/2pn4/7Q/3pP3/2NB3P/PPP3P1/R4RK1 w - - 0 19",
+    "move_uci": "f1f6",
+    "move_san": "Rf6",
+    "source": "Bobby Fischer vs Pal Benko (New York 1963)",
+    "category": "rook_interference_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+    "reasoning": "Fischer plays 19. Rf6!!, interfering with Black pawn advance f7-f5 to force 20. e5 h6 21. Ne2 with mate."
   },
   {
-    "id": "brill_hist_027",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #27",
-    "category": "minor_piece_sacrifice",
+    "id": "brill_025_capablanca_bernstein_qb2",
+    "fen": "3r2k1/p4ppp/1q6/8/8/2R1P3/P3QPPP/6K1 b - - 0 29",
+    "move_uci": "b6b2",
+    "move_san": "Qb2",
+    "source": "Ossip Bernstein vs Jose Raul Capablanca (Moscow 1914)",
+    "category": "queen_deflection_back_rank",
     "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+    "reasoning": "Capablanca plays 29... Qb2!!; if 30. Qxb2 Rd1# is back-rank checkmate, and White cannot defend both threats."
   },
   {
-    "id": "brill_hist_028",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #28",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_029",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #29",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_030",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #30",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_031",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #31",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_032",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #32",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_033",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #33",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_034",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #34",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_035",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #35",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_036",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #36",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_037",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #37",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_038",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #38",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_039",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #39",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_040",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #40",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_041",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #41",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_042",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #42",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_043",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #43",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_044",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #44",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_045",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #45",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_046",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #46",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_047",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #47",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_048",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #48",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_049",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #49",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "brill_hist_050",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "move_uci": "c4f7",
-    "move_san": "Bxf7+",
-    "source": "Master Classical Collection #50",
-    "category": "minor_piece_sacrifice",
-    "expected_classification": "brilliant",
-    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
-  },
-  {
-    "id": "neg_quiet_001",
-    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
-    "move_uci": "e7e5",
-    "move_san": "e5",
-    "source": "Standard Opening Theory #1",
-    "category": "quiet_positional",
+    "id": "neg_quiet_001_1000592550",
+    "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/2B1P3/2P2Q2/PP1P1PPP/RNB1K1NR w KQkq - 0 5",
+    "move_uci": "g2g4",
+    "move_san": "g4",
+    "source": "TheCamel30 vs whysooraj (2026.07.17)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Open game standard response"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_002",
-    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "d2d4",
-    "move_san": "d4",
-    "source": "Standard Opening Theory #2",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "French defense central advance"
-  },
-  {
-    "id": "neg_quiet_003",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
-    "move_uci": "e4d5",
-    "move_san": "exd5",
-    "source": "Standard Opening Theory #3",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Scandinavian pawn exchange"
-  },
-  {
-    "id": "neg_quiet_004",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "move_uci": "b8c6",
-    "move_san": "Nc6",
-    "source": "Standard Opening Theory #4",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "King's pawn knight development"
-  },
-  {
-    "id": "neg_quiet_005",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "source": "Standard Opening Theory #5",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Italian Game bishop development"
-  },
-  {
-    "id": "neg_quiet_006",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-    "move_uci": "f8c5",
-    "move_san": "Bc5",
-    "source": "Standard Opening Theory #6",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Giuoco Piano quiet development"
-  },
-  {
-    "id": "neg_quiet_007",
-    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "id": "neg_quiet_002_1000592550",
+    "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/2B1P1P1/2P2Q2/PP1P1P1P/RNB1K1NR b KQkq - 0 5",
     "move_uci": "d7d6",
     "move_san": "d6",
-    "source": "Standard Opening Theory #7",
-    "category": "quiet_positional",
+    "source": "TheCamel30 vs whysooraj (2026.07.17)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Solid pawn chain reinforcement"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_008",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
-    "move_uci": "c2c3",
-    "move_san": "c3",
-    "source": "Standard Opening Theory #8",
-    "category": "quiet_positional",
+    "id": "neg_quiet_003_1003240550",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3pp3/2B1N3/5N2/PPPP1PPP/R1BQK2R w KQkq - 0 6",
+    "move_uci": "c4b5",
+    "move_san": "Bb5",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Quiet pawn preparation for d4"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_009",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "source": "Standard Opening Theory #9",
-    "category": "quiet_positional",
+    "id": "neg_quiet_004_1003240550",
+    "fen": "r1bqkb1r/p1p2ppp/2p5/4N3/4p3/8/PPPP1PPP/R1BQK2R b KQkq - 0 8",
+    "move_uci": "d8d6",
+    "move_san": "Qd6",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Knight development to f6"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_010",
-    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
-    "move_uci": "b1d2",
-    "move_san": "Nbd2",
-    "source": "Standard Opening Theory #10",
-    "category": "quiet_positional",
+    "id": "neg_quiet_005_1003240550",
+    "fen": "r1b1kb1r/p1p2ppp/2pq4/4N3/4p3/8/PPPP1PPP/R1BQK2R w KQkq - 1 9",
+    "move_uci": "e5c4",
+    "move_san": "Nc4",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Positional knight repositioning"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_011",
-    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
-    "move_uci": "e7e5",
-    "move_san": "e5",
-    "source": "Standard Opening Theory #11",
-    "category": "quiet_positional",
+    "id": "neg_quiet_006_1003240550",
+    "fen": "r1b1kb1r/p1p2ppp/2pq4/8/2N1p3/8/PPPP1PPP/R1BQK2R b KQkq - 2 9",
+    "move_uci": "d6g6",
+    "move_san": "Qg6",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Open game standard response"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_012",
-    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "d2d4",
-    "move_san": "d4",
-    "source": "Standard Opening Theory #12",
-    "category": "quiet_positional",
+    "id": "neg_quiet_007_1003240550",
+    "fen": "r1b1kb1r/p1p2ppp/2p3q1/8/2N1p3/8/PPPP1PPP/R1BQK2R w KQkq - 3 10",
+    "move_uci": "c4e3",
+    "move_san": "Ne3",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "French defense central advance"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_013",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
-    "move_uci": "e4d5",
-    "move_san": "exd5",
-    "source": "Standard Opening Theory #13",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Scandinavian pawn exchange"
-  },
-  {
-    "id": "neg_quiet_014",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "move_uci": "b8c6",
-    "move_san": "Nc6",
-    "source": "Standard Opening Theory #14",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "King's pawn knight development"
-  },
-  {
-    "id": "neg_quiet_015",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "source": "Standard Opening Theory #15",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Italian Game bishop development"
-  },
-  {
-    "id": "neg_quiet_016",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "id": "neg_quiet_008_1003240550",
+    "fen": "r1b1kb1r/p1p2ppp/2p3q1/8/4p3/4N3/PPPP1PPP/R1BQK2R b KQkq - 4 10",
     "move_uci": "f8c5",
     "move_san": "Bc5",
-    "source": "Standard Opening Theory #16",
-    "category": "quiet_positional",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Giuoco Piano quiet development"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_017",
-    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
-    "move_uci": "d7d6",
-    "move_san": "d6",
-    "source": "Standard Opening Theory #17",
-    "category": "quiet_positional",
+    "id": "neg_quiet_009_1003240550",
+    "fen": "r1b1k2r/p1p2ppp/2p3q1/2b5/4p3/4N3/PPPP1PPP/R1BQK2R w KQkq - 5 11",
+    "move_uci": "g2g3",
+    "move_san": "g3",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Solid pawn chain reinforcement"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_018",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
+    "id": "neg_quiet_010_1003240550",
+    "fen": "r1b1k2r/p1p2ppp/2p3q1/8/4p3/4P1P1/PPP2P1P/R1BQK2R b KQkq - 0 12",
+    "move_uci": "c8g4",
+    "move_san": "Bg4",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_011_1003240550",
+    "fen": "r3k2r/p1p2ppp/2p3q1/8/4p1b1/4P1P1/PPP2P1P/R1BQK2R w KQkq - 1 13",
+    "move_uci": "d1d4",
+    "move_san": "Qd4",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_012_1003240550",
+    "fen": "r3k2r/p1p2ppp/2p3q1/8/3Qp1b1/4P1P1/PPP2P1P/R1B1K2R b KQkq - 2 13",
+    "move_uci": "a8d8",
+    "move_san": "Rd8",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_013_1003240550",
+    "fen": "3rk2r/p1p2ppp/2p3q1/4Q3/4p1b1/4P1P1/PPP2P1P/R1B1K2R b KQk - 4 14",
+    "move_uci": "e8f8",
+    "move_san": "Kf8",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_014_1003240550",
+    "fen": "3r1k1r/p1p2ppp/2p3q1/4Q3/4p1b1/4P1P1/PPP2P1P/R1B1K2R w KQ - 5 15",
+    "move_uci": "e1g1",
+    "move_san": "O-O",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_015_1003240550",
+    "fen": "3r1k1r/p1p2ppp/2p3q1/4Q3/4p1b1/4P1P1/PPP2P1P/R1B2RK1 b - - 6 15",
+    "move_uci": "g4f3",
+    "move_san": "Bf3",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_016_1003240550",
+    "fen": "3r1k1r/p1Q2ppp/2p3q1/8/4p3/4PbP1/PPP2P1P/R1B2RK1 b - - 0 16",
+    "move_uci": "f8e8",
+    "move_san": "Ke8",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_017_1003240550",
+    "fen": "3rk2r/p1Q2ppp/2p3q1/8/4p3/4PbP1/PPP2P1P/R1B2RK1 w - - 1 17",
+    "move_uci": "h2h4",
+    "move_san": "h4",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_018_1003240550",
+    "fen": "3rk2r/p1Q2ppp/2p3q1/8/4p2P/4PbP1/PPP2P2/R1B2RK1 b - - 0 17",
+    "move_uci": "g6e6",
+    "move_san": "Qe6",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_019_1003240550",
+    "fen": "3rk2r/p1Q2ppp/2p1q3/8/4p2P/4PbP1/PPP2P2/R1B2RK1 w - - 1 18",
+    "move_uci": "g1h2",
+    "move_san": "Kh2",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_020_1003240550",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+    "move_uci": "d7d5",
+    "move_san": "d5",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_021_1009009892",
+    "fen": "rnbqkb1r/ppp3pp/3p1n2/4N3/3Pp3/8/PPPN1PPP/R1BQKB1R w KQkq - 0 6",
+    "move_uci": "e5c4",
+    "move_san": "Nec4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_022_1009009892",
+    "fen": "rnbqkb1r/ppp3pp/3p1n2/8/2NPp3/8/PPPN1PPP/R1BQKB1R b KQkq - 1 6",
+    "move_uci": "d6d5",
+    "move_san": "d5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_023_1009009892",
+    "fen": "rnbqkb1r/ppp3pp/5n2/3p4/2NPp3/8/PPPN1PPP/R1BQKB1R w KQkq - 0 7",
+    "move_uci": "c4e5",
+    "move_san": "Ne5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_024_1009009892",
+    "fen": "rnbqkb1r/ppp3pp/5n2/3pN3/3Pp3/8/PPPN1PPP/R1BQKB1R b KQkq - 1 7",
+    "move_uci": "f8d6",
+    "move_san": "Bd6",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_025_1009009892",
+    "fen": "rnbqk2r/ppp3pp/3b1n2/3pN3/3Pp3/8/PPPN1PPP/R1BQKB1R w KQkq - 2 8",
+    "move_uci": "f1e2",
+    "move_san": "Be2",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_026_1009009892",
+    "fen": "rnbqk2r/ppp3pp/3b1n2/3pN3/3Pp3/8/PPPNBPPP/R1BQK2R b KQkq - 3 8",
+    "move_uci": "e8g8",
+    "move_san": "O-O",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_027_1009009892",
+    "fen": "rnbq1rk1/ppp3pp/3b1n2/3pN3/3Pp3/8/PPPNBPPP/R1BQK2R w KQ - 4 9",
+    "move_uci": "e1g1",
+    "move_san": "O-O",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_028_1009009892",
+    "fen": "rnbq1rk1/ppp3pp/3b1n2/3pN3/3Pp3/8/PPPNBPPP/R1BQ1RK1 b - - 5 9",
+    "move_uci": "c7c5",
+    "move_san": "c5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_029_1009009892",
+    "fen": "rnbq1rk1/pp4pp/3b1n2/2ppN3/3Pp3/8/PPPNBPPP/R1BQ1RK1 w - - 0 10",
     "move_uci": "c2c3",
     "move_san": "c3",
-    "source": "Standard Opening Theory #18",
-    "category": "quiet_positional",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Quiet pawn preparation for d4"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_019",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "source": "Standard Opening Theory #19",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Knight development to f6"
-  },
-  {
-    "id": "neg_quiet_020",
-    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
-    "move_uci": "b1d2",
-    "move_san": "Nbd2",
-    "source": "Standard Opening Theory #20",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Positional knight repositioning"
-  },
-  {
-    "id": "neg_quiet_021",
-    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
-    "move_uci": "e7e5",
-    "move_san": "e5",
-    "source": "Standard Opening Theory #21",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Open game standard response"
-  },
-  {
-    "id": "neg_quiet_022",
-    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "d2d4",
-    "move_san": "d4",
-    "source": "Standard Opening Theory #22",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "French defense central advance"
-  },
-  {
-    "id": "neg_quiet_023",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
-    "move_uci": "e4d5",
-    "move_san": "exd5",
-    "source": "Standard Opening Theory #23",
-    "category": "quiet_positional",
-    "expected_classification": "rejected",
-    "reasoning": "Scandinavian pawn exchange"
-  },
-  {
-    "id": "neg_quiet_024",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "id": "neg_quiet_030_1009009892",
+    "fen": "rnbq1rk1/pp4pp/3b1n2/3pN3/3Pp3/8/PP1NBPPP/R1BQ1RK1 b - - 0 11",
     "move_uci": "b8c6",
     "move_san": "Nc6",
-    "source": "Standard Opening Theory #24",
-    "category": "quiet_positional",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "King's pawn knight development"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_025",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "source": "Standard Opening Theory #25",
-    "category": "quiet_positional",
+    "id": "neg_quiet_031_1009009892",
+    "fen": "r1bq1rk1/p5pp/2pb1n2/3p4/3Pp3/8/PP1NBPPP/R1BQ1RK1 w - - 0 13",
+    "move_uci": "d1a4",
+    "move_san": "Qa4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Italian Game bishop development"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_026",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-    "move_uci": "f8c5",
-    "move_san": "Bc5",
-    "source": "Standard Opening Theory #26",
-    "category": "quiet_positional",
+    "id": "neg_quiet_032_1009009892",
+    "fen": "r1bq1rk1/p5pp/2pb1n2/3p4/Q2Pp3/8/PP1NBPPP/R1B2RK1 b - - 1 13",
+    "move_uci": "d8e8",
+    "move_san": "Qe8",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Giuoco Piano quiet development"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_027",
-    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "id": "neg_quiet_033_1009009892",
+    "fen": "r1b1qrk1/p5pp/2pb1n2/3p4/Q2Pp3/8/PP1NBPPP/R1B2RK1 w - - 2 14",
+    "move_uci": "d2b3",
+    "move_san": "Nb3",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_034_1009009892",
+    "fen": "r1b1qrk1/p5pp/2pb1n2/3p4/Q2Pp3/1N6/PP2BPPP/R1B2RK1 b - - 3 14",
+    "move_uci": "c8g4",
+    "move_san": "Bg4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_035_1009009892",
+    "fen": "r3qrk1/p5pp/2p5/3p4/Q2Pp1n1/1N6/PP3PPK/R1B2R2 w - - 0 17",
+    "move_uci": "h2g3",
+    "move_san": "Kg3",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_036_1009009892",
+    "fen": "r3qrk1/p5pp/2p5/3p4/Q2Pp1n1/1N4K1/PP3PP1/R1B2R2 b - - 1 17",
+    "move_uci": "e8h5",
+    "move_san": "Qh5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_037_1009009892",
+    "fen": "r4rk1/p5pp/2Q5/3p4/3Pp1K1/1N6/PP3Pq1/R1B2R2 w - - 0 20",
+    "move_uci": "g4h4",
+    "move_san": "Kh4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_038_1009009892",
+    "fen": "r5k1/p6p/2Q5/3p2B1/3Pp2K/1N6/PP3P1q/R4R2 w - - 1 23",
+    "move_uci": "h4g4",
+    "move_san": "Kg4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_039_1009009892",
+    "fen": "r5k1/p6p/2Q5/3p2B1/3Pp1K1/1N6/PP3Pq1/R4R2 w - - 3 24",
+    "move_uci": "g4h5",
+    "move_san": "Kh5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_040_1009009892",
+    "fen": "r5k1/p6p/2Q5/3p2BK/3Pp3/1N3q2/PP3P2/R4R2 w - - 5 25",
+    "move_uci": "h5h4",
+    "move_san": "Kh4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_041_1009009892",
+    "fen": "rnbqkb1r/pppp2pp/5n2/4N3/3Pp3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+    "move_uci": "b1d2",
+    "move_san": "Nd2",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_042_1009009892",
+    "fen": "rnbqkb1r/pppp2pp/5n2/4N3/3Pp3/8/PPPN1PPP/R1BQKB1R b KQkq - 2 5",
     "move_uci": "d7d6",
     "move_san": "d6",
-    "source": "Standard Opening Theory #27",
-    "category": "quiet_positional",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Solid pawn chain reinforcement"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_028",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
-    "move_uci": "c2c3",
-    "move_san": "c3",
-    "source": "Standard Opening Theory #28",
-    "category": "quiet_positional",
+    "id": "neg_quiet_043_1027602454",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/4P3/P1P2N2/2PP1PPP/R1BQKB1R w KQkq - 1 6",
+    "move_uci": "d2d3",
+    "move_san": "d3",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Quiet pawn preparation for d4"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_029",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "source": "Standard Opening Theory #29",
-    "category": "quiet_positional",
+    "id": "neg_quiet_044_1027602454",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/4P3/P1PP1N2/2P2PPP/R1BQKB1R b KQkq - 0 6",
+    "move_uci": "d7d5",
+    "move_san": "d5",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Knight development to f6"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_030",
-    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
-    "move_uci": "b1d2",
-    "move_san": "Nbd2",
-    "source": "Standard Opening Theory #30",
-    "category": "quiet_positional",
+    "id": "neg_quiet_045_1027602454",
+    "fen": "r1bqk2r/ppp2ppp/2n2n2/3pp3/4P3/P1PP1N2/2P2PPP/R1BQKB1R w KQkq - 0 7",
+    "move_uci": "c1g5",
+    "move_san": "Bg5",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Positional knight repositioning"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_031",
-    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
-    "move_uci": "e7e5",
-    "move_san": "e5",
-    "source": "Standard Opening Theory #31",
-    "category": "quiet_positional",
+    "id": "neg_quiet_046_1027602454",
+    "fen": "r1bqk2r/ppp2ppp/2n2n2/3pp1B1/4P3/P1PP1N2/2P2PPP/R2QKB1R b KQkq - 1 7",
+    "move_uci": "c8g4",
+    "move_san": "Bg4",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "Open game standard response"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_032",
-    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "d2d4",
+    "id": "neg_quiet_047_1027602454",
+    "fen": "r2qk2r/ppp2ppp/2n2n2/3pp1B1/4P1b1/P1PP1N2/2P2PPP/R2QKB1R w KQkq - 2 8",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_048_1027602454",
+    "fen": "r2qk2r/ppp2ppp/2n2n2/3pp1B1/4P1b1/P1PP1N1P/2P2PP1/R2QKB1R b KQkq - 0 8",
+    "move_uci": "g4h5",
+    "move_san": "Bh5",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_049_1027602454",
+    "fen": "r2qk2r/ppp2ppp/2n2n2/3pp1Bb/4P3/P1PP1N1P/2P2PP1/R2QKB1R w KQkq - 1 9",
+    "move_uci": "f1e2",
+    "move_san": "Be2",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
+    "expected_classification": "rejected",
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
+  },
+  {
+    "id": "neg_quiet_050_1027602454",
+    "fen": "r2qk2r/ppp2ppp/2n2n2/3pp1B1/4P3/P1PP1B1P/2P2PP1/R2QK2R b KQkq - 0 10",
+    "move_uci": "d5d4",
     "move_san": "d4",
-    "source": "Standard Opening Theory #32",
-    "category": "quiet_positional",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "quiet_positional_move",
     "expected_classification": "rejected",
-    "reasoning": "French defense central advance"
+    "reasoning": "Standard quiet positional move without material sacrifice or exchange."
   },
   {
-    "id": "neg_quiet_033",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "id": "neg_capture_001_1003240550",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/1B1pp3/4N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 1 6",
+    "move_uci": "d5e4",
+    "move_san": "dxe4",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_002_1003240550",
+    "fen": "r1bqkb1r/ppp2ppp/2B5/4p3/4p3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 7",
+    "move_uci": "b7c6",
+    "move_san": "bxc6",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_003_1003240550",
+    "fen": "r1bqkb1r/p1p2ppp/2p5/4p3/4p3/5N2/PPPP1PPP/R1BQK2R w KQkq - 0 8",
+    "move_uci": "f3e5",
+    "move_san": "Nxe5",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_004_1003240550",
+    "fen": "r1b1k2r/p1p2ppp/2p3q1/8/4p3/4b1P1/PPPP1P1P/R1BQK2R w KQkq - 0 12",
+    "move_uci": "d2e3",
+    "move_san": "dxe3",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_005_1003240550",
+    "fen": "3r1k1r/p1p2ppp/2p3q1/4Q3/4p3/4PbP1/PPP2P1P/R1B2RK1 w - - 7 16",
+    "move_uci": "e5c7",
+    "move_san": "Qxc7",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_006_1003240550",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1n3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+    "move_uci": "c3e4",
+    "move_san": "Nxe4",
+    "source": "Dhanush_037 vs whysooraj (2026.07.23)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_007_1009009892",
+    "fen": "rnbq1rk1/pp4pp/3b1n2/3pN3/3pp3/2P5/PP1NBPPP/R1BQ1RK1 w - - 0 11",
+    "move_uci": "c3d4",
+    "move_san": "cxd4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_008_1009009892",
+    "fen": "r1bq1rk1/pp4pp/2Nb1n2/3p4/3Pp3/8/PP1NBPPP/R1BQ1RK1 b - - 0 12",
+    "move_uci": "b7c6",
+    "move_san": "bxc6",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_009_1009009892",
+    "fen": "r3qrk1/p5pp/2p2n2/3p4/Q2Pp1B1/1N6/PP3PPb/R1B2RK1 w - - 0 16",
+    "move_uci": "g1h2",
+    "move_san": "Kxh2",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_010_1009009892",
+    "fen": "r4rk1/p5pp/2p5/3p3q/Q2Pp1n1/1N4K1/PP3PP1/R1B2R2 w - - 2 18",
+    "move_uci": "a4c6",
+    "move_san": "Qxc6",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_011_1009009892",
+    "fen": "r4rk1/p5pp/2Q5/3p4/3Pp1n1/1N4K1/PP3PPq/R1B2R2 w - - 1 19",
+    "move_uci": "g3g4",
+    "move_san": "Kxg4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_012_1009009892",
+    "fen": "r5k1/p5pp/2Q5/3p4/3Ppr1K/1N6/PP3Pq1/R1B2R2 w - - 2 21",
+    "move_uci": "c1f4",
+    "move_san": "Bxf4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_013_1009009892",
+    "fen": "r5k1/p6p/2Q5/3p2p1/3PpB1K/1N6/PP3Pq1/R4R2 w - - 0 22",
+    "move_uci": "f4g5",
+    "move_san": "Bxg5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_014_1009009892",
+    "fen": "rnbqkbnr/pppp2pp/8/4pp2/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "move_uci": "f5e4",
+    "move_san": "fxe4",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_015_1009009892",
+    "fen": "rnbqkbnr/pppp2pp/8/4p3/3Pp3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "move_uci": "f3e5",
+    "move_san": "Nxe5",
+    "source": "Dhanush_037 vs whysooraj (2026.08.04)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_016_1027602454",
+    "fen": "r2qk2r/ppp2ppp/2n2n2/3pp1B1/4P3/P1PP1b1P/2P1BPP1/R2QK2R w KQkq - 0 10",
+    "move_uci": "e2f3",
+    "move_san": "Bxf3",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_017_1027602454",
+    "fen": "r2qk2r/ppp2ppp/2n2n2/4p1B1/3PP3/P2P1B1P/2P2PP1/R2QK2R b KQkq - 0 11",
+    "move_uci": "c6d4",
+    "move_san": "Nxd4",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_018_1027602454",
+    "fen": "r2qk2r/ppp2ppp/5B2/4p3/3nP3/P2P1B1P/2P2PP1/R2QK2R b KQkq - 0 12",
+    "move_uci": "d8f6",
+    "move_san": "Qxf6",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_019_1027602454",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/4p3/4P3/P1b2N2/1PPP1PPP/R1BQKB1R w KQkq - 0 5",
+    "move_uci": "b2c3",
+    "move_san": "bxc3",
+    "source": "Dhanush_037 vs whysooraj (2026.09.11)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_020_139465259687",
+    "fen": "r1b1kb1r/ppp1qpp1/2n2n1p/1B1Pp3/1P6/2P2PPN/P2P3P/RNBQK2R b KQkq - 0 10",
+    "move_uci": "f6d5",
+    "move_san": "Nxd5",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_021_139465259687",
+    "fen": "r1b1kb1r/ppp1qpp1/2B4p/4p3/1PP5/4nPPN/P2P3P/RNBQK2R b KQkq - 0 12",
+    "move_uci": "b7c6",
+    "move_san": "bxc6",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_022_139465259687",
+    "fen": "r1b1kb1r/p1p1qpp1/2p4p/4p3/1PP5/4nPPN/P2P3P/RNBQK2R w KQkq - 0 13",
+    "move_uci": "d2e3",
+    "move_san": "dxe3",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_023_139465259687",
+    "fen": "r1b1kb1r/p1p2pp1/2p4p/4p3/1qP5/4PPPN/P4K1P/RNBQ3R b kq - 1 14",
+    "move_uci": "c8h3",
+    "move_san": "Bxh3",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_024_139465259687",
+    "fen": "3rkb1r/p1p2pp1/2p4p/2q1p3/2P2PQ1/N3P1Pb/P4K1P/R1B4R b k - 2 17",
+    "move_uci": "h3g4",
+    "move_san": "Bxg4",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_025_139465259687",
+    "fen": "3rkb1r/p1p2pp1/2p4p/2q1P3/2P3b1/N3P1P1/P4K1P/R1B4R b k - 0 18",
+    "move_uci": "c5e5",
+    "move_san": "Qxe5",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_026_139465259687",
+    "fen": "3rkb1r/p1p2pp1/2p4p/4q3/2P3P1/3bP2P/P4K2/RNB4R b k - 2 21",
+    "move_uci": "e5a1",
+    "move_san": "Qxa1",
+    "source": "whysooraj vs Armaann_102515 (2025.04.20)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_027_142143192718",
+    "fen": "rnbqk1nr/pp4bp/2pp2p1/5N2/3P4/2B1PN2/PPP2PPP/R2QKB1R b KQkq - 0 9",
+    "move_uci": "c8f5",
+    "move_san": "Bxf5",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_028_142143192718",
+    "fen": "rn1qk1nr/pp4bp/2pp2p1/8/3P2b1/2BBP3/PPPN1PPP/R2QK2R b KQkq - 3 11",
+    "move_uci": "g4d1",
+    "move_san": "Bxd1",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_029_142143192718",
+    "fen": "rn1qk1nr/pp4bp/2pp2p1/8/3P4/2BBP3/PPPN1PPP/R2bK2R w KQkq - 0 12",
+    "move_uci": "e1d1",
+    "move_san": "Kxd1",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_030_142143192718",
+    "fen": "rn4nr/pp1k1Nbp/2p3p1/8/3P3q/2BBP3/PPP2PPP/R2K3R b - - 2 15",
+    "move_uci": "h4f2",
+    "move_san": "Qxf2",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_031_142143192718",
+    "fen": "rn4nr/pp1k1Nbp/2p3p1/8/3P4/2BBP3/PPP2qPP/R2K3R w - - 0 16",
+    "move_uci": "f7h8",
+    "move_san": "Nxh8",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_032_142143192718",
+    "fen": "rn4nN/pp1k2bp/2p3p1/8/3P4/2BBP3/PPP2qPP/R2K3R b - - 0 16",
+    "move_uci": "g7h8",
+    "move_san": "Bxh8",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_033_142143192718",
+    "fen": "rn4nb/pp1k3p/2p3p1/8/3P4/2BBP3/PPP2qPP/R1K4R b - - 1 17",
+    "move_uci": "f2g2",
+    "move_san": "Qxg2",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_034_142143192718",
+    "fen": "rn4nb/pp1k3p/2p3p1/8/3P4/2BBP3/PPP3qP/R1K2R2 b - - 1 18",
+    "move_uci": "g2h2",
+    "move_san": "Qxh2",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_035_142143192718",
+    "fen": "rn3Rnb/pp1k3p/2p3p1/8/3P4/2BBP3/PPPK4/R5q1 b - - 3 20",
+    "move_uci": "g1a1",
+    "move_san": "Qxa1",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_036_142143192718",
+    "fen": "rn3Rnb/pp1k3p/2p3p1/8/3P4/2BBP3/PPPK4/q7 w - - 0 21",
+    "move_uci": "f8g8",
+    "move_san": "Rxg8",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_037_142143192718",
+    "fen": "rn4R1/pp1k3p/6p1/3p4/2K1B2b/2B1P3/PPP5/3q4 w - - 0 26",
+    "move_uci": "e4d5",
+    "move_san": "Bxd5",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_038_142143192718",
+    "fen": "rn4R1/pp5p/3k2p1/3B4/2K4b/2B1P3/PPP5/3q4 w - - 1 27",
+    "move_uci": "d5b7",
+    "move_san": "Bxb7",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_039_142143192718",
+    "fen": "r5R1/pB5p/n2k2p1/8/2K4b/2B1P3/PPP5/3q4 w - - 1 28",
+    "move_uci": "b7a8",
+    "move_san": "Bxa8",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_040_142143192718",
+    "fen": "rnbqkbnr/pp1p2pp/2p2p2/8/3Pp3/2N1PN2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+    "move_uci": "c3e4",
+    "move_san": "Nxe4",
+    "source": "whysooraj vs neekendukuraperu (2025.08.21)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_041_142584087082",
+    "fen": "rnbqk1nr/pp1p2pp/3b1p2/2p1P3/2B1P3/5Q2/PPP2PPP/RNB1K1NR b KQkq - 0 5",
+    "move_uci": "f6e5",
+    "move_san": "fxe5",
+    "source": "el_0311 vs whysooraj (2025.09.01)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_042_142840431162",
+    "fen": "rnbqk1nr/p1p2ppp/4p3/bp1p4/Q2P4/2P2P2/PP1NP1PP/R1B1KBNR w KQkq - 0 6",
+    "move_uci": "a4a5",
+    "move_san": "Qxa5",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_043_142840431162",
+    "fen": "r1bqk1nr/p1p2ppp/2n1p3/Qp1p4/3P4/2P2P2/PP1NP1PP/R1B1KBNR w KQkq - 1 7",
+    "move_uci": "a5b5",
+    "move_san": "Qxb5",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_044_142840431162",
+    "fen": "1r1qk1nr/p1pb1ppp/4p3/3p4/2QP4/2P2P2/PP1NP1PP/R1B1KBNR b KQk - 2 9",
+    "move_uci": "d5c4",
+    "move_san": "dxc4",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_045_142840431162",
+    "fen": "1r1qk1nr/p1pb1ppp/4p3/8/2pP4/2P2P2/PP1NP1PP/R1B1KBNR w KQk - 0 10",
+    "move_uci": "d2c4",
+    "move_san": "Nxc4",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_046_142840431162",
+    "fen": "1r1qk2r/p1p2ppp/4pn2/8/P1bP4/1PP2P2/4P1PP/R1B1KBNR w KQk - 0 13",
+    "move_uci": "b3c4",
+    "move_san": "bxc4",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_047_142840431162",
+    "fen": "1r1q1rk1/p1p2ppp/5n2/4p3/P1PP4/2P2P1N/4P1PP/R1B1KB1R w KQ - 0 15",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_048_142840431162",
+    "fen": "1r3rk1/p2n1ppp/8/q1p1P3/P1P5/B1P1PP1N/6PP/2R1KB1R b K - 2 18",
+    "move_uci": "a5a4",
+    "move_san": "Qxa4",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_049_142840431162",
+    "fen": "1r3rk1/p2n1ppp/8/2p1P3/2q5/2P1PP1N/1B4PP/2R1KB1R w K - 0 20",
+    "move_uci": "f1c4",
+    "move_san": "Bxc4",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_capture_050_142840431162",
+    "fen": "1r3rk1/p2n1ppp/8/2p1P3/2B5/2P1PP1N/1B4PP/2R1K2R b K - 0 20",
+    "move_uci": "d7e5",
+    "move_san": "Nxe5",
+    "source": "whysooraj vs Loser999lv (2025.09.07)",
+    "category": "advantageous_material_capture",
+    "expected_classification": "rejected",
+    "reasoning": "Free piece win or advantageous trade (SEE >= +100 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_001_985417248",
+    "fen": "r1bqkbnr/ppp1pppp/2n5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
     "move_uci": "e4d5",
     "move_san": "exd5",
-    "source": "Standard Opening Theory #33",
-    "category": "quiet_positional",
+    "source": "whysooraj vs missstrawhat (2026.06.13)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Scandinavian pawn exchange"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_034",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "move_uci": "b8c6",
-    "move_san": "Nc6",
-    "source": "Standard Opening Theory #34",
-    "category": "quiet_positional",
+    "id": "neg_trade_002_188316265008",
+    "fen": "r2qkb1r/1p1n2p1/p3ppp1/2pp4/3P1PP1/P1N1PQ2/1PP4P/R1B1K2R b KQkq - 1 12",
+    "move_uci": "c5d4",
+    "move_san": "cxd4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "King's pawn knight development"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_035",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "source": "Standard Opening Theory #35",
-    "category": "quiet_positional",
+    "id": "neg_trade_003_188299730754",
+    "fen": "r2q1rk1/pbp1b1pp/2p1pp2/3nP3/8/2N1BQ2/PPP2PPP/RN3RK1 w - - 0 14",
+    "move_uci": "c3d5",
+    "move_san": "Nxd5",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Italian Game bishop development"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_036",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-    "move_uci": "f8c5",
-    "move_san": "Bc5",
-    "source": "Standard Opening Theory #36",
-    "category": "quiet_positional",
+    "id": "neg_trade_004_188299730754",
+    "fen": "r2q1rk1/pbp1bppp/1nppp3/4P3/3P4/4BQ2/PPP1NPPP/RN3RK1 b - - 7 11",
+    "move_uci": "d6e5",
+    "move_san": "dxe5",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Giuoco Piano quiet development"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_037",
-    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
-    "move_uci": "d7d6",
-    "move_san": "d6",
-    "source": "Standard Opening Theory #37",
-    "category": "quiet_positional",
+    "id": "neg_trade_005_188297002162",
+    "fen": "Q7/pppk2p1/3p2p1/4p3/3nP3/1BNP2P1/PPb2K2/R1B5 w - - 0 20",
+    "move_uci": "b3c2",
+    "move_san": "Bxc2",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Solid pawn chain reinforcement"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_038",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
-    "move_uci": "c2c3",
-    "move_san": "c3",
-    "source": "Standard Opening Theory #38",
-    "category": "quiet_positional",
+    "id": "neg_trade_006_188296116014",
+    "fen": "1k3r2/1p5q/p1rN4/3R2p1/5p2/3Q3P/P1PN2P1/1R4K1 b - - 0 32",
+    "move_uci": "h7d3",
+    "move_san": "Qxd3",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Quiet pawn preparation for d4"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_039",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "source": "Standard Opening Theory #39",
-    "category": "quiet_positional",
+    "id": "neg_trade_007_188296116014",
+    "fen": "r1bqkb1r/ppppnppp/3P4/4P3/4n3/5N2/PPP3PP/RNBQKB1R b KQkq - 0 8",
+    "move_uci": "c7d6",
+    "move_san": "cxd6",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Knight development to f6"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_040",
-    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
-    "move_uci": "b1d2",
-    "move_san": "Nbd2",
-    "source": "Standard Opening Theory #40",
-    "category": "quiet_positional",
+    "id": "neg_trade_008_188279547054",
+    "fen": "2k1r2r/pp4p1/2n5/1NQ5/7p/4B1Pq/PPP2P1P/R3R1K1 b - - 1 24",
+    "move_uci": "h4g3",
+    "move_san": "hxg3",
+    "source": "kennethmatapaja vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Positional knight repositioning"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_041",
-    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
-    "move_uci": "e7e5",
-    "move_san": "e5",
-    "source": "Standard Opening Theory #41",
-    "category": "quiet_positional",
+    "id": "neg_trade_009_188279547054",
+    "fen": "2kn1r1r/ppp3p1/3P4/7p/8/2N3Pq/PPPQ1P1P/R1B1R1K1 b - - 0 20",
+    "move_uci": "c7d6",
+    "move_san": "cxd6",
+    "source": "kennethmatapaja vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Open game standard response"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_042",
-    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "d2d4",
-    "move_san": "d4",
-    "source": "Standard Opening Theory #42",
-    "category": "quiet_positional",
+    "id": "neg_trade_010_188279547054",
+    "fen": "rn2kb1r/ppp3pp/3p1n2/8/4b3/3N1BPq/PPPP1P1P/RNBQ1RK1 w kq - 7 10",
+    "move_uci": "f3e4",
+    "move_san": "Bxe4",
+    "source": "kennethmatapaja vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "French defense central advance"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_043",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "id": "neg_trade_011_188273905970",
+    "fen": "r1b2rk1/3p3p/1p3bp1/1pp5/1P6/P1P3N1/2K3PP/RN3R2 b - - 1 25",
+    "move_uci": "c5b4",
+    "move_san": "cxb4",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_012_188273905970",
+    "fen": "r1b2rk1/3pb2p/1pp2pp1/1p2P3/1P1N4/P1P5/2K3PP/RN3R2 w - - 0 23",
+    "move_uci": "e5f6",
+    "move_san": "exf6",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_013_188273832804",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
     "move_uci": "e4d5",
     "move_san": "exd5",
-    "source": "Standard Opening Theory #43",
-    "category": "quiet_positional",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Scandinavian pawn exchange"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_044",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "move_uci": "b8c6",
-    "move_san": "Nc6",
-    "source": "Standard Opening Theory #44",
-    "category": "quiet_positional",
+    "id": "neg_trade_014_188273666632",
+    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/3P4/2N1P3/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "King's pawn knight development"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_045",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "source": "Standard Opening Theory #45",
-    "category": "quiet_positional",
+    "id": "neg_trade_015_188273666632",
+    "fen": "2b1r1k1/2nq1ppp/8/RN1p4/3Pn3/5N2/2P2PPP/3Q1RK1 w - - 0 19",
+    "move_uci": "b5c7",
+    "move_san": "Nxc7",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Italian Game bishop development"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_046",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-    "move_uci": "f8c5",
-    "move_san": "Bc5",
-    "source": "Standard Opening Theory #46",
-    "category": "quiet_positional",
+    "id": "neg_trade_016_188273666632",
+    "fen": "rnbqr1k1/1pp2ppp/p4n2/1P1p4/R2P4/2N2N2/2P1BPPP/2BQ1RK1 w - - 1 13",
+    "move_uci": "b5a6",
+    "move_san": "bxa6",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Giuoco Piano quiet development"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_047",
-    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
-    "move_uci": "d7d6",
-    "move_san": "d6",
-    "source": "Standard Opening Theory #47",
-    "category": "quiet_positional",
+    "id": "neg_trade_017_188272504662",
+    "fen": "r2r2k1/p4pp1/1p5p/2p5/3P1P2/2B5/P1P3PP/R4K2 w - - 0 26",
+    "move_uci": "d4c5",
+    "move_san": "dxc5",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Solid pawn chain reinforcement"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_048",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
-    "move_uci": "c2c3",
-    "move_san": "c3",
-    "source": "Standard Opening Theory #48",
-    "category": "quiet_positional",
+    "id": "neg_trade_018_188272504662",
+    "fen": "r2qr1k1/pp3pp1/2p4p/8/3Q1P2/2P1B3/P1P3PP/R4K2 b - - 0 22",
+    "move_uci": "d8d4",
+    "move_san": "Qxd4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Quiet pawn preparation for d4"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_049",
-    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "source": "Standard Opening Theory #49",
-    "category": "quiet_positional",
+    "id": "neg_trade_019_188272504662",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/3P4/4P3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
     "expected_classification": "rejected",
-    "reasoning": "Knight development to f6"
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
   },
   {
-    "id": "neg_quiet_050",
-    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
+    "id": "neg_trade_020_188272384072",
+    "fen": "r7/1pp1k2p/p4np1/4p3/3PP3/2P4P/P5P1/2R1R1K1 b - - 0 23",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_021_188272384072",
+    "fen": "r2q1k2/1pp4p/p4Qp1/4p3/1b1nP3/2NP4/PPP3PP/R4RK1 b - - 0 16",
+    "move_uci": "d8f6",
+    "move_san": "Qxf6",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_022_188272318166",
+    "fen": "r2q1rk1/p5pp/npbpp3/4P3/3P4/P4N2/3N2PP/R2Q1RK1 w - - 0 20",
+    "move_uci": "e5d6",
+    "move_san": "exd6",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_023_188272318166",
+    "fen": "r2q1rk1/pb1p2pp/npn1pp2/1B2P3/3P1P2/P4N2/3N2PP/R2Q1RK1 b - - 1 17",
+    "move_uci": "f6e5",
+    "move_san": "fxe5",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_024_188272318166",
+    "fen": "rnbqk2r/p1pp1ppp/1pn1p3/2P1P3/3P1P2/P7/3N2PP/R2QKBNR w KQkq - 0 12",
+    "move_uci": "c5b6",
+    "move_san": "cxb6",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_025_188272214918",
+    "fen": "B7/p5kp/n3b1p1/2r2p2/6P1/2N2P2/PPPRN2P/2K4R w - - 0 24",
+    "move_uci": "g4f5",
+    "move_san": "gxf5",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_026_188272214918",
+    "fen": "rn1qr3/pp4kp/3Q1pp1/5b2/8/2N2P2/PPP3PP/2KR1BNR b - - 0 14",
+    "move_uci": "d8d6",
+    "move_san": "Qxd6",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_027_188272214918",
+    "fen": "rnbqkb1r/ppp2ppp/3p4/2n1P3/8/4BP2/PPP3PP/RN1QKBNR w KQkq - 0 6",
+    "move_uci": "e5d6",
+    "move_san": "exd6",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_028_188272114192",
+    "fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+    "move_uci": "e4d5",
+    "move_san": "exd5",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_029_188272114192",
+    "fen": "rnb2rk1/ppP2ppp/8/6q1/2B1p1n1/3P4/PPP3PP/RNBQ2KR b - - 0 10",
+    "move_uci": "e4d3",
+    "move_san": "exd3",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_030_188272114192",
+    "fen": "rnbq1rk1/ppp2ppp/3P1n2/6N1/2B1p3/8/PPPP1KPP/RNBQ3R w - - 1 8",
+    "move_uci": "d6c7",
+    "move_san": "dxc7",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_031_188271937378",
+    "fen": "2kr1r2/1pp1n1pp/p7/2qP1p2/3BP3/5Q2/P1P3PP/2RR3K b - - 1 21",
+    "move_uci": "f5e4",
+    "move_san": "fxe4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_032_188271937378",
+    "fen": "2kr3r/1pp3pp/p1q2pn1/4p3/3PP3/2P2Q2/PBP3PP/2R2RK1 b - - 0 16",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_033_188271841536",
+    "fen": "4r1rk/p7/5b1p/1p1b1p2/2p2P2/2B5/PP3N1P/R1KQ4 b - - 5 32",
+    "move_uci": "f6c3",
+    "move_san": "Bxc3",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_034_188271841536",
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_035_188271841536",
+    "fen": "r1b1k2r/ppp3bp/3pqp2/4n1p1/8/2N2N2/PP1BBPPP/R2QR1K1 w kq - 4 13",
+    "move_uci": "f3e5",
+    "move_san": "Nxe5",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_036_188271841536",
+    "fen": "r1b1kb1r/pppp1ppp/2n2q2/8/3p4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 6",
+    "move_uci": "d4c3",
+    "move_san": "dxc3",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_037_188238672190",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_038_188237032892",
+    "fen": "2kr3r/pp1nb1p1/2p4p/2N5/3P3q/1B6/PPP1QPPP/R1B1R1K1 w - - 7 19",
+    "move_uci": "c5d7",
+    "move_san": "Nxd7",
+    "source": "missstrawhat vs whysooraj (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_039_188235155488",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_040_188235155488",
+    "fen": "r2qk2r/1b1p3p/p1nb1p1p/1p1B4/3NP3/8/PP3PPP/RN1QR1K1 b kq - 0 13",
+    "move_uci": "c6d4",
+    "move_san": "Nxd4",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_041_188235155488",
+    "fen": "r2qk2r/1b1p3p/p1nb1p1p/1ppB4/3PP3/5N2/PP3PPP/RN1QR1K1 b kq - 0 12",
+    "move_uci": "c5d4",
+    "move_san": "cxd4",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_042_188234773084",
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+    "move_uci": "d5e4",
+    "move_san": "dxe4",
+    "source": "missstrawhat vs whysooraj (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_043_188234773084",
+    "fen": "rn2kbnr/p4pp1/1qp4p/2N1pb2/2BP4/8/PPP2PPP/R1BQK1NR b KQkq - 2 8",
+    "move_uci": "e5d4",
+    "move_san": "exd4",
+    "source": "missstrawhat vs whysooraj (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_044_188234216052",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+    "move_uci": "d4c3",
+    "move_san": "dxc3",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_045_188234216052",
+    "fen": "r5r1/pQ6/1b5k/4npq1/8/6p1/PP3P1P/4R1K1 w - - 0 26",
+    "move_uci": "h2g3",
+    "move_san": "hxg3",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_046_188234216052",
+    "fen": "r2q1rk1/ppp1nppp/8/2bp1b2/7R/3B1N2/PP3PPP/R1BQ2K1 b - - 1 13",
+    "move_uci": "f5d3",
+    "move_san": "Bxd3",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_047_188210197006",
+    "fen": "r1b5/p2k2b1/2p2n1p/1p2B1p1/4PP2/1B1P4/PPP2P1P/R3K2R w KQ - 0 25",
+    "move_uci": "f4g5",
+    "move_san": "fxg5",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_048_188210197006",
+    "fen": "rnb2b1r/ppp1k1pp/8/3B4/4P1q1/3P1Q2/PPP2PPP/R1B1K2R b KQ - 0 14",
+    "move_uci": "g4f3",
+    "move_san": "Qxf3",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_049_188210197006",
+    "fen": "rnb2b1r/ppp1kBpp/5n2/3N4/4P1q1/3P1Q2/PPP2PPP/R1B1K2R b KQ - 2 13",
+    "move_uci": "f6d5",
+    "move_san": "Nxd5",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_trade_050_188209968924",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/6N1/1b1pP3/2P5/PP3PPP/RNBQKB1R b KQkq - 0 5",
+    "move_uci": "d4c3",
+    "move_san": "dxc3",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "equal_material_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Even material liquidation or trade (SEE == 0 cp); not a sacrifice."
+  },
+  {
+    "id": "neg_blunder_001_188316265008",
+    "fen": "r3k2r/1p1n2p1/p3ppp1/3p4/3P1PP1/b1N1BQ2/1qPK3P/RR6 b kq - 1 16",
+    "move_uci": "b2a1",
+    "move_san": "Qxa1",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_002_188299420062",
+    "fen": "2r1kr2/4bpQ1/1p5B/pPp5/P1P1P3/2P4q/5P2/3R1RK1 b - - 0 25",
+    "move_uci": "h3c3",
+    "move_san": "Qxc3",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_003_188279547054",
+    "fen": "4r2r/Np1k2p1/2n5/2Q5/5B2/6pq/PPP2P1P/3RR1K1 b - - 4 27",
+    "move_uci": "c6d4",
+    "move_san": "Nd4",
+    "source": "kennethmatapaja vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_004_188273905970",
+    "fen": "2r2rk1/3p3p/1p3bp1/1p1b4/1P6/PK6/3N2PP/R4R2 w - - 2 30",
+    "move_uci": "d2c4",
+    "move_san": "Nc4",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_005_188273905970",
+    "fen": "r4rk1/1b1p3p/1p3bp1/1p6/1P6/P5N1/2K3PP/RN3R2 w - - 1 27",
+    "move_uci": "g3e4",
+    "move_san": "Ne4",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_006_188273832804",
+    "fen": "r1b1kb1N/ppp3pp/3q4/3Bp3/3n4/2N5/PPPP1PPP/R1BQ1RK1 w q - 3 11",
+    "move_uci": "d1f3",
+    "move_san": "Qf3",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_007_188273832804",
+    "fen": "r1b1kb1N/pppq2pp/2n2n2/4p3/2B5/2N5/PPPP1PPP/R1BQK2R b KQq - 0 8",
+    "move_uci": "f6d5",
+    "move_san": "Nd5",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_008_188273735822",
+    "fen": "r1k1RN2/pp1R4/1bpp4/3P4/8/1KP5/PP5r/8 b - - 2 33",
+    "move_uci": "b6d8",
+    "move_san": "Bd8",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
+  },
+  {
+    "id": "neg_blunder_009_188273735822",
+    "fen": "r1b5/ppp2k2/1b1p4/3P4/7N/1KP5/PP3rPP/RNR5 w - - 0 23",
     "move_uci": "b1d2",
-    "move_san": "Nbd2",
-    "source": "Standard Opening Theory #50",
-    "category": "quiet_positional",
+    "move_san": "Nd2",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Positional knight repositioning"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_001",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #1",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_010_188273735822",
+    "fen": "r1b5/pppp1k2/1b6/3P4/7N/1KP1q3/PP3rPP/RNB4R b - - 8 21",
+    "move_uci": "e3c1",
+    "move_san": "Qxc1",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_002",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #2",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_011_188273735822",
+    "fen": "r1bq4/pppp1k2/1b4N1/3P1r2/8/2P5/PP4PP/RNB1K2R w KQ - 1 18",
+    "move_uci": "g6h4",
+    "move_san": "Nh4",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_003",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #3",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_012_188273735822",
+    "fen": "r1bqk3/ppppn2Q/1b4p1/3PNr2/8/2P5/PP4PP/RNB1K2R w KQ - 1 16",
+    "move_uci": "h7g6",
+    "move_san": "Qxg6+",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_004",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #4",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_013_188273666632",
+    "fen": "2b1r1k1/5ppp/8/3nN3/3P4/2q5/2PQ1PPP/5RK1 w - - 2 23",
+    "move_uci": "d2f4",
+    "move_san": "Qf4",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_005",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #5",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_014_188272114192",
+    "fen": "2r5/ppP2k1p/5p2/1N3p2/8/2P5/P2Q2PP/R5KR b - - 2 28",
+    "move_uci": "c8c7",
+    "move_san": "Rxc7",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_006",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #6",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_015_188272114192",
+    "fen": "5r2/ppP2k1p/5p2/5p2/3N4/2P5/Pr4PP/R1Q3KR b - - 5 26",
+    "move_uci": "b2d2",
+    "move_san": "Rd2",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_007",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #7",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_016_188272114192",
+    "fen": "r4r2/ppP3kp/5p2/3Q1p2/3B4/2N5/PPP3PP/R5KR b - - 1 19",
+    "move_uci": "a8d8",
+    "move_san": "Rad8",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_008",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #8",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_017_188272114192",
+    "fen": "r1b2rk1/ppP2ppp/2n5/6B1/6n1/3B4/PPP3PP/RN1Q2KR b - - 0 12",
+    "move_uci": "g4e3",
+    "move_san": "Ne3",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_009",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #9",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_018_188271937378",
+    "fen": "1k1r4/1pp4p/p7/8/r1qB2Q1/2P5/6PP/2RR3K w - - 2 28",
+    "move_uci": "g4e2",
+    "move_san": "Qe2",
+    "source": "missstrawhat vs whysooraj (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_010",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #10",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_019_188271841536",
+    "fen": "4r1rk/p7/7p/1pp2p2/3b1P2/3K4/PP1B1NbP/R2Q4 w - - 0 28",
+    "move_uci": "f2h3",
+    "move_san": "Nh3",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_011",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #11",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_020_188271841536",
+    "fen": "r4r1k/p5b1/2p4p/1p1bpp2/8/5P1N/PP1B2PP/R2QR1K1 w - - 2 22",
+    "move_uci": "e1e5",
+    "move_san": "Rxe5",
+    "source": "whysooraj vs missstrawhat (2026.11.29)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_012",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #12",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_021_188238672190",
+    "fen": "8/p7/4rk2/3Q2p1/8/5P2/PPP3PP/R5K1 w - - 0 31",
+    "move_uci": "d5e6",
+    "move_san": "Qxe6+",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_013",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #13",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_022_188237605270",
+    "fen": "2r2bnr/2p1pk1p/p1Q2pp1/8/2NP4/2P1B3/qPK2P2/R4R2 b - - 7 24",
+    "move_uci": "a2a1",
+    "move_san": "Qxa1",
+    "source": "whysooraj vs Eugeniaa123 (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_014",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #14",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_023_188234773084",
+    "fen": "2r2r2/p2Q2pk/7p/8/8/2q2N2/P4PPP/R4RK1 w - - 0 24",
+    "move_uci": "d7f5",
+    "move_san": "Qf5+",
+    "source": "missstrawhat vs whysooraj (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_015",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #15",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_024_188234216052",
+    "fen": "r2q1rk1/ppp5/6n1/2bp1p2/5p2/3Q1N2/PP3PPP/R5K1 w - - 0 19",
+    "move_uci": "f3g5",
+    "move_san": "Ng5",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_016",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #16",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_025_188234216052",
+    "fen": "r2q1rk1/ppp1n3/7R/2bp1p2/5p2/3Q1N2/PP3PPP/R5K1 w - - 0 18",
+    "move_uci": "h6g6",
+    "move_san": "Rg6+",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_017",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #17",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_026_188234216052",
+    "fen": "r2q1rk1/ppp1n3/7R/2bp1pp1/8/3Q1N2/PP3PPP/R1B3K1 w - - 0 17",
+    "move_uci": "c1f4",
+    "move_san": "Bf4",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_018",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #18",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_027_188234216052",
+    "fen": "r2q1rk1/ppp2ppp/2np4/2bN1b2/2B1R3/5N2/PP3PPP/R1BQ2K1 w - - 1 11",
+    "move_uci": "d5e7",
+    "move_san": "Ne7+",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_019",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #19",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_028_188232163904",
+    "fen": "4r3/pp1q1k2/2n3pB/5b2/5Q2/K1P5/PPP2P1P/R7 b - - 2 28",
+    "move_uci": "d7d6",
+    "move_san": "Qd6+",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_020",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #20",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_029_188232163904",
+    "fen": "rn6/ppp2kbQ/6p1/8/8/2N4b/PPPP1PqP/R1B1KR2 w Q - 2 13",
+    "move_uci": "f1h1",
+    "move_san": "Rh1",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_021",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #21",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_030_188210197006",
+    "fen": "rnb1kb1r/pp6/2p4p/4B1p1/4P3/1B1P1P2/PPP2P1P/R3K2R b KQ - 1 19",
+    "move_uci": "h8g8",
+    "move_san": "Rg8",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_022",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #22",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_031_188210197006",
+    "fen": "rnb2bnr/ppp3pp/6k1/3B2q1/4P3/6Q1/PPPP1PPP/RNB1K2R w KQ - 3 9",
+    "move_uci": "d5f7",
+    "move_san": "Bf7+",
+    "source": "whysooraj vs missstrawhat (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_023",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #23",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_032_188186651748",
+    "fen": "rn2kb1r/ppp1q1pp/5p2/4N3/5P2/8/PPPPQ2P/RNB1K2R w KQkq - 0 10",
+    "move_uci": "e5f7",
+    "move_san": "Nf7",
+    "source": "Lil-bud vs whysooraj (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_024",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #24",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_033_188186157682",
+    "fen": "6rr/p4pQ1/b1p1kp2/3p4/3P4/2P5/P1P2PPP/R5K1 w - - 0 21",
+    "move_uci": "g7g8",
+    "move_san": "Qxg8",
+    "source": "xadrezhoops vs whysooraj (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_025",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #25",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_034_188186157682",
+    "fen": "6rr/p3kpQ1/b1p1pp2/3p4/3P4/2P5/P1P2PPP/R3R1K1 w - - 3 20",
+    "move_uci": "e1e6",
+    "move_san": "Rxe6+",
+    "source": "xadrezhoops vs whysooraj (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_026",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #26",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_035_188186102778",
+    "fen": "r2qk1r1/5p1p/p1p1p3/3p4/3Pn3/2P2Q2/P1P2PPP/1R2R1K1 w q - 2 17",
+    "move_uci": "b1b6",
+    "move_san": "Rb6",
+    "source": "whysooraj vs xadrezhoops (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_027",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #27",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_036_188186102778",
+    "fen": "r2qk1r1/5pBp/p1p1p3/3p4/3Pn3/2P2Q2/P1P2PPP/R3R1K1 w q - 1 15",
+    "move_uci": "g7f6",
+    "move_san": "Bf6",
+    "source": "whysooraj vs xadrezhoops (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_028",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #28",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_037_188185837358",
+    "fen": "r2q1r2/1p1n3p/6pk/p7/P7/2P1PBQP/1P4PK/R4R2 w - - 7 30",
+    "move_uci": "g3h4",
+    "move_san": "Qh4+",
+    "source": "Marcospernia vs whysooraj (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_029",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #29",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_038_188183254034",
+    "fen": "2k4r/2p4p/2p5/4pp2/8/b2r2P1/4NP1P/2R2RK1 w - - 2 23",
+    "move_uci": "c1c5",
+    "move_san": "Rc5",
+    "source": "dogedeca vs whysooraj (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_030",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #30",
-    "category": "advantageous_capture_or_trade",
+    "id": "neg_blunder_039_188183027298",
+    "fen": "r4r1k/pp4p1/2p1P3/5b2/8/1PQ5/PKP4P/6q1 w - - 0 26",
+    "move_uci": "c3h3",
+    "move_san": "Qh3+",
+    "source": "whysooraj vs 1jayaseelan1 (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_capture_031",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #31",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
-  },
-  {
-    "id": "neg_capture_032",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #32",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
-  },
-  {
-    "id": "neg_capture_033",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #33",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
-  },
-  {
-    "id": "neg_capture_034",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #34",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
-  },
-  {
-    "id": "neg_capture_035",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #35",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
-  },
-  {
-    "id": "neg_capture_036",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #36",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
-  },
-  {
-    "id": "neg_capture_037",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #37",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
-  },
-  {
-    "id": "neg_capture_038",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #38",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
-  },
-  {
-    "id": "neg_capture_039",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #39",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
-  },
-  {
-    "id": "neg_capture_040",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #40",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
-  },
-  {
-    "id": "neg_capture_041",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #41",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
-  },
-  {
-    "id": "neg_capture_042",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #42",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
-  },
-  {
-    "id": "neg_capture_043",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #43",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
-  },
-  {
-    "id": "neg_capture_044",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #44",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
-  },
-  {
-    "id": "neg_capture_045",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #45",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
-  },
-  {
-    "id": "neg_capture_046",
-    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4e4",
-    "move_san": "Bxe4",
-    "source": "Material Capture Dataset #46",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing free hanging black rook on e4"
-  },
-  {
-    "id": "neg_capture_047",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
-    "move_uci": "d4e5",
-    "move_san": "dxe5",
-    "source": "Material Capture Dataset #47",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Equal defended pawn capture in center"
-  },
-  {
-    "id": "neg_capture_048",
-    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
-    "move_uci": "c4d5",
-    "move_san": "Bxd5",
-    "source": "Material Capture Dataset #48",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Capturing defended knight on d5"
-  },
-  {
-    "id": "neg_capture_049",
-    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
-    "move_uci": "d5d6",
-    "move_san": "d6",
-    "source": "Material Capture Dataset #49",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Pawn advance"
-  },
-  {
-    "id": "neg_capture_050",
-    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "source": "Material Capture Dataset #50",
-    "category": "advantageous_capture_or_trade",
-    "expected_classification": "rejected",
-    "reasoning": "Defended piece development"
-  },
-  {
-    "id": "neg_hanging_001",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #1",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_002",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #2",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_003",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #3",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_004",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #4",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_005",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "id": "neg_blunder_040_188183027298",
+    "fen": "rnb2rk1/pp2n1pp/2p2q2/3p4/1b1P1B2/1PNB2P1/P1PQ3P/2KR2NR w - - 0 13",
     "move_uci": "g1h3",
     "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #5",
-    "category": "already_hanging_or_evasion",
+    "source": "whysooraj vs 1jayaseelan1 (2026.11.28)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_hanging_006",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #6",
-    "category": "already_hanging_or_evasion",
+    "id": "neg_blunder_041_188151567424",
+    "fen": "8/6rk/7p/3P2p1/P2QP3/8/6PP/6K1 w - - 1 32",
+    "move_uci": "d4g7",
+    "move_san": "Qxg7+",
+    "source": "whysooraj vs SideWinder545818 (2026.11.27)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_hanging_007",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #7",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_008",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #8",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_009",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #9",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_010",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #10",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_011",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #11",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_012",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #12",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_013",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #13",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_014",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #14",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_015",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #15",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_016",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #16",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_017",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #17",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_018",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #18",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_019",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #19",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_020",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #20",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_021",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #21",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_022",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #22",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_023",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #23",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_024",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #24",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_025",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #25",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_026",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #26",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_027",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #27",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_028",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #28",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_029",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #29",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_030",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #30",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_031",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #31",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_032",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #32",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_033",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #33",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_034",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #34",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_035",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #35",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_036",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #36",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_037",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #37",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_038",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #38",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_039",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #39",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_040",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #40",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_041",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #41",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_042",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #42",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_043",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #43",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_044",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #44",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_045",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #45",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_hanging_046",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "source": "Tactical Exposure Blunder Set #46",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
-  },
-  {
-    "id": "neg_hanging_047",
-    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c5",
-    "move_san": "Nc5",
-    "source": "Tactical Exposure Blunder Set #47",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging knight to another attacked square"
-  },
-  {
-    "id": "neg_hanging_048",
-    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c6",
-    "move_san": "Bc6",
-    "source": "Tactical Exposure Blunder Set #48",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging bishop to attacked c6 square"
-  },
-  {
-    "id": "neg_hanging_049",
-    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "a4c4",
-    "move_san": "Rc4",
-    "source": "Tactical Exposure Blunder Set #49",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Moving already-hanging rook to attacked square c4"
-  },
-  {
-    "id": "neg_hanging_050",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1h3",
-    "move_san": "Nh3",
-    "source": "Tactical Exposure Blunder Set #50",
-    "category": "already_hanging_or_evasion",
-    "expected_classification": "rejected",
-    "reasoning": "Passive knight move to the rim"
-  },
-  {
-    "id": "neg_refuted_001",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "id": "neg_blunder_042_188151567424",
+    "fen": "r3r1k1/ppq2ppp/8/3P3Q/4P3/8/P5PP/5R1K w - - 0 24",
     "move_uci": "h5f7",
     "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #1",
-    "category": "refuted_sacrifice_or_blunder",
+    "source": "whysooraj vs SideWinder545818 (2026.11.27)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_002",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #2",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_043_188151567424",
+    "fen": "r3r1k1/pp3ppp/8/1N1P3Q/2q1P3/8/P5PP/5R1K w - - 0 23",
+    "move_uci": "b5c7",
+    "move_san": "Nc7",
+    "source": "whysooraj vs SideWinder545818 (2026.11.27)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_003",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #3",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_044_188131735672",
+    "fen": "rn1r3k/ppp2B2/4p2B/8/6P1/2N5/PPP3P1/4R1K1 b - - 0 22",
+    "move_uci": "d8d2",
+    "move_san": "Rd2",
+    "source": "whysooraj vs Pranav_Saketh (2026.11.27)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_004",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #4",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_045_188131735672",
+    "fen": "rn1r3k/ppp1bB2/4pn1B/8/3q4/2N3QP/PPP2PP1/R3R1K1 w - - 1 18",
+    "move_uci": "g3g4",
+    "move_san": "Qg4",
+    "source": "whysooraj vs Pranav_Saketh (2026.11.27)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_005",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #5",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_046_188118224802",
+    "fen": "2k4r/2p4p/p1p4R/3p2b1/3P2P1/2N5/PPP5/1K2r3 w - - 0 22",
+    "move_uci": "c3d1",
+    "move_san": "Nd1",
+    "source": "whysooraj vs Bhadri_Srivatshan (2026.11.27)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_006",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #6",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_047_188057721756",
+    "fen": "2kr4/1ppb3q/1p5p/3P4/2P2Qn1/1P6/P5PP/2KR1B1R b - - 0 20",
+    "move_uci": "d8f8",
+    "move_san": "Rf8",
+    "source": "whysooraj vs DrBiks (2026.11.26)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_007",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #7",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_048_188047128898",
+    "fen": "8/7p/R5pk/8/4p3/4P1P1/2P3BP/2K5 w - - 5 35",
+    "move_uci": "a6g6",
+    "move_san": "Rxg6+",
+    "source": "Meli1990 vs whysooraj (2026.11.26)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_008",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #8",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_049_188047128898",
+    "fen": "1r3k2/p1R3pp/8/3b4/4p3/K3P1P1/P1P3BP/8 b - - 2 27",
+    "move_uci": "b8b2",
+    "move_san": "Rb2",
+    "source": "Meli1990 vs whysooraj (2026.11.26)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   },
   {
-    "id": "neg_refuted_009",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #9",
-    "category": "refuted_sacrifice_or_blunder",
+    "id": "neg_blunder_050_188047002990",
+    "fen": "r2qk2r/pp1nbp2/2n5/3NPN2/Q6p/3P2pP/PP1P2P1/R1B1R2K b kq - 0 20",
+    "move_uci": "d8b6",
+    "move_san": "Qb6",
+    "source": "pawnzianimaster7 vs whysooraj (2026.11.26)",
+    "category": "hung_piece_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_010",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #10",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_011",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #11",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_012",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #12",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_013",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #13",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_014",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #14",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_015",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #15",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_016",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #16",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_017",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #17",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_018",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #18",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_019",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #19",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_020",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #20",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_021",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #21",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_022",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #22",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_023",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #23",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_024",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #24",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_025",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #25",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_026",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #26",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_027",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #27",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_028",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #28",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_029",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #29",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_030",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #30",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_031",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #31",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_032",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #32",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_033",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #33",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_034",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #34",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_035",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #35",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_036",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #36",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_037",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #37",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_038",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #38",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_039",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #39",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_040",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #40",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_041",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #41",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_042",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #42",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_043",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #43",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_044",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #44",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_045",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #45",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
-  },
-  {
-    "id": "neg_refuted_046",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "h5f7",
-    "move_san": "Qxf7+",
-    "source": "Refuted Sacrifices Benchmark #46",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Blunder hanging queen on f7 with zero compensation"
-  },
-  {
-    "id": "neg_refuted_047",
-    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
-    "move_uci": "d3h7",
-    "move_san": "Bxh7+",
-    "source": "Refuted Sacrifices Benchmark #47",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
-  },
-  {
-    "id": "neg_refuted_048",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "source": "Refuted Sacrifices Benchmark #48",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Throwing queen into king capture on d8"
-  },
-  {
-    "id": "neg_refuted_049",
-    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
-    "move_uci": "d1h5",
-    "move_san": "Qh5+",
-    "source": "Refuted Sacrifices Benchmark #49",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Early queen check easily driven away"
-  },
-  {
-    "id": "neg_refuted_050",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "source": "Refuted Sacrifices Benchmark #50",
-    "category": "refuted_sacrifice_or_blunder",
-    "expected_classification": "rejected",
-    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
+    "reasoning": "Moving piece into undefended capture with severe material loss (SEE <= -250 cp)."
   }
 ]
