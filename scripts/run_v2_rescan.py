@@ -117,6 +117,61 @@ def run_rescan(limit: int = 500):
     avg_time = sum(durations) / len(durations) if durations else 0
     max_time = max(durations) if durations else 0
 
+    # Save benchmark artifacts in JSON and CSV format
+    benchmark_report = {
+        "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "total_processed": len(candidates),
+        "eliminated_by_see": eliminated_by_see,
+        "sent_to_stockfish": sent_to_stockfish,
+        "brilliant_count": brilliant_count,
+        "borderline_count": borderline_count,
+        "rejected_count": rejected_count,
+        "cache_hits": engine.cache_hits,
+        "cache_misses": engine.cache_misses,
+        "total_runtime_seconds": round(total_time, 2),
+        "avg_time_per_candidate": round(avg_time, 4),
+        "results": [
+            {
+                "id": r[0],
+                "candidate_id": r[1],
+                "game_id": r[2],
+                "move_id": r[3],
+                "classification": r[4],
+                "player_rating": r[5],
+                "fen_before": r[6],
+                "move_uci": r[7],
+                "move_san": r[8],
+                "best_uci": r[9],
+                "second_uci": r[10],
+                "eval_before": r[11],
+                "eval_after": r[12],
+                "acceptance_eval": r[13],
+                "continuation": r[14],
+                "notes": r[15],
+                "runtime_seconds": round(durations[i], 4) if i < len(durations) else 0
+            }
+            for i, r in enumerate(results_to_save)
+        ]
+    }
+
+    report_path = Path("data/v2_benchmark_report.json")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(benchmark_report, indent=2))
+    console.print(f"[bold blue]Saved benchmark report to {report_path}[/bold blue]")
+
+    # Also save CSV for quick analysis
+    csv_path = Path("data/v2_benchmark_report.csv")
+    import csv
+    with open(csv_path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "id", "game_id", "move_san", "move_uci", "classification",
+            "eval_before", "eval_after", "acceptance_eval", "notes"
+        ])
+        for r in results_to_save:
+            writer.writerow([r[0], r[2], r[8], r[7], r[4], r[11], r[12], r[13], r[15]])
+    console.print(f"[bold blue]Saved CSV report to {csv_path}[/bold blue]")
+
     console.print(f"[bold green]V2 Scaled Benchmark Complete![/bold green]")
     console.print(f"Total processed: {len(candidates)}")
     console.print(f"Eliminated by SEE / Identity: {eliminated_by_see}")

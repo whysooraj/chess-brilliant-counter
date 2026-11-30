@@ -1,5 +1,6 @@
 import unittest
 import sqlite3
+from pathlib import Path
 from src.engine import StockfishEngine
 
 class TestEngineCacheIntegrity(unittest.TestCase):
@@ -98,6 +99,25 @@ class TestEngineCacheIntegrity(unittest.TestCase):
 
         # Must NOT be a cache hit!
         self.assertEqual(hits_before, hits_after, "Deeper search must not be satisfied by shallow cached search")
+
+    def test_streaming_hash_covers_end_of_file_and_nnue(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_bin = Path(tmpdir) / "fake_sf"
+            # Write >64KB file
+            tmp_bin.write_bytes(b"A" * 70000)
+            v1 = StockfishEngine._compute_engine_version(str(tmp_bin))
+
+            # Modify last byte only (at offset > 65536)
+            tmp_bin.write_bytes((b"A" * 69999) + b"B")
+            v2 = StockfishEngine._compute_engine_version(str(tmp_bin))
+            self.assertNotEqual(v1, v2, "Modifying byte after first 64KB must change engine version signature")
+
+            # Add an external NNUE file
+            nnue_file = Path(tmpdir) / "test.nnue"
+            nnue_file.write_bytes(b"NNUE_DATA_1")
+            v3 = StockfishEngine._compute_engine_version(str(tmp_bin))
+            self.assertNotEqual(v2, v3, "Adding or changing NNUE file must change engine version signature")
 
 if __name__ == "__main__":
     unittest.main()

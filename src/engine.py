@@ -19,14 +19,41 @@ class StockfishEngine:
 
         self.threads = threads
         self.hash_mb = hash_mb
-        # Derive engine signature from binary hash to automatically invalidate cache on binary change
-        bin_bytes = Path(self.binary_path).read_bytes()[:65536] if os.path.exists(self.binary_path) else b''
-        self.engine_version = f"Stockfish_18_{hashlib.sha256(bin_bytes).hexdigest()[:16]}"
+        self.engine_version = self._compute_engine_version(self.binary_path)
         self.engine: Optional[chess.engine.SimpleEngine] = None
         self.db_conn = db_conn
         self._start_engine()
         self.cache_hits = 0
         self.cache_misses = 0
+
+    @staticmethod
+    def _compute_engine_version(binary_path: str) -> str:
+        """
+        Compute engine signature by streaming SHA-256 over entire binary file
+        plus any NNUE network files referenced or present in directory.
+        """
+        hasher = hashlib.sha256()
+        bin_p = Path(binary_path)
+        if bin_p.exists() and bin_p.is_file():
+            with open(bin_p, "rb") as f:
+                while chunk := f.read(65536):
+                    hasher.update(chunk)
+            bin_hash = hasher.hexdigest()[:16]
+        else:
+            bin_hash = "missing_binary"
+
+        # Check for any .nnue files in binary directory
+        nnue_hasher = hashlib.sha256()
+        nnue_found = False
+        if bin_p.parent.exists():
+            for nnue_path in sorted(bin_p.parent.glob("*.nnue")):
+                nnue_found = True
+                with open(nnue_path, "rb") as f:
+                    while chunk := f.read(65536):
+                        nnue_hasher.update(chunk)
+        nnue_hash = nnue_hasher.hexdigest()[:16] if nnue_found else "embedded_nnue"
+
+        return f"Stockfish_18_{bin_hash}_{nnue_hash}"
 
     def _start_engine(self):
         if self.engine:

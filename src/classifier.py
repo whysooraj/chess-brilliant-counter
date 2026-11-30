@@ -33,17 +33,26 @@ class BrilliantClassifier:
             return {"classification": "rejected", "notes": "Illegal move"}
 
         # 1. Verified Material Concession Check
+        # Check direct sacrifice on destination square (e.g. piece lands en prise: see <= -150)
         dest_see = see_move(board, move)
         is_material_concession = (dest_see <= -150)
+
+        # Value of any piece captured directly by the candidate move
+        captured_piece = board.piece_at(move.to_square)
+        captured_val = PIECE_VALUES.get(captured_piece.piece_type, 0) if captured_piece else 0
 
         board.push(move)
         en_prise_sq = None
         en_prise_gain = 0
         if not is_material_concession:
+            # Check pieces left en prise after move.
+            # Crucial: The net material offered to opponent must exceed the material captured!
+            # If a move captures a queen (+900) while leaving a bishop (+330) en prise,
+            # it is a winning trade or advantageous capture, NOT a sacrifice concession.
             for sq, p in board.piece_map().items():
                 if p.color == player_turn and p.piece_type in [chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN]:
                     gain = see_square(board, sq)
-                    if gain >= 180:
+                    if gain >= 180 and (gain - captured_val >= 150):
                         is_material_concession = True
                         en_prise_sq = sq
                         en_prise_gain = gain
@@ -82,8 +91,8 @@ class BrilliantClassifier:
 
         # Filter: Already completely winning before move (unless move delivers/forces mate)
         already_crushing = False
-        if eval_before_cp is not None and eval_before_cp >= 650:
-            if second_cp is not None and second_cp < 450:
+        if eval_before_cp is not None and eval_before_cp >= 550:
+            if second_cp is not None and second_cp < 350:
                 already_crushing = False
             else:
                 already_crushing = True
