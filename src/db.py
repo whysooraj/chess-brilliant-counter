@@ -1,0 +1,192 @@
+import sqlite3
+from pathlib import Path
+from typing import Optional, List, Dict, Any
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS games (
+    id TEXT PRIMARY KEY,
+    url TEXT,
+    archive_month TEXT,
+    date TEXT,
+    time_control TEXT,
+    white_username TEXT,
+    white_rating INTEGER,
+    black_username TEXT,
+    black_rating INTEGER,
+    player_color TEXT,
+    player_rating INTEGER,
+    opponent_username TEXT,
+    opponent_rating INTEGER,
+    result TEXT,
+    pgn TEXT,
+    move_count INTEGER,
+    status TEXT DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS moves (
+    id TEXT PRIMARY KEY,
+    game_id TEXT,
+    move_number INTEGER,
+    ply INTEGER,
+    color TEXT,
+    uci TEXT,
+    san TEXT,
+    fen_before TEXT,
+    fen_after TEXT,
+    is_player_move BOOLEAN,
+    is_candidate BOOLEAN DEFAULT 0,
+    candidate_reason TEXT,
+    FOREIGN KEY(game_id) REFERENCES games(id)
+);
+
+CREATE TABLE IF NOT EXISTS engine_analyses (
+    fen TEXT PRIMARY KEY,
+    depth INTEGER,
+    score_cp INTEGER,
+    mate_score INTEGER,
+    best_move TEXT,
+    pv TEXT,
+    nodes INTEGER,
+    nps INTEGER,
+    time_ms INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS candidate_moves (
+    id TEXT PRIMARY KEY,
+    game_id TEXT,
+    move_id TEXT,
+    reason TEXT,
+    stage_a_score_diff INTEGER,
+    status TEXT DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(game_id) REFERENCES games(id),
+    FOREIGN KEY(move_id) REFERENCES moves(id)
+);
+
+CREATE TABLE IF NOT EXISTS verified_brilliants (
+    id TEXT PRIMARY KEY,
+    candidate_id TEXT,
+    game_id TEXT,
+    move_id TEXT,
+    classification TEXT, -- 'brilliant', 'borderline', 'rejected'
+    player_rating INTEGER,
+    fen_before TEXT,
+    move_uci TEXT,
+    move_san TEXT,
+    best_uci TEXT,
+    eval_before INTEGER,
+    eval_after INTEGER,
+    acceptance_eval INTEGER,
+    continuation TEXT,
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(candidate_id) REFERENCES candidate_moves(id),
+    FOREIGN KEY(game_id) REFERENCES games(id),
+    FOREIGN KEY(move_id) REFERENCES moves(id)
+);
+
+CREATE TABLE IF NOT EXISTS processing_jobs (
+    key TEXT PRIMARY KEY,
+    value TEXT,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_games_status ON games(status);
+CREATE INDEX IF NOT EXISTS idx_moves_game_id ON moves(game_id);
+CREATE INDEX IF NOT EXISTS idx_moves_candidate ON moves(is_candidate, is_player_move);
+CREATE INDEX IF NOT EXISTS idx_candidates_status ON candidate_moves(status);
+"""
+
+class Database:
+    def __init__(self, db_path: str = "data/chess_brilliants.db"):
+        self.db_path = Path(db_path).resolve()
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self._conn = None
+        self.init_db()
+
+    def get_connection(self):
+        if self._conn is None:
+            self._conn = sqlite3.connect(str(self.db_path))
+            self._conn.row_factory = sqlite3.Row
+            self._conn.execute("PRAGMA journal_mode=WAL;")
+            self._conn.execute("PRAGMA synchronous=NORMAL;")
+        return self._conn
+
+    def close(self):
+        if self._conn:
+            try:
+                self._conn.close()
+            except Exception:
+                pass
+            self._conn = None
+
+    def init_db(self):
+        conn = self.get_connection()
+        conn.executescript(SCHEMA)
+        conn.commit()
+
+    def insert_game(self, game_dict: Dict[str, Any]):
+        conn = self.get_connection()
+        conn.execute("""
+            INSERT OR IGNORE INTO games (
+                id, url, archive_month, date, time_control,
+                white_username, white_rating, black_username, black_rating,
+                player_color, player_rating, opponent_username, opponent_rating,
+                result, pgn, move_count, status
+            ) VALUES (
+                :id, :url, :archive_month, :date, :time_control,
+                :white_username, :white_rating, :black_username, :black_rating,
+                :player_color, :player_rating, :opponent_username, :opponent_rating,
+                :result, :pgn, :move_count, :status
+            )
+        """, game_dict)
+        conn.commit()
+
+    def insert_moves_batch(self, moves_list: List[Dict[str, Any]]):
+        if not moves_list:
+            return
+        conn = self.get_connection()
+        conn.executemany("""
+            INSERT OR IGNORE INTO moves (
+                id, game_id, move_number, ply, color,
+                uci, san, fen_before, fen_after, is_player_move,
+                is_candidate, candidate_reason
+            ) VALUES (
+                :id, :game_id, :move_number, :ply, :color,
+                :uci, :san, :fen_before, :fen_after, :is_player_move,
+                :is_candidate, :candidate_reason
+            )
+        """, moves_list)
+        conn.commit()
+
+    def get_job_state(self, key: str, default: Optional[str] = None) -> Optional[str]:
+        conn = self.get_connection()
+        cur = conn.execute("SELECT value FROM processing_jobs WHERE key = ?", (key,))
+        row = cur.fetchone()
+        return row["value"] if row else default
+
+    def set_job_state(self, key: str, value: str):
+        conn = self.get_connection()
+        conn.execute("""
+            INSERT INTO processing_jobs (key, value, updated_at)
+            VALUES (?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=CURRENT_TIMESTAMP
+        """, (key, value))
+        conn.commit()
+
+    def save_analysis(self, fen: str, depth: int, score_cp: Optional[int], mate_score: Optional[int],
+                      best_move: str, pv: str, nodes: int, nps: int, time_ms: int):
+        conn = self.get_connection()
+        conn.execute("""
+            INSERT OR REPLACE INTO engine_analyses (
+                fen, depth, score_cp, mate_score, best_move, pv, nodes, nps, time_ms
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (fen, depth, score_cp, mate_score, best_move, pv, nodes, nps, time_ms))
+        conn.commit()
+
+    def get_analysis(self, fen: str) -> Optional[sqlite3.Row]:
+        conn = self.get_connection()
+        cur = conn.execute("SELECT * FROM engine_analyses WHERE fen = ?", (fen,))
+        return cur.fetchone()

@@ -1,0 +1,70 @@
+[Event "Chess.com Brilliant Move"]
+[Date "2025.10.27"]
+[White "andre7zI"]
+[Black "whysooraj"]
+[FEN "r2qk2r/5p1p/p2b4/1R1p4/3Bb2P/P6P/2P2P1R/3QKB2 b kq - 0 19"]
+[SetUp "1"]
+[Comment "Move: axb5 (a6b5), Eval: 487"]
+
+1. axb5 { d1g4 e8e7 g4g5 e7d7 f1b5 d7c8 f2f4 h8g8 g5d8 g8d8 a3a4 d6b4 c2c3 b4d6 h2b2 d8g8 c3c4 g8g2 b2g2 e4g2 h4h5 d5c4 } *
+
+[Event "Chess.com Brilliant Move"]
+[Date "2025.10.24"]
+[White "whysooraj"]
+[Black "Gov1ndK"]
+[FEN "1nbQ3r/1p3k1p/2p4n/4p3/p4pPP/P1P2P2/1P2B3/R4RK1 w - - 1 22"]
+[SetUp "1"]
+[Comment "Move: Bc4+ (e2c4), Eval: None"]
+
+1. Bc4+ { c8e6 d8c7 f7e8 c4e6 h8g8 a1d1 b8d7 c7d7 e8f8 d7c7 g8g4 f3g4 f4f3 d1d8 } *
+
+[Event "Chess.com Brilliant Move"]
+[Date "2025.09.07"]
+[White "whysooraj"]
+[Black "Loser999lv"]
+[FEN "rnbqk1nr/p1p2ppp/4p3/bp1p4/Q2P4/2P2P2/PP1NP1PP/R1B1KBNR w KQkq - 0 6"]
+[SetUp "1"]
+[Comment "Move: Qxa5 (a4a5), Eval: 383"]
+
+1. Qxa5 { g8e7 e2e4 e8g8 f1b5 f7f5 g1e2 a7a6 e1g1 a6b5 a5a8 c8a6 a8a7 b5b4 e2f4 a6f1 d2f1 b8c6 a7c5 f5e4 f4e6 d8c8 e6f8 e4f3 g2f3 b4c3 b2c3 } *
+
+[Event "Chess.com Brilliant Move"]
+[Date "2025.09.07"]
+[White "whysooraj"]
+[Black "Loser999lv"]
+[FEN "r1bqk1nr/p1p2ppp/2n1p3/Qp1p4/3P4/2P2P2/PP1NP1PP/R1B1KBNR w KQkq - 1 7"]
+[SetUp "1"]
+[Comment "Move: Qxb5 (a5b5), Eval: 391"]
+
+1. Qxb5 { g8e7 f3f4 a8b8 b5d3 e8g8 g1f3 f7f6 e2e4 e7g6 d2b3 c6e7 e4e5 f6e5 f4e5 e7f5 f1e2 g6h4 e1g1 c8d7 b3c5 d7b5 d3d1 h4g2 g1g2 f5h4 f3h4 d8h4 e2b5 } *
+
+[Event "Chess.com Brilliant Move"]
+[Date "2025.09.07"]
+[White "whysooraj"]
+[Black "Loser999lv"]
+[FEN "1rbqk1nr/p1p2ppp/2n1p3/1Q1p4/3P4/2P2P2/PP1NP1PP/R1B1KBNR w KQk - 1 8"]
+[SetUp "1"]
+[Comment "Move: Qxc6+ (b5c6), Eval: 570"]
+
+1. Qxc6+ { c8d7 c6c5 g8e7 d2b3 e8g8 c1f4 e7c6 h2h4 b8b6 a1d1 f8e8 e2e3 d8b8 g1e2 a7a5 c5a3 e6e5 b3c5 d7f5 d4e5 f5c2 c5d7 c2d1 d7b8 e8b8 b2b3 a5a4 e2c1 d1b3 f1d3 b3c4 } *
+
+[Event "Chess.com Brilliant Move"]
+[Date "2025.09.07"]
+[White "whysooraj"]
+[Black "Loser999lv"]
+[FEN "1r3rk1/p2n1ppp/8/2p1P3/2q5/2P1PP1N/1B4PP/2R1KB1R w K - 0 20"]
+[SetUp "1"]
+[Comment "Move: Bxc4 (f1c4), Eval: 406"]
+
+1. Bxc4 { b8b2 e1g1 d7e5 c4a6 f8b8 c1a1 b8b6 f1f2 b2b1 a1b1 b6b1 f2f1 b1b3 f1c1 g8f8 h3f4 b3a3 a6f1 a7a5 f4d5 a5a4 f3f4 } *
+
+[Event "Chess.com Brilliant Move"]
+[Date "2025.09.07"]
+[White "whysooraj"]
+[Black "Loser999lv"]
+[FEN "5rk1/p4ppp/8/2R5/2n5/2P1PP2/3r1NPP/4K2R w K - 1 26"]
+[SetUp "1"]
+[Comment "Move: Rxc4 (c5c4), Eval: 430"]
+
+1. Rxc4 { d2a2 c4d4 f8e8 e1g1 a7a5 c3c4 g8f8 c4c5 e8e3 c5c6 a2c2 d4a4 g7g5 a4a5 g5g4 a5a1 c2c6 a1c1 c6a6 f2e4 a6a7 c1e1 } *
+
