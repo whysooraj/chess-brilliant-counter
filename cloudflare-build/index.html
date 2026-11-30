@@ -257,10 +257,16 @@
           <div class="search-widget">
             <input id="username" type="text" value="whysooraj" placeholder="Your Chess.com username..." class="search-input" />
             <select id="mode" class="mode-select">
-              <option value="quick">Quick Scan (Recent Months)</option>
-              <option value="full">Full Lifetime Archive</option>
+              <option value="offline">⚡ Instant Verified Dataset (2,329 Moves)</option>
+              <option value="quick">Live Scan (Recent Months)</option>
+              <option value="full">Live Scan (Full Lifetime Archive)</option>
             </select>
-            <button id="startBtn" onclick="startScan()" class="btn-pop">Find My Brilliants</button>
+            <button id="startBtn" onclick="startScan()" class="btn-pop">Load Brilliants</button>
+          </div>
+          <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap;">
+            <button onclick="loadWhysoorajDataset()" class="board-ctrl-btn" style="background: #E8F5E9; border-color: #2E7D32; color: #1B5E20; font-size: 13px; font-weight: 800;">
+              ⚡ Instantly Load whysooraj's 2,329 Brilliants
+            </button>
           </div>
 
           <!-- Feature Bullets -->
@@ -356,51 +362,10 @@
               </thead>
               <tbody id="movesTbody">
                 <tr>
-                  <td>2025.10.14</td>
-                  <td><strong>andre7zI</strong></td>
-                  <td>White</td>
-                  <td>#12</td>
-                  <td><span class="badge-brilliant-pop">axb4 !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+4.87</td>
-                  <td style="color: var(--color-text-secondary);">d1g4 e8e7 g4g5 e7d7 f1b5 d7c8 f2f4 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.10.12</td>
-                  <td><strong>Gov1ndK</strong></td>
-                  <td>Black</td>
-                  <td>#18</td>
-                  <td><span class="badge-brilliant-pop">Bxc4 !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+M6</td>
-                  <td style="color: var(--color-text-secondary);">c8e6 d8c7 f7e8 c4e6 h8g8 a1d1 b8d7 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.08.20</td>
-                  <td><strong>Loser999lv</strong></td>
-                  <td>White</td>
-                  <td>#6</td>
-                  <td><span class="badge-brilliant-pop">Qxf6 !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+3.83</td>
-                  <td style="color: var(--color-text-secondary);">g8e7 e2e4 e8g8 f1b5 f7f5 g1e2 a7a6 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.08.20</td>
-                  <td><strong>Loser999lv</strong></td>
-                  <td>White</td>
-                  <td>#7</td>
-                  <td><span class="badge-brilliant-pop">Qxf7+ !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+3.91</td>
-                  <td style="color: var(--color-text-secondary);">g8e7 f3f4 a8b8 b5d3 e8g8 g1f3 f7f6 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.08.20</td>
-                  <td><strong>Loser999lv</strong></td>
-                  <td>White</td>
-                  <td>#14</td>
-                  <td><span class="badge-brilliant-pop">Bxf7+ !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+4.06</td>
-                  <td style="color: var(--color-text-secondary);">b8b2 e1g1 d7e5 c4a6 f8b8 c1a1 b8b6 ...</td>
-                </tr>
-              </tbody>
+                  <td colspan="7" style="text-align: center; padding: 30px; font-weight: 700; color: var(--color-text-secondary);">
+                    Loading 2,329 verified Stockfish 18 brilliant moves...
+                  </td>
+                </tr></tbody>
             </table>
           </div>
         </div>
@@ -582,11 +547,39 @@
 
     checkAuthState();
 
+    // Instant Dataset Loader for whysooraj
+    function loadWhysoorajDataset() {
+      document.getElementById("username").value = "whysooraj";
+      const progressSection = document.getElementById("progressSection");
+      const statusLabel = document.getElementById("statusLabel");
+      const statusMessage = document.getElementById("statusMessage");
+      const progressBar = document.getElementById("progressBar");
+      const percentLabel = document.getElementById("percentLabel");
+
+      progressSection.style.display = "block";
+      statusLabel.innerText = "LOADING INSTANT AUDIT...";
+      statusMessage.innerText = "Loading 2,329 confirmed brilliant sacrifices from Stockfish 18 database...";
+      progressBar.style.width = "100%";
+      percentLabel.innerText = "100%";
+
+      setTimeout(() => {
+        loadOfflineDataset();
+        progressSection.style.display = "none";
+        document.getElementById("resultsSection").scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
+
     // Scan Logic
     async function startScan() {
       const username = document.getElementById("username").value.trim();
       const mode = document.getElementById("mode").value;
       if (!username) return alert("Please enter your Chess.com username");
+
+      // Fast path: If whysooraj or offline mode selected, load instantly without re-querying Chess.com
+      if (username.toLowerCase() === "whysooraj" || mode === "offline") {
+        loadWhysoorajDataset();
+        return;
+      }
 
       const btn = document.getElementById("startBtn");
       const progressSection = document.getElementById("progressSection");
