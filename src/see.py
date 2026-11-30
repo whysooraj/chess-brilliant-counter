@@ -12,9 +12,14 @@ PIECE_VALUES: Dict[int, int] = {
 
 def see_move(board: chess.Board, move: chess.Move) -> int:
     """
-    Standard Static Exchange Evaluation (SEE) using iterative minimax.
+    Standard Static Exchange Evaluation (SEE) using iterative minimax backpropagation.
     Determines net material balance resulting from an exchange sequence initiated by `move`.
-    Returns value in centipawns from the perspective of the side making `move`:
+    Accurately accounts for:
+    - Normal captures
+    - En passant captures (captured pawn is not on the destination square)
+    - Specific promotions and underpromotions (via move.promotion)
+    - Absolute pins and king safety checks on recaptures
+    Returns centipawns from the perspective of the side making `move`:
     - Positive = material won
     - Negative = material sacrificed / lost
     - Zero = equal exchange
@@ -29,52 +34,65 @@ def see_move(board: chess.Board, move: chess.Move) -> int:
     if not piece:
         return 0
 
-    captured = board.piece_at(to_sq)
-    captured_val = PIECE_VALUES.get(captured.piece_type, 0) if captured else 0
+    # 1. Identify captured piece (handling En Passant)
+    is_ep = board.is_en_passant(move)
+    if is_ep:
+        # En passant capture: the captured pawn is on the adjacent square on the same file
+        captured_val = PIECE_VALUES[chess.PAWN]
+    else:
+        captured = board.piece_at(to_sq)
+        captured_val = PIECE_VALUES.get(captured.piece_type, 0) if captured else 0
 
     gain: List[int] = [captured_val]
 
     sim = board.copy(stack=False)
     sim.push(move)
-    attacker_val = PIECE_VALUES.get(piece.piece_type, 0)
 
-    # Pawn promotion handling for the initial move
-    if piece.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
-        # Promotion to Queen adds queen value minus pawn
-        gain[0] += (PIECE_VALUES[chess.QUEEN] - PIECE_VALUES[chess.PAWN])
-        attacker_val = PIECE_VALUES[chess.QUEEN]
+    # 2. Value of attacking piece and promotion bonus handling
+    if move.promotion:
+        # Promotion specified on the initial move (respecting underpromotions!)
+        promoted_val = PIECE_VALUES.get(move.promotion, PIECE_VALUES[chess.QUEEN])
+        gain[0] += (promoted_val - PIECE_VALUES[chess.PAWN])
+        attacker_val = promoted_val
+    else:
+        attacker_val = PIECE_VALUES.get(piece.piece_type, 0)
 
     while True:
         attackers = sim.attackers(sim.turn, to_sq)
         best_sq = None
         min_v = 999999
+        best_cand = None
+
         for sq in attackers:
             p = sim.piece_at(sq)
-            if p and PIECE_VALUES.get(p.piece_type, 0) < min_v:
-                # Promotion legal move check
+            if not p:
+                continue
+            p_val = PIECE_VALUES.get(p.piece_type, 0)
+            if p_val < min_v:
+                # Promotion legal move check for pawn recaptures
                 if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
                     cand = chess.Move(sq, to_sq, promotion=chess.QUEEN)
                 else:
                     cand = chess.Move(sq, to_sq)
 
                 if cand in sim.legal_moves:
-                    min_v = PIECE_VALUES.get(p.piece_type, 0)
+                    min_v = p_val
                     best_sq = sq
+                    best_cand = cand
 
-        if best_sq is None:
+        if best_sq is None or best_cand is None:
             break
 
         gain.append(attacker_val)
         p = sim.piece_at(best_sq)
         if p.piece_type == chess.PAWN and chess.square_rank(to_sq) in (0, 7):
             attacker_val = PIECE_VALUES[chess.QUEEN]
-            sim.push(chess.Move(best_sq, to_sq, promotion=chess.QUEEN))
         else:
             attacker_val = PIECE_VALUES.get(p.piece_type, 0)
-            sim.push(chess.Move(best_sq, to_sq))
 
-    # Minimax backpropagation (exact Stockfish):
-    # A side will only recapture if it improves their score (score >= 0).
+        sim.push(best_cand)
+
+    # Standard SEE minimax backpropagation:
     score = 0
     for val in reversed(gain[1:]):
         score = max(0, val - score)

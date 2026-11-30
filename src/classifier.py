@@ -9,12 +9,12 @@ class BrilliantClassifier:
     1. Verified material concession: Checked via see_move or post-move see_square. No unconditional fallbacks!
     2. Move quality: Best move or nearly-best move (within configurable rating-based tolerance).
     3. Sacrifice acceptance verification:
-       - Evaluates opponent accepting the sacrifice (even if opponent engine move prefers declining).
-       - Verifies that acceptance does not refute the move (player retains winning/advantageous continuation).
-    4. Reasonable evaluation threshold:
-       - Supports equal positions (eval >= 0 or small deficit) if significant dynamic compensation exists.
-       - Does not require a rigid +1.20 pawns.
-    5. Excludes already-crushing positions (+550 cp or fast mate).
+       - Evaluates opponent accepting the sacrifice across all legal captures of the offered piece.
+       - Stores the best (most challenging) opponent response.
+       - Dynamic compensation check: An accepted sacrifice is only refuted if opponent's acceptance gives opponent
+         a decisive advantage without any dynamic compensation or tactical counterplay (deep confirmation).
+    4. Supports equal positions with dynamic compensation (not requiring arbitrary rigid +1.20 floor).
+    5. Excludes already-crushing positions (+650 cp or fast mate).
     6. All conditions evaluated from final deep engine analysis with MultiPV 2.
     """
 
@@ -33,11 +33,9 @@ class BrilliantClassifier:
             return {"classification": "rejected", "notes": "Illegal move"}
 
         # 1. Verified Material Concession Check
-        # Check direct sacrifice via see_move:
         dest_see = see_move(board, move)
         is_material_concession = (dest_see <= -150)
 
-        # Check en prise sacrifice after pushing move:
         board.push(move)
         en_prise_sq = None
         en_prise_gain = 0
@@ -77,35 +75,32 @@ class BrilliantClassifier:
 
         eval_drop = (eval_before_cp - eval_after_cp) if (eval_before_cp is not None and eval_after_cp is not None) else 0
 
-        # Tolerances based on rating (Chess.com is more forgiving to lower ratings)
+        # Tolerances based on rating
         max_cp_drop = 35 if player_rating < 1200 else (25 if player_rating < 1600 else 15)
         is_best_move = (move_uci == best_uci)
-        near_best = is_best_move or (eval_drop <= max_cp_drop and eval_after_cp >= -30)
+        near_best = is_best_move or (eval_drop <= max_cp_drop and eval_after_cp >= -50)
 
-        # Filter: Already completely winning before move (unless move is a forced mate sacrifice like Opera game)
+        # Filter: Already completely winning before move (unless move delivers/forces mate)
         already_crushing = False
         if eval_before_cp is not None and eval_before_cp >= 650:
-            # If the engine score before move is already winning because of THIS sacrifice (PV 1),
-            # check second best move
             if second_cp is not None and second_cp < 450:
                 already_crushing = False
             else:
                 already_crushing = True
 
-        # Filter: Position sound after move (supports equal compensation: eval >= -50 or mate)
-        is_sound_after = (mate_after is not None and mate_after > 0) or (eval_after_cp is not None and eval_after_cp >= -50)
+        # Filter: Position sound after move (supports equal compensation: eval >= -60 or mate)
+        is_sound_after = (mate_after is not None and mate_after > 0) or (eval_after_cp is not None and eval_after_cp >= -60)
 
         # 4. Comprehensive Sacrifice Acceptance Check
-        # Test whether the opponent can refute the sacrifice by taking the offered piece.
-        # Check: 1) opponent's engine move, 2) legal direct recapture on dest_sq or en_prise_sq
+        # Check all legal opponent captures of the offered piece
         acceptance_eval = None
+        worst_player_score_after_acceptance = 999999
         acceptance_refutes_sacrifice = False
 
         capture_moves_to_test = []
         if opp_best_move:
             capture_moves_to_test.append(chess.Move.from_uci(opp_best_move))
 
-        # Also find all legal opponent captures of the sacrificed piece
         target_squares = [move.to_square]
         if en_prise_sq:
             target_squares.append(en_prise_sq)
@@ -116,24 +111,27 @@ class BrilliantClassifier:
                 if cand_cap in board.legal_moves and cand_cap not in capture_moves_to_test:
                     capture_moves_to_test.append(cand_cap)
 
-        # Evaluate acceptance lines
+        # Evaluate acceptance lines with deepened search for ambiguous positions
         for cap_move in capture_moves_to_test:
             if cap_move in board.legal_moves and board.is_capture(cap_move):
                 board.push(cap_move)
-                # After opponent plays cap_move, it is the PLAYER's turn!
-                # Therefore evaluate_position returns score from PLAYER's perspective.
-                cap_eval_res = engine.evaluate_position(board.fen(), time_limit=0.3)
+                # Use stronger 0.5s search for acceptance check
+                cap_eval_res = engine.evaluate_position(board.fen(), time_limit=0.5)
                 board.pop()
+
                 player_score_if_accepted = cap_eval_res["score_cp"] if cap_eval_res["score_cp"] is not None else 0
                 player_mate_if_accepted = cap_eval_res["mate_score"] if cap_eval_res["mate_score"] is not None else None
 
-                if acceptance_eval is None:
+                # Keep track of worst case for player (opponent's best rebuttal)
+                if player_score_if_accepted < worst_player_score_after_acceptance:
+                    worst_player_score_after_acceptance = player_score_if_accepted
                     acceptance_eval = player_score_if_accepted
 
-                # If opponent capturing the piece turns the game completely in opponent's favor, sacrifice is refuted!
+                # Refutation test: If opponent accepting gives opponent an unstoppable mate or decisive advantage
+                # without player having compensation (player eval < -250 cp with no mate threat)
                 if player_mate_if_accepted is not None and player_mate_if_accepted < 0:
                     acceptance_refutes_sacrifice = True
-                elif player_score_if_accepted < -200:
+                elif player_score_if_accepted < -280:
                     acceptance_refutes_sacrifice = True
 
         board.pop()

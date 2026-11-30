@@ -1,6 +1,7 @@
 import os
 import subprocess
 import time
+import hashlib
 from pathlib import Path
 from typing import Optional, Dict, Any, List, Tuple
 import chess
@@ -8,7 +9,7 @@ import chess.engine
 
 class StockfishEngine:
     def __init__(self, binary_path: str = None,
-                 threads: int = 4, hash_mb: int = 1024):
+                 threads: int = 4, hash_mb: int = 1024, db_conn = None):
         if binary_path is None:
             project_root = Path(__file__).resolve().parent.parent
             binary_path = str(project_root / "bin" / "stockfish" / "stockfish-ubuntu-x86-64-avx2")
@@ -18,8 +19,12 @@ class StockfishEngine:
 
         self.threads = threads
         self.hash_mb = hash_mb
+        self.engine_version = "Stockfish_18_AVX2"
         self.engine: Optional[chess.engine.SimpleEngine] = None
+        self.db_conn = db_conn
         self._start_engine()
+        self.cache_hits = 0
+        self.cache_misses = 0
 
     def _start_engine(self):
         if self.engine:
@@ -48,10 +53,40 @@ class StockfishEngine:
         except Exception:
             self._start_engine()
 
+    def _make_cache_key(self, fen: str, time_limit: float, depth_limit: Optional[int], multipv: int) -> str:
+        # Include FEN, engine version, search settings and MultiPV
+        raw = f"{fen}|{self.engine_version}|t={time_limit}|d={depth_limit}|th={self.threads}|h={self.hash_mb}|mpv={multipv}"
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
     def evaluate_position(self, fen: str, time_limit: float = 1.0, depth_limit: Optional[int] = None, multipv: int = 1) -> Dict[str, Any]:
         """
-        Evaluate a position with Stockfish. Supports multipv for checking move uniqueness.
+        Evaluate a position with Stockfish. Supports SQLite evaluation caching.
         """
+        cache_key = self._make_cache_key(fen, time_limit, depth_limit, multipv)
+
+        # Check SQLite cache
+        if self.db_conn:
+            try:
+                cur = self.db_conn.execute("SELECT best_move, score_cp, mate_score, pv, depth, nodes, multipv_data FROM engine_analyses WHERE fen = ?", (cache_key,))
+                row = cur.fetchone()
+                if row:
+                    self.cache_hits += 1
+                    import json
+                    mpv_lines = json.loads(row["multipv_data"]) if row["multipv_data"] else []
+                    return {
+                        "fen": fen,
+                        "best_move": row["best_move"],
+                        "score_cp": row["score_cp"],
+                        "mate_score": row["mate_score"],
+                        "depth": row["depth"],
+                        "nodes": row["nodes"],
+                        "pv": row["pv"],
+                        "multipv_lines": mpv_lines
+                    }
+            except Exception:
+                pass
+
+        self.cache_misses += 1
         self.restart_if_needed()
         board = chess.Board(fen)
 
@@ -95,6 +130,30 @@ class StockfishEngine:
         primary = pv_lines[0] if pv_lines else {
             "best_move": "", "score_cp": 0, "mate_score": None, "pv": "", "depth": 0, "nodes": 0
         }
+
+        # Save to SQLite cache if available
+        if self.db_conn:
+            try:
+                import json
+                self.db_conn.execute("""
+                    INSERT OR REPLACE INTO engine_analyses (
+                        fen, depth, score_cp, mate_score, best_move, pv, nodes, nps, time_ms, multipv_data
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    cache_key,
+                    primary["depth"],
+                    primary["score_cp"],
+                    primary["mate_score"],
+                    primary["best_move"],
+                    primary["pv"],
+                    primary["nodes"],
+                    0,
+                    int(time_limit * 1000) if time_limit else 0,
+                    json.dumps(pv_lines)
+                ))
+                self.db_conn.commit()
+            except Exception:
+                pass
 
         return {
             "fen": fen,

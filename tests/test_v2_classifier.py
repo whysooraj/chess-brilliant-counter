@@ -16,18 +16,18 @@ class TestChessBrilliantV2(unittest.TestCase):
         cls.engine.close()
 
     def test_free_rook_capture_not_sacrifice(self):
-        # A free piece capture must NEVER be marked as a sacrifice
+        # Free capture: c4e4 Bxe4 is not a sacrifice
         fen = "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6"
         board = chess.Board(fen)
-        move = chess.Move.from_uci("c4e4") # Bxe4 (free rook)
+        move = chess.Move.from_uci("c4e4")
         is_cand, _ = is_candidate_sacrifice(board, move)
         self.assertFalse(is_cand, "Free rook capture was falsely flagged as a sacrifice")
 
     def test_defended_piece_not_sacrifice(self):
-        # Standard development: knight moves to d4 defended by pawn on c3
+        # Defended capture: d4e5 dxe5 is not a sacrifice
         fen = "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4"
         board = chess.Board(fen)
-        move = chess.Move.from_uci("d4e5") # dxe5
+        move = chess.Move.from_uci("d4e5")
         is_cand, _ = is_candidate_sacrifice(board, move)
         self.assertFalse(is_cand, "Defended capture should not be a sacrifice")
 
@@ -45,21 +45,20 @@ class TestChessBrilliantV2(unittest.TestCase):
         # Classical Greek gift sacrifice Bxh7+!
         fen = "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7"
         board = chess.Board(fen)
-        move = chess.Move.from_uci("d3h7") # Bxh7+
+        move = chess.Move.from_uci("d3h7")
         is_cand, _ = is_candidate_sacrifice(board, move)
         self.assertTrue(is_cand, "Bxh7+ Greek gift should be identified as sacrifice candidate")
 
-    def test_losing_sacrifice_refuted_by_acceptance(self):
-        # Hanging a queen for nothing (blunder): Qh5xf7+ with no compensation
+    def test_sacrifice_accepted_refuted(self):
+        # Blunder hanging Queen: Qh5xf7+ with no compensation
         fen = "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3"
         board = chess.Board(fen)
-        move_uci = "h5f7" # Kxf7, white is completely lost
+        move_uci = "h5f7"
         res = self.classifier.verify_candidate(self.engine, fen, move_uci, player_rating=1400)
         self.assertEqual(res["classification"], "rejected", "Losing blunder refuted by acceptance must be rejected")
 
     def test_already_winning_sacrifice_borderline(self):
         # White has +15.0 advantage (up Queen + Rook). White sacrifices a rook on c8.
-        # Should be classified as borderline or rejected, not full brilliant.
         fen = "3r2k1/5ppp/8/8/8/8/1Q5P/2R3K1 w - - 0 1"
         board = chess.Board(fen)
         move_uci = "c1c8"
