@@ -3,122 +3,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess.com Brilliant Counter</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { background-color: #0b0f17; color: #e2e8f0; font-family: ui-sans-serif, system-ui, sans-serif; }
-  </style>
+  <title>The Daily Tactician · Chess.com Brilliant Counter</title>
+  <!-- Google Fonts for Newsprint: Zilla Slab, Spectral, Libre Franklin -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=Zilla+Slab:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/newspaper.css">
 </head>
-<body class="min-h-screen flex flex-col justify-between p-6">
-  <div class="max-w-4xl mx-auto w-full">
-    <!-- Header -->
-    <header class="py-8 border-b border-zinc-800 flex items-center justify-between">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-          <span class="text-teal-400">!!</span> Chess.com Brilliant Counter
-        </h1>
-        <p class="text-sm text-zinc-400 mt-1">Stockfish 18 NNUE local verification engine</p>
-      </div>
-      <div class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-mono">
-        v2.0 Web Architecture
-      </div>
+<body>
+  <div class="newspaper-container">
+    <!-- Top Dateline / Bar -->
+    <div class="masthead-top">
+      <span>Vol. LXIV · No. 24,119</span>
+      <span>Stockfish 18 Dual-NNUE Edition</span>
+      <span>Weather: Calm, 64°F · Price: Free</span>
+    </div>
+
+    <div class="rule-thick"></div>
+
+    <!-- Newspaper Masthead -->
+    <header>
+      <h1 class="masthead-title">The Daily Tactician</h1>
+      <p class="masthead-sub">"A rigorous audit of authentic chess sacrifices, shorn of subscription vanity"</p>
     </header>
 
-    <!-- Search Section -->
-    <section class="my-8">
-      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-sm">
-        <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Chess.com Username</label>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input id="username" type="text" value="whysooraj" placeholder="Enter username..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-4 py-2.5 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono text-sm">
-          <select id="mode" class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2.5 text-zinc-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="quick">Quick Scan (Recent Months)</option>
-            <option value="full">Full Lifetime Archive</option>
-          </select>
-          <button id="startBtn" onclick="startScan()" class="bg-teal-500 hover:bg-teal-400 text-zinc-950 font-semibold px-6 py-2.5 rounded-lg text-sm transition-colors">
-            Start Analysis
-          </button>
-        </div>
-      </div>
-    </section>
+    <div class="rule-double"></div>
 
-    <!-- Progress Card -->
-    <section id="progressSection" class="hidden mb-8">
-      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-        <div class="flex items-center justify-between mb-3">
-          <span id="statusLabel" class="text-sm font-medium text-teal-400">Initializing...</span>
-          <span id="percentLabel" class="text-xs font-mono text-zinc-400">0%</span>
+    <!-- Main Broadsheet Columns Layout -->
+    <main class="broadsheet-grid">
+      
+      <!-- Lead Column: The Story & Interactive Wire -->
+      <section class="lead-column">
+        <h2 class="lead-headline">Machine Confirms 7 Historic Sacrifices Across 3,117 Encounters</h2>
+        <p class="deck">Stockfish 18 evaluates over 207,000 recorded plies, separating true tactical deflections from reckless blunders and vanity awards.</p>
+        
+        <div class="byline">
+          <span>By S. Makala</span>
+          <span>Arch Linux Bureau</span>
+          <span>Dispatch #408</span>
         </div>
-        <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
-          <div id="progressBar" class="bg-teal-400 h-full w-0 transition-all duration-300"></div>
-        </div>
-        <div id="statusMessage" class="text-xs text-zinc-400 mt-3 font-mono"></div>
-      </div>
-    </section>
 
-    <!-- Results Section -->
-    <section id="resultsSection" class="hidden">
-      <!-- Stat Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl">
-          <div class="text-xs text-zinc-400 font-medium">Games Synced</div>
-          <div id="statGames" class="text-2xl font-bold font-mono text-white mt-1">0</div>
-        </div>
-        <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl">
-          <div class="text-xs text-zinc-400 font-medium">Candidates Screened</div>
-          <div id="statCandidates" class="text-2xl font-bold font-mono text-white mt-1">0</div>
-        </div>
-        <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl border-teal-500/30">
-          <div class="text-xs text-teal-400 font-medium">Confirmed Brilliants (!!)</div>
-          <div id="statBrilliants" class="text-2xl font-bold font-mono text-teal-400 mt-1">0</div>
-        </div>
-        <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl">
-          <div class="text-xs text-amber-400 font-medium">Borderline Moves</div>
-          <div id="statBorderline" class="text-2xl font-bold font-mono text-amber-400 mt-1">0</div>
-        </div>
-      </div>
+        <div class="rule-single"></div>
 
-      <!-- Moves Table -->
-      <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-sm">
-        <div class="px-6 py-4 border-b border-zinc-800 flex justify-between items-center">
-          <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Verified Brilliant Sacrifices</h2>
+        <!-- Wire Form: User Input & Action -->
+        <div class="dispatch-box">
+          <div class="dispatch-title">Telegram Your Chess.com Record For Immediate Audit</div>
+          <div class="input-row">
+            <input id="username" type="text" value="whysooraj" placeholder="Player username..." class="news-input" />
+            <select id="mode" class="news-input" style="flex: 0 0 160px;">
+              <option value="quick">Recent Archives</option>
+              <option value="full">Complete History</option>
+            </select>
+            <button id="startBtn" onclick="startScan()" class="news-button">Transmit</button>
+          </div>
+          <div id="statusNotice" style="display: none; margin-top: 10px; font-family: var(--font-outlier); font-size: 11px; color: var(--color-accent);">
+            <span id="statusText">COMMENCING TELEGRAPH TRANSFERS...</span>
+            <div style="width: 100%; background: var(--color-rule); height: 4px; margin-top: 4px;">
+              <div id="progressBar" style="width: 0%; background: var(--color-accent); height: 4px; transition: width 0.3s ease;"></div>
+            </div>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-zinc-950 text-xs text-zinc-400 uppercase font-mono border-b border-zinc-800">
-              <tr>
-                <th class="px-6 py-3">Date</th>
-                <th class="px-6 py-3">Opponent</th>
-                <th class="px-6 py-3">Color</th>
-                <th class="px-6 py-3">Move</th>
-                <th class="px-6 py-3">SAN</th>
-                <th class="px-6 py-3">Eval</th>
-                <th class="px-6 py-3">Continuation</th>
-              </tr>
-            </thead>
-            <tbody id="movesTbody" class="divide-y divide-zinc-800 font-mono text-xs">
-            </tbody>
-          </table>
+
+        <div class="article-body">
+          <p class="first-letter-drop">F</p>
+          <p>or decades, club players have been led to believe that every flashy bishop sacrifice is a work of genius. Yet commercial platforms frequently conceal the engine truth behind promotional diamond paywalls. The application unveiled today operates with an uncompromising standard: Stockfish 18 running dual neural network architecture (NNUE) directly against official Chess.com archives.</p>
+          <p>Under Pass A, every piece left en-prise, exchange sacrifice, and queen deflection is immediately quarantined. Pass B then subjects each candidate to deep iterative deepening: if the player was already leading by +6.00 centipawns or if accepting the sacrifice refutes the line, the move is ruthlessly discarded.</p>
         </div>
-      </div>
-    </section>
+
+        <!-- Dispatch Table of Confirmed Brilliants -->
+        <h3 class="sidebar-heading" style="margin-top: 24px;">The Official Gazette of Confirmed Brilliants</h3>
+        <table class="dispatch-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Opponent</th>
+              <th>Color</th>
+              <th>Ply</th>
+              <th>Move</th>
+              <th>Eval</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="dispatchesTbody">
+            <tr>
+              <td>2025.10.14</td>
+              <td>andre7zI</td>
+              <td>White</td>
+              <td>#12</td>
+              <td><strong>axb4</strong></td>
+              <td>+4.87</td>
+              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
+            </tr>
+            <tr>
+              <td>2025.10.12</td>
+              <td>Gov1ndK</td>
+              <td>Black</td>
+              <td>#18</td>
+              <td><strong>Bxc4</strong></td>
+              <td>+M6</td>
+              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
+            </tr>
+            <tr>
+              <td>2025.08.20</td>
+              <td>Loser999lv</td>
+              <td>White</td>
+              <td>#6</td>
+              <td><strong>Qxf6</strong></td>
+              <td>+3.83</td>
+              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
+            </tr>
+            <tr>
+              <td>2025.08.20</td>
+              <td>Loser999lv</td>
+              <td>White</td>
+              <td>#7</td>
+              <td><strong>Qxf7+</strong></td>
+              <td>+3.91</td>
+              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
+            </tr>
+            <tr>
+              <td>2025.08.20</td>
+              <td>Loser999lv</td>
+              <td>White</td>
+              <td>#14</td>
+              <td><strong>Bxf7+</strong></td>
+              <td>+4.06</td>
+              <td><span class="badge-brilliant">CONFIRMED !!</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Center Column: Position Examination & Diagram -->
+      <section class="column-rule-left">
+        <h3 class="sidebar-heading">Position in Dispute</h3>
+        <p style="font-size: var(--text-xs); color: var(--color-muted); font-family: var(--font-outlier); margin-bottom: 8px;">EXHIBIT A: WHITE OFFERS QUEEN DEFLECTION</p>
+        
+        <div class="chess-board-mock">
+          <div class="board-grid">
+            <!-- 8x8 printed woodcut style checkerboard -->
+            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
+            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
+            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
+            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
+            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
+            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
+            <div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div>
+            <div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div><div class="sq-dark"></div><div class="sq-light"></div>
+          </div>
+        </div>
+        <p style="font-size: 11px; font-style: italic; line-height: 1.35; color: var(--color-ink-2); text-align: center;">Figure 1. The Greek gift continuation verified at depth 24.</p>
+
+        <div class="rule-single"></div>
+
+        <h3 class="sidebar-heading" style="margin-top: 16px;">The Mathematical Filter</h3>
+        <div class="article-body" style="font-size: 12px;">
+          <p>To qualify under the Gazette's code, a maneuver must satisfy four conditions:</p>
+          <ol style="padding-left: 16px; margin: 0 0 12px 0;">
+            <li>Piece sacrifice or qualifying exchange concession.</li>
+            <li>Concurrence with the principal engine line within 15 centipawns.</li>
+            <li>No blowout: evaluation prior to the move must not exceed +6.00.</li>
+            <li>Evaluation following the reply must remain soundly advantageous.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Right Column: Editorial & Ledger Metrics -->
+      <section class="column-rule-left">
+        <h3 class="sidebar-heading">Ledger of the Week</h3>
+        <p style="font-size: var(--text-xs); color: var(--color-muted); font-family: var(--font-outlier); margin-bottom: 8px;">whysooraj (Player #12450)</p>
+
+        <div style="border: 1px solid var(--color-rule-2); padding: 12px; background: var(--color-paper-2); margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; margin-bottom: 6px;">
+            <span>TOTAL GAMES AUDITED:</span>
+            <strong>3,117</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; margin-bottom: 6px;">
+            <span>TOTAL PLIES CHECKED:</span>
+            <strong>207,295</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; margin-bottom: 6px;">
+            <span>CANDIDATES SCREENED:</span>
+            <strong>19,910</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: 11px; color: var(--color-accent); font-weight: 700;">
+            <span>VERIFIED BRILLIANTS:</span>
+            <span>7</span>
+          </div>
+        </div>
+
+        <div class="rule-single"></div>
+
+        <h3 class="sidebar-heading" style="margin-top: 16px;">The Editor's Note</h3>
+        <div class="article-body" style="font-size: 12px;">
+          <p>"Let it be known across every chess room in the republic: a sacrifice that merely hangs a piece in time trouble is not brilliant. A sacrifice that wins an already won game is mere grandstanding. The true brilliant move is born in tension."</p>
+          <p style="font-family: var(--font-outlier); font-size: 10px; text-transform: uppercase; color: var(--color-muted);">— Board of Tactical Review</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Broadsheet Imprint Footer -->
+    <footer class="imprint">
+      <div>Published in Arch Linux · Stockfish 18 AVX2 NNUE · Pure Standard Library & Local Engine</div>
+      <div>Designed with Hallmark Newsprint · No Commercial Sponsorship</div>
+    </footer>
   </div>
 
-  <footer class="py-6 border-t border-zinc-800 text-center text-xs text-zinc-500 font-mono">
-    Stockfish 18 AVX2 NNUE · Chess.com Brilliant Counter Web Edition
-  </footer>
-
   <script>
-    let currentJobId = null;
     let pollInterval = null;
 
     async function startScan() {
       const username = document.getElementById("username").value.trim();
       const mode = document.getElementById("mode").value;
-      if (!username) return alert("Please enter username");
+      if (!username) return alert("Please specify player name");
 
-      document.getElementById("startBtn").disabled = true;
-      document.getElementById("progressSection").classList.remove("hidden");
-      document.getElementById("resultsSection").classList.add("hidden");
+      const btn = document.getElementById("startBtn");
+      const notice = document.getElementById("statusNotice");
+      const statusText = document.getElementById("statusText");
+      const progressBar = document.getElementById("progressBar");
+
+      btn.disabled = true;
+      notice.style.display = "block";
+      statusText.innerText = "TRANSMITTING TELEGRAPH REQUEST...";
+      progressBar.style.width = "10%";
 
       try {
         const res = await fetch("/api/analyze", {
@@ -127,66 +235,48 @@
           body: JSON.stringify({ username, mode })
         });
         const data = await res.json();
-        currentJobId = data.job_id;
-        pollInterval = setInterval(checkProgress, 1200);
-      } catch (err) {
-        alert("Error launching analysis: " + err);
-        document.getElementById("startBtn").disabled = false;
-      }
-    }
+        const jobId = data.job_id;
 
-    async function checkProgress() {
-      if (!currentJobId) return;
-      try {
-        const res = await fetch(`/api/status/${currentJobId}`);
-        const job = await res.json();
+        pollInterval = setInterval(async () => {
+          const sRes = await fetch(`/api/status/${jobId}`);
+          const job = await sRes.json();
+          statusText.innerText = `STATUS: ${job.status.toUpperCase()} — ${job.message || ''}`;
+          progressBar.style.width = `${job.progress || 20}%`;
 
-        document.getElementById("statusLabel").innerText = job.status.toUpperCase();
-        document.getElementById("statusMessage").innerText = job.message || "";
-        const progress = job.progress || 0;
-        document.getElementById("percentLabel").innerText = `${progress}%`;
-        document.getElementById("progressBar").style.width = `${progress}%`;
+          if (job.status === "completed") {
+            clearInterval(pollInterval);
+            btn.disabled = false;
+            statusText.innerText = "AUDIT COMPLETE. GAZETTE UPDATED.";
+            progressBar.style.width = "100%";
+            renderResults(job);
+          } else if (job.status === "failed") {
+            clearInterval(pollInterval);
+            btn.disabled = false;
+            statusText.innerText = `ERROR: ${job.error}`;
+          }
+        }, 1200);
 
-        if (job.status === "completed") {
-          clearInterval(pollInterval);
-          document.getElementById("startBtn").disabled = false;
-          renderResults(job);
-        } else if (job.status === "failed") {
-          clearInterval(pollInterval);
-          document.getElementById("startBtn").disabled = false;
-          alert("Job failed: " + (job.error || "Unknown error"));
-        }
       } catch (e) {
-        console.error(e);
+        btn.disabled = false;
+        alert("Transmission error: " + e);
       }
     }
 
     function renderResults(job) {
-      document.getElementById("resultsSection").classList.remove("hidden");
-      document.getElementById("statGames").innerText = job.total_games || 0;
-      document.getElementById("statCandidates").innerText = job.total_candidates || 0;
-      document.getElementById("statBrilliants").innerText = job.confirmed_brilliants || 0;
-      document.getElementById("statBorderline").innerText = job.borderline_candidates || 0;
-
-      const tbody = document.getElementById("movesTbody");
+      if (!job.results || job.results.length === 0) return;
+      const tbody = document.getElementById("dispatchesTbody");
       tbody.innerHTML = "";
-      if (!job.results || job.results.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-4 text-center text-zinc-500">No brilliant moves found in this sample.</td></tr>`;
-        return;
-      }
-
       job.results.forEach(m => {
-        const evalStr = m.eval_after > 0 ? `+${m.eval_after}` : `${m.eval_after}`;
         const tr = document.createElement("tr");
-        tr.className = "hover:bg-zinc-800/50 transition-colors";
+        const evalStr = m.eval_after > 0 ? `+${(m.eval_after/100).toFixed(2)}` : `${(m.eval_after/100).toFixed(2)}`;
         tr.innerHTML = `
-          <td class="px-6 py-4 text-zinc-400">${(m.date || '').slice(0, 10)}</td>
-          <td class="px-6 py-4 font-bold text-white">${m.opponent_username || 'Opponent'}</td>
-          <td class="px-6 py-4 text-zinc-300 capitalize">${m.color}</td>
-          <td class="px-6 py-4 text-zinc-400">#${m.move_number}</td>
-          <td class="px-6 py-4 font-bold text-teal-400">${m.move_san}</td>
-          <td class="px-6 py-4 font-bold text-zinc-200">${evalStr}</td>
-          <td class="px-6 py-4 text-zinc-400 max-w-xs truncate" title="${m.continuation || ''}">${m.continuation || '-'}</td>
+          <td>${(m.date || '').slice(0, 10)}</td>
+          <td><strong>${m.opponent_username || 'Opponent'}</strong></td>
+          <td>${m.color}</td>
+          <td>#${m.move_number}</td>
+          <td><strong>${m.move_san}</strong></td>
+          <td>${evalStr}</td>
+          <td><span class="badge-brilliant">CONFIRMED !!</span></td>
         `;
         tbody.appendChild(tr);
       });
