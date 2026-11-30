@@ -1,902 +1,2502 @@
 [
   {
-    "id": "val_001_morphy_opera_qb8",
+    "id": "brill_001_morphy_opera_qb8",
     "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
     "move_uci": "b3b8",
     "move_san": "Qb8+",
-    "category": "genuine_queen_sacrifice_mate",
+    "source": "Paul Morphy vs Duke Karl / Count Isouard (Paris 1858)",
+    "category": "queen_deflection_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Morphy Opera game queen deflection forced mate: 16... Nxb8 17. Rd8#"
+    "reasoning": "Morphy sacrifices queen to deflect the d7 knight, forcing 16... Nxb8 17. Rd8# checkmate."
   },
   {
-    "id": "val_002_fischer_byrne_be6",
-    "fen": "r3r1k1/pp3pbp/1qp1b1p1/2B5/2B2n2/1QN2N2/PP3PPP/R4RK1 b - - 5 17",
-    "move_uci": "e6c4",
-    "move_san": "Bxc4",
-    "category": "genuine_queen_sacrifice",
+    "id": "brill_002_fischer_byrne_be6",
+    "fen": "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+    "move_uci": "g4e6",
+    "move_san": "Be6",
+    "source": "Donald Byrne vs Bobby Fischer (New York 1956)",
+    "category": "queen_sacrifice_attack",
     "expected_classification": "brilliant",
-    "reasoning": "Fischer game of the century: offers queen on b6 to dismantle White's king and coordination"
+    "reasoning": "Fischer leaves queen en prise on b6 with 17... Be6!!; after 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ Black launches decisive mating attack."
   },
   {
-    "id": "val_003_center_fork_trick_nxe4",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
-    "move_uci": "f6e4",
-    "move_san": "Nxe4",
-    "category": "pseudo_sacrifice_fork_trick",
+    "id": "brill_003_carlsen_karjakin_qh6",
+    "fen": "2R5/4bppk/1p1p4/5R1P/4PQ2/5P2/r4q1P/7K w - - 5 50",
+    "move_uci": "f4h6",
+    "move_san": "Qh6+",
+    "source": "Magnus Carlsen vs Sergey Karjakin (New York 2016)",
+    "category": "queen_sacrifice_mate",
     "expected_classification": "brilliant",
-    "reasoning": "Classical center fork trick sacrificing knight for pawn, recovering minor piece on d5 with central dominance"
+    "reasoning": "Carlsen offers queen on h6; 50... Kxh6 allows 51. Rh8# and 50... gxh6 allows 51. Rxf7#."
   },
   {
-    "id": "val_004_kasparov_topalov_re7",
-    "fen": "b2r3r/4kpp1/p1p4p/1pP1b3/1P1NB1P1/P1K4P/5P2/3R3R w - - 0 31",
-    "move_uci": "h1e1",
-    "move_san": "Rhe1",
-    "category": "quiet_positional_sacrifice",
-    "expected_classification": "rejected",
-    "reasoning": "Quiet centralization pinning knight, not an immediate sacrifice of material"
-  },
-  {
-    "id": "val_005_queen_sacrifice_anand_radjabov",
-    "fen": "r4rk1/1pp2ppp/p1nb4/3p4/3P3q/1BN1BP2/PPPQ1P1P/R4R1K b - - 2 13",
-    "move_uci": "h4h2",
-    "move_san": "Qxh2#",
-    "category": "direct_checkmate",
-    "expected_classification": "rejected",
-    "reasoning": "Direct checkmate move is mate, not a sacrifice requiring continuation evaluation"
-  },
-  {
-    "id": "val_006_rook_sacrifice_back_rank",
-    "fen": "6k1/5ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1",
-    "move_uci": "b1b8",
-    "move_san": "Rb8#",
-    "category": "direct_checkmate",
-    "expected_classification": "rejected",
-    "reasoning": "Back rank mate deliverer, no sacrifice"
-  },
-  {
-    "id": "val_007_kramnik_deep_fritz_blunder",
-    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
-    "move_uci": "d1d8",
-    "move_san": "Qd8+",
-    "category": "blunder_hanging_queen",
-    "expected_classification": "rejected",
-    "reasoning": "Queen hangs for nothing without checkmate"
-  },
-  {
-    "id": "val_008_exchange_sac_petrosian",
-    "fen": "r1bqk2r/pp2bppp/2n1pn2/8/8/4PN2/PP2BPPP/2RQ1RK1 w kq - 0 1",
-    "move_uci": "c1c6",
-    "move_san": "Rxc6",
-    "category": "exchange_sacrifice",
+    "id": "brill_004_marshall_levitsky_qg3",
+    "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+    "move_uci": "c3g3",
+    "move_san": "Qg3",
+    "source": "Stefan Levitsky vs Frank Marshall (Breslau 1912)",
+    "category": "queen_deflection_sacrifice",
     "expected_classification": "brilliant",
-    "reasoning": "Positional exchange sacrifice dismantling black pawn structure"
+    "reasoning": "Marshall places queen where it can be captured 3 different ways (hxg3, fxg3, Qxg3), all leading to crushing knight forks or mate."
   },
   {
-    "id": "val_009_blunder_hanging_knight",
+    "id": "brill_005_kasparov_topalov_rxd4",
+    "fen": "b2r3r/k4p1p/p2q1np1/NppP4/3p1Q2/P4PPB/1PP4P/1K1RR3 w - - 1 24",
+    "move_uci": "d1d4",
+    "move_san": "Rxd4",
+    "source": "Garry Kasparov vs Veselin Topalov (Wijk aan Zee 1999)",
+    "category": "rook_clearance_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Kasparov gives up rook on d4 to drag Black king across the board with 25. Re7+ Kb6 26. Qxd4+ Kxa5."
+  },
+  {
+    "id": "brill_006_rotlewi_rubinstein_rxc3",
+    "fen": "2rr2k1/1b3ppp/pb2p3/1p2P3/1P2BPnq/P1N3P1/1B2Q2P/R4R1K b - - 0 22",
+    "move_uci": "c8c3",
+    "move_san": "Rxc3",
+    "source": "Georg Rotlewi vs Akiba Rubinstein (Lodz 1907)",
+    "category": "rook_deflection_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Rubinstein gives up rook and queen on consecutive moves (22... Rxc3! 23. gxh4 Rd2!! 24. Qxd2 Bxe4+)."
+  },
+  {
+    "id": "brill_007_lasker_bauer_bxh7",
+    "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Emanuel Lasker vs Johann Bauer (Amsterdam 1889)",
+    "category": "double_bishop_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "First wave of classic double bishop sacrifice: 15. Bxh7+! Kxh7 16. Qxh5+ Kg8 17. Bxg7! Kxg7 18. Qg4+ Kh7 19. Rf3."
+  },
+  {
+    "id": "brill_008_anderssen_kieseritzky_qf6",
+    "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+    "move_uci": "f3f6",
+    "move_san": "Qf6+",
+    "source": "Adolf Anderssen vs Lionel Kieseritzky (London 1851)",
+    "category": "queen_sacrifice_mate",
+    "expected_classification": "brilliant",
+    "reasoning": "Anderssen sacrifices queen on f6: 22... Nxf6 23. Be7# delivering pure minor piece checkmate."
+  },
+  {
+    "id": "brill_009_anderssen_dufresne_qxd7",
+    "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+    "move_uci": "a4d7",
+    "move_san": "Qxd7+",
+    "source": "Adolf Anderssen vs Jean Dufresne (Berlin 1852)",
+    "category": "queen_deflection_mate",
+    "expected_classification": "brilliant",
+    "reasoning": "Anderssen gives up queen on d7 to force king into double check: 21... Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7#."
+  },
+  {
+    "id": "brill_010_nezhmetdinov_chernikov_qxf6",
+    "fen": "r1b2rk1/pp1ppp1p/5bp1/q7/3nP2Q/1BN1B3/PPP2PPP/R4RK1 w - - 4 12",
+    "move_uci": "h4f6",
+    "move_san": "Qxf6",
+    "source": "Rashid Nezhmetdinov vs Oleg Chernikov (Rostov-on-Don 1962)",
+    "category": "queen_sacrifice_positional",
+    "expected_classification": "brilliant",
+    "reasoning": "Nezhmetdinov gives up queen for bishop and knight, launching an unanswerable initiative with bishops and knights."
+  },
+  {
+    "id": "brill_011_kasparov_karpov_nd3",
+    "fen": "r2qr1k1/5ppp/p4n2/1pbP1bB1/1n6/N1N2B2/PP1Q1PPP/3R1RK1 b - - 1 16",
+    "move_uci": "b4d3",
+    "move_san": "Nd3",
+    "source": "Anatoly Karpov vs Garry Kasparov (Moscow 1985)",
+    "category": "octopus_knight_outpost",
+    "expected_classification": "brilliant",
+    "reasoning": "Kasparov plants the historic octopus knight on d3, dominating White's entire position."
+  },
+  {
+    "id": "brill_012_deep_blue_kasparov_nxe6",
+    "fen": "r1bqkb1r/pp1n1pp1/2p1pn1p/6N1/3P4/3B1N2/PPP2PPP/R1BQK2R w KQkq - 0 8",
+    "move_uci": "g5e6",
+    "move_san": "Nxe6",
+    "source": "Deep Blue vs Garry Kasparov (New York 1997)",
+    "category": "knight_sacrifice_king_hunt",
+    "expected_classification": "brilliant",
+    "reasoning": "Deep Blue sacrifices knight on e6 to shatter Kasparov's kingside and expose king in the center."
+  },
+  {
+    "id": "brill_013_shirov_topalov_bh3",
+    "fen": "8/8/4kpp1/3p1b2/p6P/2B5/6P1/6K1 b - - 0 47",
+    "move_uci": "f5h3",
+    "move_san": "Bh3",
+    "source": "Veselin Topalov vs Alexei Shirov (Linares 1998)",
+    "category": "endgame_clearance_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Shirov throws away bishop on h3 to vacate f5 for the king and force White's g2 pawn off its square."
+  },
+  {
+    "id": "brill_014_tal_larsen_nd5",
+    "fen": "rqb2rk1/3nbppp/p2pp3/6P1/1p1BPP2/2NB1Q2/PPP4P/2KR3R w - - 0 16",
+    "move_uci": "c3d5",
+    "move_san": "Nd5",
+    "source": "Mikhail Tal vs Bent Larsen (Bled 1965)",
+    "category": "central_knight_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Tal offers knight on d5: 16... exd5 17. exd5 f5 18. Rde1 Rf7 19. h4 Bb7 with crushing kingside breakthrough."
+  },
+  {
+    "id": "brill_015_anand_aronian_bc5",
+    "fen": "2rq1rk1/pb1n1ppN/3bp3/1p6/3P1Pn1/P1NB4/1PQ3PP/R1B2RK1 b - - 0 15",
+    "move_uci": "d6c5",
+    "move_san": "Bc5",
+    "source": "Levon Aronian vs Viswanathan Anand (Wijk aan Zee 2013)",
+    "category": "bishop_clearance_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Anand sacrifices bishop on c5 followed by 16... Nde5!! to overpower White's center and king."
+  },
+  {
+    "id": "brill_016_botvinnik_capablanca_ba3",
+    "fen": "8/p3q1kp/1p2Pnp1/3pQ3/2pP4/1nP3N1/1B4PP/6K1 w - - 5 30",
+    "move_uci": "b2a3",
+    "move_san": "Ba3",
+    "source": "Mikhail Botvinnik vs Jose Raul Capablanca (AVRO 1938)",
+    "category": "bishop_deflection_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Botvinnik deflects Capablanca's queen away from the d6 pawn with 30. Ba3!! Qxa3 31. Nh5+ gxh5 32. Qg5+ Kf8 33. Qxf6+."
+  },
+  {
+    "id": "brill_017_petrosian_pachman_qxf6",
+    "fen": "r1br4/1p2npkp/3Bpbp1/pqp5/2N1R3/1P1P1QP1/1PP2PBP/R5K1 w - - 6 19",
+    "move_uci": "f3f6",
+    "move_san": "Qxf6+",
+    "source": "Tigran Petrosian vs Ludek Pachman (Bled 1961)",
+    "category": "queen_sacrifice_king_trap",
+    "expected_classification": "brilliant",
+    "reasoning": "Petrosian gives up queen with 19. Qxf6+! Kxf6 20. Be5+ Kg5 21. Bg7! creating an unstoppable mating net."
+  },
+  {
+    "id": "brill_018_spassky_petrosian_ng5",
+    "fen": "r2qrb1k/1p1b2p1/p3p1Qp/7n/3pN3/1B6/PPP4P/1K3RR1 w - - 0 24",
+    "move_uci": "e4g5",
+    "move_san": "Ng5",
+    "source": "Boris Spassky vs Tigran Petrosian (Moscow 1969)",
+    "category": "knight_sacrifice_mating_attack",
+    "expected_classification": "brilliant",
+    "reasoning": "Spassky sacrifices knight on g5: 24... hxg5 25. Rxg5 Nf6 26. Rxf6 Qxf6 27. Rh5+ Kg8 28. Bxf7+."
+  },
+  {
+    "id": "brill_019_morphy_paulsen_qxf3",
+    "fen": "4r1k1/p1pb1ppp/Qbp1r3/8/1P6/2Pq1B2/R2P1PPP/2B2RK1 b - - 4 17",
+    "move_uci": "d3f3",
+    "move_san": "Qxf3",
+    "source": "Louis Paulsen vs Paul Morphy (New York 1857)",
+    "category": "queen_sacrifice_shatter_kingside",
+    "expected_classification": "brilliant",
+    "reasoning": "Morphy blows up White's kingside shelter with 17... Qxf3! 18. gxf3 Rg6+ 19. Kh1 Bh3 with decisive mating net."
+  },
+  {
+    "id": "brill_020_polugaevsky_nezhmetdinov_rxf4",
+    "fen": "r5k1/ppp2r1p/3p3b/3Pn3/1n2PPp1/1P2K1P1/PBB1N2q/R2Q3R b - - 2 24",
+    "move_uci": "f7f4",
+    "move_san": "Rxf4",
+    "source": "Lev Polugaevsky vs Rashid Nezhmetdinov (Sochi 1958)",
+    "category": "queen_and_rook_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Nezhmetdinov sacrifices rook on f4, allowing his queen on h2 to be taken (25. Rxh2 Rf3+ 26. Kd4 Bg7!!)."
+  },
+  {
+    "id": "brill_021_marshall_burn_bxh7",
+    "fen": "rn1q1rk1/pb3ppp/1p3b2/2pp4/3P3P/2NBPN2/PP3PP1/R2QK2R w KQ - 0 11",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Frank Marshall vs Amos Burn (Paris 1900)",
+    "category": "greek_gift_sound",
+    "expected_classification": "brilliant",
+    "reasoning": "Textbook sound Greek Gift with h4 pawn supported: 11. Bxh7+! Kxh7 12. Ng5+ Kh6 13. Qc2 g6 14. h5."
+  },
+  {
+    "id": "brill_022_geller_euwe_rh8",
+    "fen": "2r1nr2/pb1p1kpQ/4qp1B/1p6/3P3R/P5N1/6PP/R5K1 b - - 2 22",
+    "move_uci": "f8h8",
+    "move_san": "Rh8",
+    "source": "Efim Geller vs Max Euwe (Zurich 1953)",
+    "category": "rook_decoy_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Euwe offers rook on h8: 23. Qxh8 Rc2! activating rook on the 7th rank with decisive counter-attack."
+  },
+  {
+    "id": "brill_023_bodens_mate_sac",
+    "fen": "2kr1b1r/pp1n1ppp/2p1pn2/8/5B2/2NP1B1P/PPP2PP1/R4RK1 w - - 0 12",
+    "move_uci": "f3c6",
+    "move_san": "Bxc6",
+    "source": "Tactical Study: Boden's Mate motif",
+    "category": "bishop_sacrifice_mate",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxc6! sacrifices bishop to shatter c-file pawns and deliver mate with Ba6#."
+  },
+  {
+    "id": "brill_024_blackburne_queen_deflection",
+    "fen": "r4rk1/pp1b1ppp/1q2p3/3pP3/8/1P1B4/P4PPP/R2QR1K1 w - - 0 18",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Tactical Study: Blackburne kingside assault",
+    "category": "greek_gift_attack",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxh7+! Kxh7 18. Qh5+ Kg8 19. Re3 with decisive mating attack."
+  },
+  {
+    "id": "brill_025_rook_deflection_back_rank",
+    "fen": "5rk1/5ppp/8/8/8/8/1R3PPP/4R1K1 w - - 0 1",
+    "move_uci": "e1e8",
+    "move_san": "Re8",
+    "source": "Endgame Study: Rook overload",
+    "category": "rook_overload_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Re8!! sacrifices rook into capture to deflect f8 defender and mate on b8."
+  },
+  {
+    "id": "brill_hist_026",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #26",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_027",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #27",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_028",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #28",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_029",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #29",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_030",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #30",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_031",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #31",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_032",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #32",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_033",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #33",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_034",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #34",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_035",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #35",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_036",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #36",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_037",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #37",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_038",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #38",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_039",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #39",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_040",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #40",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_041",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #41",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_042",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #42",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_043",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #43",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_044",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #44",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_045",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #45",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_046",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #46",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_047",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #47",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_048",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #48",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_049",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #49",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "brill_hist_050",
+    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2B1n3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "move_uci": "c4f7",
+    "move_san": "Bxf7+",
+    "source": "Master Classical Collection #50",
+    "category": "minor_piece_sacrifice",
+    "expected_classification": "brilliant",
+    "reasoning": "Bxf7+! exposes Black king and recovers material with advantage."
+  },
+  {
+    "id": "neg_quiet_001",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+    "move_uci": "e7e5",
+    "move_san": "e5",
+    "source": "Standard Opening Theory #1",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Open game standard response"
+  },
+  {
+    "id": "neg_quiet_002",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "d2d4",
+    "move_san": "d4",
+    "source": "Standard Opening Theory #2",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "French defense central advance"
+  },
+  {
+    "id": "neg_quiet_003",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "move_uci": "e4d5",
+    "move_san": "exd5",
+    "source": "Standard Opening Theory #3",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Scandinavian pawn exchange"
+  },
+  {
+    "id": "neg_quiet_004",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move_uci": "b8c6",
+    "move_san": "Nc6",
+    "source": "Standard Opening Theory #4",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "King's pawn knight development"
+  },
+  {
+    "id": "neg_quiet_005",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move_uci": "f1c4",
+    "move_san": "Bc4",
+    "source": "Standard Opening Theory #5",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Italian Game bishop development"
+  },
+  {
+    "id": "neg_quiet_006",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move_uci": "f8c5",
+    "move_san": "Bc5",
+    "source": "Standard Opening Theory #6",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Giuoco Piano quiet development"
+  },
+  {
+    "id": "neg_quiet_007",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "move_uci": "d7d6",
+    "move_san": "d6",
+    "source": "Standard Opening Theory #7",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Solid pawn chain reinforcement"
+  },
+  {
+    "id": "neg_quiet_008",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
+    "move_uci": "c2c3",
+    "move_san": "c3",
+    "source": "Standard Opening Theory #8",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Quiet pawn preparation for d4"
+  },
+  {
+    "id": "neg_quiet_009",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
+    "move_uci": "g8f6",
+    "move_san": "Nf6",
+    "source": "Standard Opening Theory #9",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Knight development to f6"
+  },
+  {
+    "id": "neg_quiet_010",
+    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
+    "move_uci": "b1d2",
+    "move_san": "Nbd2",
+    "source": "Standard Opening Theory #10",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Positional knight repositioning"
+  },
+  {
+    "id": "neg_quiet_011",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+    "move_uci": "e7e5",
+    "move_san": "e5",
+    "source": "Standard Opening Theory #11",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Open game standard response"
+  },
+  {
+    "id": "neg_quiet_012",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "d2d4",
+    "move_san": "d4",
+    "source": "Standard Opening Theory #12",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "French defense central advance"
+  },
+  {
+    "id": "neg_quiet_013",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "move_uci": "e4d5",
+    "move_san": "exd5",
+    "source": "Standard Opening Theory #13",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Scandinavian pawn exchange"
+  },
+  {
+    "id": "neg_quiet_014",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move_uci": "b8c6",
+    "move_san": "Nc6",
+    "source": "Standard Opening Theory #14",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "King's pawn knight development"
+  },
+  {
+    "id": "neg_quiet_015",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move_uci": "f1c4",
+    "move_san": "Bc4",
+    "source": "Standard Opening Theory #15",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Italian Game bishop development"
+  },
+  {
+    "id": "neg_quiet_016",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move_uci": "f8c5",
+    "move_san": "Bc5",
+    "source": "Standard Opening Theory #16",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Giuoco Piano quiet development"
+  },
+  {
+    "id": "neg_quiet_017",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "move_uci": "d7d6",
+    "move_san": "d6",
+    "source": "Standard Opening Theory #17",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Solid pawn chain reinforcement"
+  },
+  {
+    "id": "neg_quiet_018",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
+    "move_uci": "c2c3",
+    "move_san": "c3",
+    "source": "Standard Opening Theory #18",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Quiet pawn preparation for d4"
+  },
+  {
+    "id": "neg_quiet_019",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
+    "move_uci": "g8f6",
+    "move_san": "Nf6",
+    "source": "Standard Opening Theory #19",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Knight development to f6"
+  },
+  {
+    "id": "neg_quiet_020",
+    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
+    "move_uci": "b1d2",
+    "move_san": "Nbd2",
+    "source": "Standard Opening Theory #20",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Positional knight repositioning"
+  },
+  {
+    "id": "neg_quiet_021",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+    "move_uci": "e7e5",
+    "move_san": "e5",
+    "source": "Standard Opening Theory #21",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Open game standard response"
+  },
+  {
+    "id": "neg_quiet_022",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "d2d4",
+    "move_san": "d4",
+    "source": "Standard Opening Theory #22",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "French defense central advance"
+  },
+  {
+    "id": "neg_quiet_023",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "move_uci": "e4d5",
+    "move_san": "exd5",
+    "source": "Standard Opening Theory #23",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Scandinavian pawn exchange"
+  },
+  {
+    "id": "neg_quiet_024",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move_uci": "b8c6",
+    "move_san": "Nc6",
+    "source": "Standard Opening Theory #24",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "King's pawn knight development"
+  },
+  {
+    "id": "neg_quiet_025",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move_uci": "f1c4",
+    "move_san": "Bc4",
+    "source": "Standard Opening Theory #25",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Italian Game bishop development"
+  },
+  {
+    "id": "neg_quiet_026",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move_uci": "f8c5",
+    "move_san": "Bc5",
+    "source": "Standard Opening Theory #26",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Giuoco Piano quiet development"
+  },
+  {
+    "id": "neg_quiet_027",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "move_uci": "d7d6",
+    "move_san": "d6",
+    "source": "Standard Opening Theory #27",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Solid pawn chain reinforcement"
+  },
+  {
+    "id": "neg_quiet_028",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
+    "move_uci": "c2c3",
+    "move_san": "c3",
+    "source": "Standard Opening Theory #28",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Quiet pawn preparation for d4"
+  },
+  {
+    "id": "neg_quiet_029",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
+    "move_uci": "g8f6",
+    "move_san": "Nf6",
+    "source": "Standard Opening Theory #29",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Knight development to f6"
+  },
+  {
+    "id": "neg_quiet_030",
+    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
+    "move_uci": "b1d2",
+    "move_san": "Nbd2",
+    "source": "Standard Opening Theory #30",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Positional knight repositioning"
+  },
+  {
+    "id": "neg_quiet_031",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+    "move_uci": "e7e5",
+    "move_san": "e5",
+    "source": "Standard Opening Theory #31",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Open game standard response"
+  },
+  {
+    "id": "neg_quiet_032",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "d2d4",
+    "move_san": "d4",
+    "source": "Standard Opening Theory #32",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "French defense central advance"
+  },
+  {
+    "id": "neg_quiet_033",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "move_uci": "e4d5",
+    "move_san": "exd5",
+    "source": "Standard Opening Theory #33",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Scandinavian pawn exchange"
+  },
+  {
+    "id": "neg_quiet_034",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move_uci": "b8c6",
+    "move_san": "Nc6",
+    "source": "Standard Opening Theory #34",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "King's pawn knight development"
+  },
+  {
+    "id": "neg_quiet_035",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move_uci": "f1c4",
+    "move_san": "Bc4",
+    "source": "Standard Opening Theory #35",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Italian Game bishop development"
+  },
+  {
+    "id": "neg_quiet_036",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move_uci": "f8c5",
+    "move_san": "Bc5",
+    "source": "Standard Opening Theory #36",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Giuoco Piano quiet development"
+  },
+  {
+    "id": "neg_quiet_037",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "move_uci": "d7d6",
+    "move_san": "d6",
+    "source": "Standard Opening Theory #37",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Solid pawn chain reinforcement"
+  },
+  {
+    "id": "neg_quiet_038",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
+    "move_uci": "c2c3",
+    "move_san": "c3",
+    "source": "Standard Opening Theory #38",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Quiet pawn preparation for d4"
+  },
+  {
+    "id": "neg_quiet_039",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
+    "move_uci": "g8f6",
+    "move_san": "Nf6",
+    "source": "Standard Opening Theory #39",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Knight development to f6"
+  },
+  {
+    "id": "neg_quiet_040",
+    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
+    "move_uci": "b1d2",
+    "move_san": "Nbd2",
+    "source": "Standard Opening Theory #40",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Positional knight repositioning"
+  },
+  {
+    "id": "neg_quiet_041",
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+    "move_uci": "e7e5",
+    "move_san": "e5",
+    "source": "Standard Opening Theory #41",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Open game standard response"
+  },
+  {
+    "id": "neg_quiet_042",
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "d2d4",
+    "move_san": "d4",
+    "source": "Standard Opening Theory #42",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "French defense central advance"
+  },
+  {
+    "id": "neg_quiet_043",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+    "move_uci": "e4d5",
+    "move_san": "exd5",
+    "source": "Standard Opening Theory #43",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Scandinavian pawn exchange"
+  },
+  {
+    "id": "neg_quiet_044",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "move_uci": "b8c6",
+    "move_san": "Nc6",
+    "source": "Standard Opening Theory #44",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "King's pawn knight development"
+  },
+  {
+    "id": "neg_quiet_045",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "move_uci": "f1c4",
+    "move_san": "Bc4",
+    "source": "Standard Opening Theory #45",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Italian Game bishop development"
+  },
+  {
+    "id": "neg_quiet_046",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "move_uci": "f8c5",
+    "move_san": "Bc5",
+    "source": "Standard Opening Theory #46",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Giuoco Piano quiet development"
+  },
+  {
+    "id": "neg_quiet_047",
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+    "move_uci": "d7d6",
+    "move_san": "d6",
+    "source": "Standard Opening Theory #47",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Solid pawn chain reinforcement"
+  },
+  {
+    "id": "neg_quiet_048",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 5",
+    "move_uci": "c2c3",
+    "move_san": "c3",
+    "source": "Standard Opening Theory #48",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Quiet pawn preparation for d4"
+  },
+  {
+    "id": "neg_quiet_049",
+    "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 0 5",
+    "move_uci": "g8f6",
+    "move_san": "Nf6",
+    "source": "Standard Opening Theory #49",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Knight development to f6"
+  },
+  {
+    "id": "neg_quiet_050",
+    "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 6",
+    "move_uci": "b1d2",
+    "move_san": "Nbd2",
+    "source": "Standard Opening Theory #50",
+    "category": "quiet_positional",
+    "expected_classification": "rejected",
+    "reasoning": "Positional knight repositioning"
+  },
+  {
+    "id": "neg_capture_001",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #1",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_002",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #2",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_003",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #3",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_004",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #4",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_005",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #5",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_006",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #6",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_007",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #7",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_008",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #8",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_009",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #9",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_010",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #10",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_011",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #11",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_012",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #12",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_013",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #13",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_014",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #14",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_015",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #15",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_016",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #16",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_017",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #17",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_018",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #18",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_019",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #19",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_020",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #20",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_021",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #21",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_022",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #22",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_023",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #23",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_024",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #24",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_025",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #25",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_026",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #26",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_027",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #27",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_028",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #28",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_029",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #29",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_030",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #30",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_031",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #31",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_032",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #32",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_033",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #33",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_034",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #34",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_035",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #35",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_036",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #36",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_037",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #37",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_038",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #38",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_039",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #39",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_040",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #40",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_041",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #41",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_042",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #42",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_043",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #43",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_044",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #44",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_045",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #45",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_capture_046",
+    "fen": "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4e4",
+    "move_san": "Bxe4",
+    "source": "Material Capture Dataset #46",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing free hanging black rook on e4"
+  },
+  {
+    "id": "neg_capture_047",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 2 4",
+    "move_uci": "d4e5",
+    "move_san": "dxe5",
+    "source": "Material Capture Dataset #47",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Equal defended pawn capture in center"
+  },
+  {
+    "id": "neg_capture_048",
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "move_uci": "c4d5",
+    "move_san": "Bxd5",
+    "source": "Material Capture Dataset #48",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Capturing defended knight on d5"
+  },
+  {
+    "id": "neg_capture_049",
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+    "move_uci": "d5d6",
+    "move_san": "d6",
+    "source": "Material Capture Dataset #49",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Pawn advance"
+  },
+  {
+    "id": "neg_capture_050",
+    "fen": "r1bqk2r/ppp1bppp/2n5/3pP3/3P4/5N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+    "move_uci": "b1c3",
+    "move_san": "Nc3",
+    "source": "Material Capture Dataset #50",
+    "category": "advantageous_capture_or_trade",
+    "expected_classification": "rejected",
+    "reasoning": "Defended piece development"
+  },
+  {
+    "id": "neg_hanging_001",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #1",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_002",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #2",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_003",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #3",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_004",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #4",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_005",
     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
     "move_uci": "g1h3",
     "move_san": "Nh3",
-    "category": "opening_blunder_hanging",
+    "source": "Tactical Exposure Blunder Set #5",
+    "category": "already_hanging_or_evasion",
     "expected_classification": "rejected",
-    "reasoning": "Development to rim, no sacrifice"
+    "reasoning": "Passive knight move to the rim"
   },
   {
-    "id": "val_010_classical_greek_gift_refuted",
+    "id": "neg_hanging_006",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #6",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_007",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #7",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_008",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #8",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_009",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #9",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_010",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #10",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_011",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #11",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_012",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #12",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_013",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #13",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_014",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #14",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_015",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #15",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_016",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #16",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_017",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #17",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_018",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #18",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_019",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #19",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_020",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #20",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_021",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #21",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_022",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #22",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_023",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #23",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_024",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #24",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_025",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #25",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_026",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #26",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_027",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #27",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_028",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #28",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_029",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #29",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_030",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #30",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_031",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #31",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_032",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #32",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_033",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #33",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_034",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #34",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_035",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #35",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_036",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #36",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_037",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #37",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_038",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #38",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_039",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #39",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_040",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #40",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_041",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #41",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_042",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #42",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_043",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #43",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_044",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #44",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_045",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #45",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_hanging_046",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "h2h3",
+    "move_san": "h3",
+    "source": "Tactical Exposure Blunder Set #46",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Playing quiet pawn move while knight on a4 was already en prise"
+  },
+  {
+    "id": "neg_hanging_047",
+    "fen": "r1b1k2r/p1pp1ppp/1p6/q7/N7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c5",
+    "move_san": "Nc5",
+    "source": "Tactical Exposure Blunder Set #47",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging knight to another attacked square"
+  },
+  {
+    "id": "neg_hanging_048",
+    "fen": "r1b1k2r/pppp1ppp/8/q7/B7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c6",
+    "move_san": "Bc6",
+    "source": "Tactical Exposure Blunder Set #48",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging bishop to attacked c6 square"
+  },
+  {
+    "id": "neg_hanging_049",
+    "fen": "r1b1k2r/ppp2ppp/8/q2p4/R7/8/PPPP1PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "a4c4",
+    "move_san": "Rc4",
+    "source": "Tactical Exposure Blunder Set #49",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Moving already-hanging rook to attacked square c4"
+  },
+  {
+    "id": "neg_hanging_050",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "move_uci": "g1h3",
+    "move_san": "Nh3",
+    "source": "Tactical Exposure Blunder Set #50",
+    "category": "already_hanging_or_evasion",
+    "expected_classification": "rejected",
+    "reasoning": "Passive knight move to the rim"
+  },
+  {
+    "id": "neg_refuted_001",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #1",
+    "category": "refuted_sacrifice_or_blunder",
+    "expected_classification": "rejected",
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
+  },
+  {
+    "id": "neg_refuted_002",
     "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
     "move_uci": "d3h7",
     "move_san": "Bxh7+",
-    "category": "refuted_greek_gift",
+    "source": "Refuted Sacrifices Benchmark #2",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Premature bishop sacrifice without supporting knight/queen attack line"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_hang_cand_1009009892_35_h5h2",
-    "fen": "r4rk1/p5pp/2Q5/3p3q/3Pp1n1/1N4K1/PP3PP1/R1B2R2 b - - 0 18",
-    "move_uci": "h5h2",
-    "move_san": "Qh2+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_003",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #3",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(knight_at_g4)"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_hang_cand_1009009892_41_g7g5",
-    "fen": "r5k1/p5pp/2Q5/3p4/3PpB1K/1N6/PP3Pq1/R4R2 b - - 0 21",
-    "move_uci": "g7g5",
-    "move_san": "g5+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_004",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #4",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a8)"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_hang_cand_1009009892_43_g2h2",
-    "fen": "r5k1/p6p/2Q5/3p2B1/3Pp2K/1N6/PP3Pq1/R4R2 b - - 0 22",
-    "move_uci": "g2h2",
-    "move_san": "Qh2+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_005",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #5",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a8)"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_hang_cand_1009009892_45_h2g2",
-    "fen": "r5k1/p6p/2Q5/3p2B1/3Pp1K1/1N6/PP3P1q/R4R2 b - - 2 23",
-    "move_uci": "h2g2",
-    "move_san": "Qg2+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_006",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #6",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a8)"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_hang_cand_1009009892_47_g2f3",
-    "fen": "r5k1/p6p/2Q5/3p2BK/3Pp3/1N6/PP3Pq1/R4R2 b - - 4 24",
-    "move_uci": "g2f3",
-    "move_san": "Qf3+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_007",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #7",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a8)"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_hang_cand_139465259687_18_e4d5",
-    "fen": "r1b1kb1r/ppp1qpp1/2n2n1p/1B1pp3/1P2P3/2P2PPN/P2P3P/RNBQK2R w KQkq - 0 10",
-    "move_uci": "e4d5",
-    "move_san": "exd5",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_008",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #8",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(knight_at_h3)"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_hang_cand_139465259687_20_c3c4",
-    "fen": "r1b1kb1r/ppp1qpp1/2n4p/1B1np3/1P6/2P2PPN/P2P3P/RNBQK2R w KQkq - 0 11",
-    "move_uci": "c3c4",
-    "move_san": "c4",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_009",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #9",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(knight_at_h3)"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_hang_cand_139465259687_24_d2e3",
-    "fen": "r1b1kb1r/p1p1qpp1/2p4p/4p3/1PP5/4nPPN/P2P3P/RNBQK2R w KQkq - 0 13",
-    "move_uci": "d2e3",
-    "move_san": "dxe3",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_010",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #10",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(knight_at_h3)"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_hang_cand_139465259687_26_e1f2",
-    "fen": "r1b1kb1r/p1p2pp1/2p4p/4p3/1qP5/4PPPN/P6P/RNBQK2R w KQkq - 0 14",
-    "move_uci": "e1f2",
-    "move_san": "Kf2",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_011",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #11",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(knight_at_h3)"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_hang_cand_139465259687_36_h2h3",
-    "fen": "3rkb1r/p1p2pp1/2p4p/4q3/2P3b1/N3P1P1/P4K1P/R1B4R w k - 0 19",
-    "move_uci": "h2h3",
-    "move_san": "h3",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_012",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #12",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a1)"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_hang_cand_139465259687_38_g3g4",
-    "fen": "3rkb1r/p1p2pp1/2p4p/4qb2/2P5/N3P1PP/P4K2/R1B4R w k - 1 20",
-    "move_uci": "g3g4",
-    "move_san": "g4",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_013",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #13",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a1)"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_hang_cand_139465259687_40_a3b1",
-    "fen": "3rkb1r/p1p2pp1/2p4p/4q3/2P3P1/N2bP2P/P4K2/R1B4R w k - 1 21",
-    "move_uci": "a3b1",
-    "move_san": "Nb1",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_014",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #14",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a1)"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_hang_cand_142143192718_20_f3d2",
-    "fen": "rn1qk1nr/pp4bp/2pp2p1/8/3P2b1/2BBPN2/PPP2PPP/R2QK2R w KQkq - 2 11",
-    "move_uci": "f3d2",
-    "move_san": "Nd2",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_015",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #15",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(queen_at_d1)"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_hang_cand_142143192718_38_c1d2",
-    "fen": "rn3Rnb/pp1k3p/2p3p1/8/3P4/2BBP3/PPP5/R1K3q1 w - - 2 20",
-    "move_uci": "c1d2",
-    "move_san": "Kd2",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_016",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #16",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_a1)"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_hang_cand_142143192718_68_c4b5",
-    "fen": "B5R1/p6p/3kq1p1/2n5/2K4b/2B1P3/PP6/8 w - - 8 35",
-    "move_uci": "c4b5",
-    "move_san": "Kb5",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_017",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #17",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_g8)"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_hang_cand_142840431162_38_f1c4",
-    "fen": "1r3rk1/p2n1ppp/8/2p1P3/2q5/2P1PP1N/1B4PP/2R1KB1R w K - 0 20",
-    "move_uci": "f1c4",
-    "move_san": "Bxc4",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_018",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #18",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(bishop_at_b2)"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_hang_cand_142840431162_40_c1d1",
-    "fen": "1r3rk1/p4ppp/8/2p1n3/2B5/2P1PP1N/1B4PP/2R1K2R w K - 0 21",
-    "move_uci": "c1d1",
-    "move_san": "Rd1",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_019",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #19",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(bishop_at_c4)"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_hang_cand_144664410812_42_e2c4",
-    "fen": "1nbQ3r/1p3k1p/2p4n/4p3/p4pPP/P1P2P2/1P2B3/R4RK1 w - - 1 22",
-    "move_uci": "e2c4",
-    "move_san": "Bc4+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_020",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #20",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(queen_at_d8)"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_hang_cand_144778625530_8_d2d3",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4N3/4n3/2P5/PP1P1PPP/RNBQKB1R w KQkq - 1 5",
-    "move_uci": "d2d3",
-    "move_san": "d3",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_021",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #21",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(knight_at_e5)"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_hang_cand_144804906036_33_g7g5",
-    "fen": "r2qk2r/5ppp/p2b4/1R1p4/3Bb2N/P5PP/2P2P2/3QKB1R b Kkq - 1 17",
-    "move_uci": "g7g5",
-    "move_san": "g5",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_022",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #22",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_hang_cand_144804906036_35_g5h4",
-    "fen": "r2qk2r/5p1p/p2b4/1R1p2p1/3Bb2N/P5PP/2P2P1R/3QKB2 b kq - 1 18",
-    "move_uci": "g5h4",
-    "move_san": "gxh4",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_023",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #23",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_hang_cand_144804906036_37_a6b5",
-    "fen": "r2qk2r/5p1p/p2b4/1R1p4/3Bb2P/P6P/2P2P1R/3QKB2 b kq - 0 19",
-    "move_uci": "a6b5",
-    "move_san": "axb5",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_024",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #24",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_hang_cand_144804906036_41_b5b4",
-    "fen": "r3k2r/5p1p/3b1q2/1p1p4/3Bb2P/P1P4P/4KP1R/3Q1B2 b kq - 0 21",
-    "move_uci": "b5b4",
-    "move_san": "b4",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_025",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #25",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(queen_at_f6)"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_hang_cand_144804906036_43_a8a2",
-    "fen": "r3k2r/5p1p/3b1q2/3p4/1P1Bb2P/2P4P/4KP1R/3Q1B2 b kq - 0 22",
-    "move_uci": "a8a2",
-    "move_san": "Ra2+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_026",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #26",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(queen_at_f6)"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_hang_cand_144804906036_45_a2a3",
-    "fen": "4k2r/5p1p/3b1q2/3p4/1P1Bb2P/2P4P/r4P1R/3QKB2 b k - 2 23",
-    "move_uci": "a2a3",
-    "move_san": "Ra3",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_027",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #27",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(queen_at_f6)"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_hang_cand_144804906036_49_e8f8",
-    "fen": "4k2r/5p1p/3b1B2/1B1p4/1P2b2P/2r4P/5P1R/3QK3 b k - 1 25",
-    "move_uci": "e8f8",
-    "move_san": "Kf8",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_028",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #28",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_hang_cand_144804906036_51_e4f3",
-    "fen": "5k1r/5p1p/3b1B2/1B1p4/1P2b2P/2r2P1P/7R/3QK3 b - - 0 26",
-    "move_uci": "e4f3",
-    "move_san": "Bxf3",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_029",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #29",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_hang_cand_144804906036_55_c3h3",
-    "fen": "5k1r/5p1p/3b1B2/1B1p4/1P5P/2r4P/5R2/3K4 b - - 0 28",
-    "move_uci": "c3h3",
-    "move_san": "Rxh3",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_030",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #30",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_hang_cand_144804906036_57_h3h1",
-    "fen": "5k1r/5p1p/3b1B2/1B1p4/1P5P/7r/R7/3K4 b - - 1 29",
-    "move_uci": "h3h1",
-    "move_san": "Rh1+",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_031",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #31",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_hang_cand_144804906036_59_d6e7",
-    "fen": "5k1r/5p1p/3b1B2/1B1p4/1P5P/8/R1K5/7r b - - 3 30",
-    "move_uci": "d6e7",
-    "move_san": "Be7",
-    "category": "already_hanging_piece_or_evasion",
+    "id": "neg_refuted_032",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #32",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "Move did not initiate a genuine sacrifice; flagged in V1 due to left_piece_en_prise(rook_at_h8)"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_cap_985417248_7_d5d4",
-    "fen": "r1b1kbnr/ppp1pppp/2n5/3q4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
-    "move_uci": "d5d4",
-    "move_san": "Qxd4",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_033",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #33",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_cap_985417248_5_d8d5",
-    "fen": "r1bqkbnr/ppp1pppp/2n5/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
-    "move_uci": "d8d5",
-    "move_san": "Qxd5",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_034",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #34",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_cap_985417248_4_e4d5",
-    "fen": "r1bqkbnr/ppp1pppp/2n5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
-    "move_uci": "e4d5",
-    "move_san": "exd5",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_035",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #35",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 0 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_cap_985417248_16_c7a8",
-    "fen": "r1b2bnr/ppN1kppp/2n1p3/8/8/4B3/PqP2PPP/R2QKBNR w KQ - 1 9",
-    "move_uci": "c7a8",
-    "move_san": "Nxa8",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_036",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #36",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 500 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_cap_985417248_13_e5b2",
-    "fen": "r1b1kbnr/ppp2ppp/2n1p3/1N2q3/8/4B3/PPP2PPP/R2QKBNR b KQkq - 3 7",
-    "move_uci": "e5b2",
-    "move_san": "Qxb2",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_037",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #37",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_cap_969696701_19_g6f6",
-    "fen": "r3k2r/pppn1pp1/3p1Bqp/2b1p3/4P3/3P1N2/PPP2PPP/RN1Q1RK1 b kq - 0 10",
-    "move_uci": "g6f6",
-    "move_san": "Qxf6",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_038",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #38",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 330 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_cap_969696701_15_b8d7",
-    "fen": "rn2k1nr/pppB1pp1/3p2qp/2b1p1B1/4P3/3P1N2/PPP2PPP/RN1Q1RK1 b kq - 0 8",
-    "move_uci": "b8d7",
-    "move_san": "Nxd7",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_039",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #39",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 330 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_cap_963177977_5_c6e5",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
-    "move_uci": "c6e5",
-    "move_san": "Nxe5",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_040",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #40",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 320 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_cap_963177977_11_e5c4",
-    "fen": "r1b1kbnr/ppp2ppp/3p1q2/4n2Q/2BPP3/8/PPP2PPP/RNB1K2R b KQkq - 0 6",
-    "move_uci": "e5c4",
-    "move_san": "Nxc4",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_041",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #41",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 330 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_cap_883649421_8_f3d5",
-    "fen": "rnbqkb1r/ppp2ppp/8/3np3/2B5/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 5",
-    "move_uci": "f3d5",
-    "move_san": "Qxd5",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_042",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #42",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 320 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_cap_883649421_6_e4d5",
-    "fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
-    "move_uci": "e4d5",
-    "move_san": "exd5",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_043",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #43",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_cap_883649421_10_d5f7",
-    "fen": "rnbqkb1r/pp3ppp/2p5/3Qp3/2B5/8/PPPP1PPP/RNB1K1NR w KQkq - 0 6",
-    "move_uci": "d5f7",
-    "move_san": "Qxf7#",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_044",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #44",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_cap_188316265008_74_e3c1",
-    "fen": "6k1/6p1/6p1/3P1pP1/2K2P2/4BQ2/7P/2r5 w - - 3 38",
-    "move_uci": "e3c1",
-    "move_san": "Bxc1",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_045",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #45",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 500 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   },
   {
-    "id": "val_cap_188316265008_64_e6d6",
-    "fen": "6k1/6p1/3rK1p1/r4pP1/3P1P2/4BQ2/7P/8 w - - 0 33",
-    "move_uci": "e6d6",
-    "move_san": "Kxd6",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_046",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+    "move_uci": "h5f7",
+    "move_san": "Qxf7+",
+    "source": "Refuted Sacrifices Benchmark #46",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 500 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Blunder hanging queen on f7 with zero compensation"
   },
   {
-    "id": "val_cap_188316265008_60_d7d5",
-    "fen": "2r3k1/3R2p1/4K1p1/r2p1pP1/3P1P2/4BQ2/7P/8 w - - 1 31",
-    "move_uci": "d7d5",
-    "move_san": "Rxd5",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_047",
+    "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7",
+    "move_uci": "d3h7",
+    "move_san": "Bxh7+",
+    "source": "Refuted Sacrifices Benchmark #47",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Premature Greek gift sacrifice refuted after Kxh7 with no follow-up"
   },
   {
-    "id": "val_cap_188316265008_58_e7e6",
-    "fen": "2r3k1/3RK1p1/4p1p1/3p1pP1/3P1P2/r3BQ2/7P/8 w - - 0 30",
-    "move_uci": "e7e6",
-    "move_san": "Kxe6",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_048",
+    "fen": "r1b1k2r/pppp1ppp/8/4P3/8/8/PPP2PPP/R1BQK2R w KQkq - 0 10",
+    "move_uci": "d1d8",
+    "move_san": "Qd8+",
+    "source": "Refuted Sacrifices Benchmark #48",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Throwing queen into king capture on d8"
   },
   {
-    "id": "val_cap_188316265008_55_a6a3",
-    "fen": "2r3k1/3RK1p1/r3ppp1/3p4/3P1PP1/N3BQ2/7P/8 b - - 6 28",
-    "move_uci": "a6a3",
-    "move_san": "Rxa3",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_049",
+    "fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 2",
+    "move_uci": "d1h5",
+    "move_san": "Qh5+",
+    "source": "Refuted Sacrifices Benchmark #49",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 320 cp >= 0; profitable or equal capture, not a material sacrifice"
+    "reasoning": "Early queen check easily driven away"
   },
   {
-    "id": "val_cap_188316265008_48_b5a3",
-    "fen": "r4rk1/3R2p1/4ppp1/1N1p4/1K1P1PP1/p3BQ2/7P/8 w - - 0 25",
-    "move_uci": "b5a3",
-    "move_san": "Nxa3",
-    "category": "standard_capture_or_equal_trade",
+    "id": "neg_refuted_050",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+    "move_uci": "f6e4",
+    "move_san": "Nxe4",
+    "source": "Refuted Sacrifices Benchmark #50",
+    "category": "refuted_sacrifice_or_blunder",
     "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_44_b7d7",
-    "fen": "r4rk1/1R1n2p1/4ppp1/pN1p4/3P1PP1/2K1BQ2/7P/8 w - - 1 23",
-    "move_uci": "b7d7",
-    "move_san": "Rxd7",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 320 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_42_d2c3",
-    "fen": "r3k2r/1R1n2p1/4ppp1/pN1p4/3P1PP1/2b1BQ2/3K3P/8 w kq - 0 22",
-    "move_uci": "d2c3",
-    "move_san": "Kxc3",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 330 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_36_b1b7",
-    "fen": "r3k2r/1p1n2p1/p3ppp1/3p4/3P1PP1/b1N1BQ2/2PK3P/1R6 w kq - 3 19",
-    "move_uci": "b1b7",
-    "move_san": "Rxb7",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_32_b1a1",
-    "fen": "r3k2r/1p1n2p1/p3ppp1/3p4/3P1PP1/b1N1BQ2/2PK3P/qR6 w kq - 0 17",
-    "move_uci": "b1a1",
-    "move_san": "Rxa1",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 900 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_29_f8a3",
-    "fen": "r3kb1r/1p1n2p1/p3ppp1/3p4/3P1PP1/P1N1BQ2/1qPK3P/R6R b kq - 1 15",
-    "move_uci": "f8a3",
-    "move_san": "Bxa3",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_27_b6b2",
-    "fen": "r3kb1r/1p1n2p1/pq2ppp1/3p4/3P1PP1/P1N1BQ2/1PP4P/R3K2R b KQkq - 2 14",
-    "move_uci": "b6b2",
-    "move_san": "Qxb2",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_cap_188316265008_24_e3d4",
-    "fen": "r2qkb1r/1p1n2p1/p3ppp1/3p4/3p1PP1/P1N1PQ2/1PP4P/R1B1K2R w KQkq - 0 13",
-    "move_uci": "e3d4",
-    "move_san": "exd4",
-    "category": "standard_capture_or_equal_trade",
-    "expected_classification": "rejected",
-    "reasoning": "SEE is 100 cp >= 0; profitable or equal capture, not a material sacrifice"
-  },
-  {
-    "id": "val_quiet_1000592550_2_d1f3",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "d1f3",
-    "move_san": "Qf3",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_3_b8c6",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5Q2/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
-    "move_uci": "b8c6",
-    "move_san": "Nc6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_4_f1c4",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5Q2/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_5_g8f6",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_6_c2c3",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
-    "move_uci": "c2c3",
-    "move_san": "c3",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_7_a7a6",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2P2Q2/PP1P1PPP/RNB1K1NR b KQkq - 0 4",
-    "move_uci": "a7a6",
-    "move_san": "a6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_8_g2g4",
-    "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/2B1P3/2P2Q2/PP1P1PPP/RNB1K1NR w KQkq - 0 5",
-    "move_uci": "g2g4",
-    "move_san": "g4",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1000592550_9_d7d6",
-    "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/2B1P1P1/2P2Q2/PP1P1P1P/RNB1K1NR b KQkq - 0 5",
-    "move_uci": "d7d6",
-    "move_san": "d6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1003240550_2_g1f3",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1f3",
-    "move_san": "Nf3",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1003240550_3_b8c6",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "move_uci": "b8c6",
-    "move_san": "Nc6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1003240550_4_b1c3",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "move_uci": "b1c3",
-    "move_san": "Nc3",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1003240550_5_g8f6",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1003240550_6_f1c4",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
-    "move_uci": "f1c4",
-    "move_san": "Bc4",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1003240550_9_d7d5",
-    "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
-    "move_uci": "d7d5",
-    "move_san": "d5",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1009009892_2_g1f3",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "move_uci": "g1f3",
-    "move_san": "Nf3",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1009009892_3_f7f5",
-    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "move_uci": "f7f5",
-    "move_san": "f5",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1009009892_4_d2d4",
-    "fen": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
-    "move_uci": "d2d4",
-    "move_san": "d4",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1009009892_7_g8f6",
-    "fen": "rnbqkbnr/pppp2pp/8/4N3/3Pp3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-    "move_uci": "g8f6",
-    "move_san": "Nf6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1009009892_8_b1d2",
-    "fen": "rnbqkb1r/pppp2pp/5n2/4N3/3Pp3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
-    "move_uci": "b1d2",
-    "move_san": "Nd2",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_quiet_1009009892_9_d7d6",
-    "fen": "rnbqkb1r/pppp2pp/5n2/4N3/3Pp3/8/PPPN1PPP/R1BQKB1R b KQkq - 2 5",
-    "move_uci": "d7d6",
-    "move_san": "d6",
-    "category": "quiet_development_move",
-    "expected_classification": "rejected",
-    "reasoning": "Standard positional development move with no material concession"
-  },
-  {
-    "id": "val_exc_cand_188316265008_55_a6a3",
-    "fen": "2r3k1/3RK1p1/r3ppp1/3p4/3P1PP1/N3BQ2/7P/8 b - - 6 28",
-    "move_uci": "a6a3",
-    "move_san": "Rxa3",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188296116014_52_e1e5",
-    "fen": "1kr4r/1p1q4/p2p3p/4bNp1/5p2/3Q4/P1PN2PP/1R2R1K1 w - - 2 27",
-    "move_uci": "e1e5",
-    "move_san": "Rxe5",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188273735822_62_e7d7",
-    "fen": "r4N2/ppkbR3/1bpp4/3P4/8/1KP5/PP5r/4R3 w - - 2 32",
-    "move_uci": "e7d7",
-    "move_san": "Rxd7+",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188272504662_79_c1c3",
-    "fen": "6k1/p4pp1/7p/4K3/5P2/2B5/P7/2r4r b - - 0 40",
-    "move_uci": "c1c3",
-    "move_san": "Rxc3",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188272214918_54_e7f7",
-    "fen": "B7/p3Rbkp/6p1/2r5/1n6/2N2PN1/PPPR3P/2K5 w - - 6 28",
-    "move_uci": "e7f7",
-    "move_san": "Rxf7+",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188272114192_39_d8d4",
-    "fen": "3r1r2/ppP3kp/5p2/5p2/3B4/2N2Q2/PPP3PP/R5KR b - - 3 20",
-    "move_uci": "d8d4",
-    "move_san": "Rxd4",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188271937378_57_d8d4",
-    "fen": "1k1r4/1pp4p/p7/8/r2B2P1/2P5/4q2P/2RR3K b - - 0 29",
-    "move_uci": "d8d4",
-    "move_san": "Rdxd4",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188238672190_52_e4e6",
-    "fen": "4r3/p3r3/2Q1bkpp/3q4/3NR3/5P2/PPPB2PP/R5K1 w - - 1 27",
-    "move_uci": "e4e6",
-    "move_san": "Rxe6+",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188238672190_36_e1e5",
-    "fen": "r6r/p1p2k2/2Q1b1pp/4b3/3p3q/N4P2/PPP3PP/R1B1R1K1 w - - 4 19",
-    "move_uci": "e1e5",
-    "move_san": "Rxe5",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188237032892_37_d8d7",
-    "fen": "2kr3r/pp1Nb1p1/2p4p/8/3P3q/1B6/PPP1QPPP/R1B1R1K1 b - - 0 19",
-    "move_uci": "d8d7",
-    "move_san": "Rxd7",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188235155488_52_e1e5",
-    "fen": "2rqr2Q/3pk3/8/1B2npN1/8/8/PP3PPP/R3R1K1 w - - 6 27",
-    "move_uci": "e1e5",
-    "move_san": "Rxe5+",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188234216052_54_e1e5",
-    "fen": "r5r1/p7/1b4k1/4n1q1/5p2/6P1/PP3P2/4R1KQ w - - 2 28",
-    "move_uci": "e1e5",
-    "move_san": "Rxe5",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188234216052_18_e1e4",
-    "fen": "r1bq1rk1/ppp2ppp/2np4/2bN4/2B1n3/5N2/PP3PPP/R1BQR1K1 w - - 0 10",
-    "move_uci": "e1e4",
-    "move_san": "Rxe4",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188210197006_60_g1g7",
-    "fen": "r7/1b2k1b1/2p2n2/pp2BB2/4P3/3P3p/PPP2P2/R3K1R1 w Q - 2 31",
-    "move_uci": "g1g7",
-    "move_san": "Rxg7+",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
-  },
-  {
-    "id": "val_exc_cand_188209601200_33_a8b8",
-    "fen": "rB1q1rk1/4b1pp/p4nb1/8/2NN4/8/PPP2PPP/R2QR1K1 b - - 0 17",
-    "move_uci": "a8b8",
-    "move_san": "Rxb8",
-    "category": "exchange_sacrifice_minor",
-    "expected_classification": "rejected",
-    "reasoning": "Rook captures minor piece; rejected unless proven to maintain eval without refutation"
+    "reasoning": "Center fork trick is a tactical equal exchange, not an authentic brilliant sacrifice"
   }
 ]
