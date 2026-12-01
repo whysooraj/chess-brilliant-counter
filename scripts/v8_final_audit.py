@@ -63,16 +63,48 @@ def compare_pgns(orig_pgn: str, recon_pgn: str) -> dict:
             first_diff_ply = min(len(orig_moves), len(recon_moves)) + 1
 
     orig_headers = dict(orig_game.headers)
+    recon_headers = dict(recon_game.headers)
+    compared_keys = ("White", "Black", "Date", "Result")
+    header_diffs = {
+        k: {"original": orig_headers.get(k, ""), "reconstructed": recon_headers.get(k, "")}
+        for k in compared_keys
+        if orig_headers.get(k, "") != recon_headers.get(k, "")
+    }
     return {
         "original_sha256": sha256_bytes(orig_pgn.encode("utf-8")),
         "reconstructed_sha256": sha256_bytes(recon_pgn.encode("utf-8")),
         "original_ply_count": len(orig_moves),
         "reconstructed_ply_count": len(recon_moves),
         "exact_move_match": exact_match,
+        "metadata_match": len(header_diffs) == 0,
+        "header_diffs": header_diffs,
         "first_diff_ply": first_diff_ply,
         "original_headers": orig_headers,
         "original_result": orig_headers.get("Result", "*"),
     }
+
+
+def get_stockfish_nnue_identity(stockfish_bin: str) -> dict:
+    """Query Stockfish UCI options to get embedded/default NNUE network names."""
+    try:
+        proc = subprocess.run(
+            [stockfish_bin],
+            input="uci\nquit\n",
+            text=True,
+            capture_output=True,
+            timeout=5,
+        )
+        nnue_info = {}
+        for line in proc.stdout.splitlines():
+            if line.startswith("id name "):
+                nnue_info["engine_id"] = line[len("id name "):].strip()
+            elif "name EvalFile" in line and "default " in line:
+                key = line.split("name ")[1].split(" type ")[0].strip()
+                val = line.split("default ")[1].strip()
+                nnue_info[key] = val
+        return nnue_info
+    except Exception:
+        return {}
 
 
 def main():
@@ -88,8 +120,10 @@ def main():
     target_gids = {c["game_id"] for c in candidates}
     orig_pgns = load_original_pgns(target_gids)
 
-    stockfish_bin = shutil.which("stockfish") or "/usr/games/stockfish"
-    stockfish_sha256 = sha256_file(stockfish_bin) if Path(stockfish_bin).exists() else "unknown"
+    raw_sf = shutil.which("stockfish") or "/usr/games/stockfish"
+    stockfish_bin = str(Path(raw_sf).resolve()) if Path(raw_sf).exists() else ""
+    stockfish_sha256 = sha256_file(stockfish_bin) if stockfish_bin and Path(stockfish_bin).exists() else ""
+    nnue_identity = get_stockfish_nnue_identity(stockfish_bin) if stockfish_bin else {}
     nnue_files = sorted(glob.glob("**/*.nnue", recursive=True))
     nnue_hashes = {p: sha256_file(p) for p in nnue_files}
 
@@ -151,13 +185,10 @@ def main():
             if res_default.get("is_forced_move"):
                 forced_rejected_count += 1
 
-            best_uci = res_allow_forced.get("best_move") or c.get("best_move", "")
+            best_uci = res_allow_forced.get("best_uci") or res_default.get("best_uci") or ""
             best_san = ""
             if best_uci:
-                try:
-                    best_san = board.san(chess.Move.from_uci(best_uci))
-                except Exception:
-                    best_san = best_uci
+                best_san = board.san(chess.Move.from_uci(best_uci))
 
             meta = analysis_meta.get(cid, {})
             engine_settings = {
@@ -206,14 +237,22 @@ def main():
 
     Path("validation_suite/human_review_v5.json").write_text(json.dumps(review_queue, indent=2))
 
+    dataset_seed = (
+        dataset_v4.get("seed", report_v4.get("seed"))
+        if isinstance(dataset_v4, dict)
+        else report_v4.get("seed")
+    )
+    is_complete = bool(stockfish_sha256 and nnue_identity and dataset_sha256 and git_sha)
     reproducibility = {
+        "reproducibility_status": "complete" if is_complete else "incomplete",
         "command": cmd,
         "git_commit": git_sha,
         "dataset_path": str(dataset_v4_path),
         "dataset_sha256": dataset_sha256,
-        "dataset_seed": dataset_v4.get("seed", report_v4.get("seed", "unknown")) if isinstance(dataset_v4, dict) else report_v4.get("seed", "unknown"),
+        "dataset_seed": dataset_seed if dataset_seed is not None else "not_recorded_in_v4_dataset",
         "engine_binary": stockfish_bin,
         "engine_binary_sha256": stockfish_sha256,
+        "nnue_identity": nnue_identity,
         "nnue_hashes": nnue_hashes,
         "classifier_config": {
             "default_time": clf_default.default_time,
@@ -237,11 +276,12 @@ def main():
         "# V8 Final Candidate Review and Reproducibility Audit",
         "",
         "## Reproducibility Metadata",
+        f"- Reproducibility status: `{reproducibility['reproducibility_status']}`",
         f"- Command: `{cmd}`",
         f"- Git commit: `{git_sha}`",
         f"- Dataset: `{dataset_v4_path}` (SHA-256: `{dataset_sha256}`, seed: `{reproducibility['dataset_seed']}`)",
         f"- Engine binary: `{stockfish_bin}` (SHA-256: `{stockfish_sha256}`)",
-        f"- NNUE files found: `{len(nnue_hashes)}`",
+        f"- NNUE identity: `{json.dumps(nnue_identity)}`",
         f"- Classifier config: `default_time={clf_default.default_time}`, `deep_time={clf_default.deep_time}`, `multipv={clf_default.multipv}`, `exclude_forced_moves={clf_default.exclude_forced_moves}`",
         "",
         "## Forced-Move Policy",
@@ -249,13 +289,13 @@ def main():
         "- No Chess.com parity is claimed.",
         "",
         "## PGN Provenance Comparison",
-        "| Game ID | Archive Source | Orig Plies | Recon Plies | Exact Move Match | Orig Result | Orig SHA-256 (prefix) | Recon SHA-256 (prefix) |",
-        "| --- | --- | ---: | ---: | --- | --- | --- | --- |",
+        "| Game ID | Archive Source | Orig Plies | Recon Plies | Exact Move Match | Metadata Match | Orig Result | Orig SHA-256 (prefix) | Recon SHA-256 (prefix) |",
+        "| --- | --- | ---: | ---: | --- | --- | --- | --- | --- |",
     ]
     for item in audit_candidates:
         p = item["pgn_provenance"]
         lines.append(
-            f"| {item['game_id']} | {p['archive_file']} | {p['original_ply_count']} | {p['reconstructed_ply_count']} | {p['exact_move_match']} | {p['original_result']} | `{p['original_sha256'][:12]}` | `{p['reconstructed_sha256'][:12]}` |"
+            f"| {item['game_id']} | {p['archive_file']} | {p['original_ply_count']} | {p['reconstructed_ply_count']} | {p['exact_move_match']} | {p['metadata_match']} | {p['original_result']} | `{p['original_sha256'][:12]}` | `{p['reconstructed_sha256'][:12]}` |"
         )
 
     lines.extend(["", "## Candidate-Level Audit (All Human Verdicts: `unreviewed`)"])
