@@ -243,9 +243,23 @@ def main():
         if isinstance(dataset_v4, dict)
         else report_v4.get("seed")
     )
-    is_complete = bool(stockfish_sha256 and nnue_identity and dataset_sha256 and git_sha)
+    if nnue_hashes:
+        nnue_verification_status = "external_nnue_hashed"
+    elif nnue_identity:
+        nnue_verification_status = "embedded_in_binary_not_separately_hashed"
+    else:
+        nnue_verification_status = "missing"
+
+    if stockfish_sha256 and nnue_hashes and dataset_sha256 and git_sha:
+        repro_status = "complete"
+    elif stockfish_sha256 and nnue_identity and dataset_sha256 and git_sha:
+        repro_status = "partial_nnue_embedded"
+    else:
+        repro_status = "incomplete"
+
     reproducibility = {
-        "reproducibility_status": "complete" if is_complete else "incomplete",
+        "reproducibility_status": repro_status,
+        "nnue_verification_status": nnue_verification_status,
         "command": cmd,
         "git_commit": git_sha,
         "dataset_path": str(dataset_v4_path),
@@ -277,7 +291,7 @@ def main():
         "# V8 Final Candidate Review and Reproducibility Audit",
         "",
         "## Reproducibility Metadata",
-        f"- Reproducibility status: `{reproducibility['reproducibility_status']}`",
+        f"- Reproducibility status: `{reproducibility['reproducibility_status']}` (`nnue_verification_status={nnue_verification_status}`)",
         f"- Command: `{cmd}`",
         f"- Git commit: `{git_sha}`",
         f"- Dataset: `{dataset_v4_path}` (SHA-256: `{dataset_sha256}`, seed: `{reproducibility['dataset_seed']}`)",
