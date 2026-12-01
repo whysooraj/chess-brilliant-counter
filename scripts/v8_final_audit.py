@@ -121,7 +121,7 @@ def main():
     orig_pgns = load_original_pgns(target_gids)
 
     engine = StockfishEngine(threads=1)
-    raw_sf = getattr(engine, "engine_path", None) or "stockfish"
+    raw_sf = getattr(engine, "binary_path", None) or getattr(engine, "engine_path", None) or "stockfish"
     resolved_sf = raw_sf if Path(raw_sf).exists() else shutil.which(raw_sf)
     stockfish_bin = str(Path(resolved_sf).resolve()) if resolved_sf and Path(resolved_sf).exists() else ""
     stockfish_sha256 = sha256_file(stockfish_bin) if stockfish_bin and Path(stockfish_bin).exists() else ""
