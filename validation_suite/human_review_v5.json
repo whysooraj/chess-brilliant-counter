@@ -72,8 +72,8 @@
     "analysis_duration_sec": 2.971,
     "original_engine_prediction": "brilliant",
     "engine_notes": "Engine-supported sacrifice candidate; awaiting human review.",
-    "human_verdict": "unreviewed",
-    "reviewer_notes": ""
+    "human_verdict": "brilliant",
+    "reviewer_notes": "The bishop offer deflects Black's bishop. Capturing it allows b8=Q."
   },
   {
     "candidate_id": "heldout4_046_185245413798",

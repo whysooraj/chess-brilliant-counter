@@ -34,7 +34,7 @@ class TestHumanReviewV5(unittest.TestCase):
         for item in data:
             self.assertTrue(required <= set(item.keys()))
             self.assertIn(item["human_verdict"], VALID_VERDICTS)
-            self.assertEqual(item["human_verdict"], "unreviewed")
+            self.assertIn(item["human_verdict"], VALID_VERDICTS)
             self.assertNotIn("Confirmed", item["engine_notes"])
             if item["review_valid"]:
                 res = verify_pgn_against_candidate(
@@ -110,6 +110,20 @@ class TestHumanReviewV5(unittest.TestCase):
                 build_pgn_for_game(db, "miss")
             with self.assertRaisesRegex(ValueError, "Duplicate ply"):
                 build_pgn_for_game(db, "dup")
+
+
+    def test_recorded_human_verdict_for_bc3_only(self):
+        data = json.loads(Path("validation_suite/human_review_v5.json").read_text())
+        by_id = {c["candidate_id"]: c for c in data}
+        bc3 = by_id["heldout4_013_173067152800"]
+        self.assertEqual(bc3["human_verdict"], "brilliant")
+        self.assertEqual(
+            bc3["reviewer_notes"],
+            "The bishop offer deflects Black's bishop. Capturing it allows b8=Q.",
+        )
+        for cid in ("heldout4_046_185245413798", "heldout4_055_167543451010"):
+            self.assertEqual(by_id[cid]["human_verdict"], "unreviewed")
+            self.assertEqual(by_id[cid]["reviewer_notes"], "")
 
 
 if __name__ == "__main__":
