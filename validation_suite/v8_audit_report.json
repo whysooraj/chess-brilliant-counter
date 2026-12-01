@@ -1,12 +1,18 @@
 {
   "reproducibility": {
+    "reproducibility_status": "complete",
     "command": "/home/whysooraj/Projects/chess-brilliant-counter/.venv/bin/python scripts/v8_final_audit.py",
-    "git_commit": "b1ddd30dcf18873a5f0ebb37a0d9b018edf13912",
+    "git_commit": "0073af532ec41cb188efd698d61fb94f83bd60a2",
     "dataset_path": "validation_suite/held_out_dataset_v4.json",
     "dataset_sha256": "ea835df6a59eb0f015be5b09e7fafb6db148c81d30b356db77ac1a87867d6b90",
     "dataset_seed": 20261201,
-    "engine_binary": "/usr/games/stockfish",
-    "engine_binary_sha256": "unknown",
+    "engine_binary": "/home/whysooraj/Projects/chess-brilliant-counter/bin/stockfish/stockfish-ubuntu-x86-64-avx2",
+    "engine_binary_sha256": "6b087694916228c905a5e14db74cca8c7e5643602226af1fa5d42353c455b9f9",
+    "nnue_identity": {
+      "engine_id": "Stockfish 18",
+      "EvalFile": "nn-c288c895ea92.nnue",
+      "EvalFileSmall": "nn-37f18f62d772.nnue"
+    },
     "nnue_hashes": {},
     "classifier_config": {
       "default_time": 0.4,
@@ -34,6 +40,13 @@
         "original_ply_count": 131,
         "reconstructed_ply_count": 131,
         "exact_move_match": true,
+        "metadata_match": false,
+        "header_diffs": {
+          "Result": {
+            "original": "1-0",
+            "reconstructed": "*"
+          }
+        },
         "first_diff_ply": null,
         "original_headers": {
           "Event": "Live Chess",
@@ -65,8 +78,8 @@
       "invalid_reason": "",
       "move_san": "Bc3",
       "move_uci": "a5c3",
-      "engine_best_move_uci": "",
-      "engine_best_move_san": "",
+      "engine_best_move_uci": "a5c3",
+      "engine_best_move_san": "Bc3",
       "eval_before": 7,
       "eval_after": 0,
       "best_continuation": "46. Bc3 Ke6 47. Bxe5 Rb4 48. b8=Q Rxb8 49. Bxb8",
@@ -83,7 +96,7 @@
         "multipv": 2,
         "hash_cleared_before_candidate": true
       },
-      "analysis_duration_sec": 2.977,
+      "analysis_duration_sec": 2.99,
       "original_engine_prediction": "brilliant",
       "engine_notes": "Engine-supported sacrifice candidate; awaiting human review.",
       "human_verdict": "unreviewed",
@@ -103,6 +116,13 @@
         "original_ply_count": 70,
         "reconstructed_ply_count": 70,
         "exact_move_match": true,
+        "metadata_match": false,
+        "header_diffs": {
+          "Result": {
+            "original": "0-1",
+            "reconstructed": "*"
+          }
+        },
         "first_diff_ply": null,
         "original_headers": {
           "Event": "Live Chess",
@@ -134,10 +154,10 @@
       "invalid_reason": "",
       "move_san": "Bxa2+",
       "move_uci": "e6a2",
-      "engine_best_move_uci": "",
-      "engine_best_move_san": "",
+      "engine_best_move_uci": "e6a2",
+      "engine_best_move_san": "Bxa2+",
       "eval_before": 682,
-      "eval_after": 718,
+      "eval_after": 728,
       "best_continuation": "18... Bxa2+ 19. Kxa2 Rxe4 20. Nh3 Qd5+ 21. Ka1 Qf5",
       "opponent_strongest_response": "19. Kxa2 (eval -670 cp for White)",
       "material_sacrificed": "Bishop on a2 (SEE = -230 cp)",
@@ -172,6 +192,13 @@
         "original_ply_count": 77,
         "reconstructed_ply_count": 77,
         "exact_move_match": true,
+        "metadata_match": false,
+        "header_diffs": {
+          "Result": {
+            "original": "1-0",
+            "reconstructed": "*"
+          }
+        },
         "first_diff_ply": null,
         "original_headers": {
           "Event": "Live Chess",
@@ -203,8 +230,8 @@
       "invalid_reason": "",
       "move_san": "Kg2",
       "move_uci": "g1g2",
-      "engine_best_move_uci": "",
-      "engine_best_move_san": "",
+      "engine_best_move_uci": "g1g2",
+      "engine_best_move_san": "Kg2",
       "eval_before": 0,
       "eval_after": 0,
       "best_continuation": "35. Kg2 Rh2+ 36. Kg3 Rh3+ 37. Kg2 (perpetual check)",
