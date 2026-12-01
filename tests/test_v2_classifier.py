@@ -43,6 +43,14 @@ class TestChessBrilliantV2(unittest.TestCase):
         self.assertEqual(res["classification"], "brilliant")
         self.assertTrue(res["is_material_concession"])
 
+    def test_forced_only_legal_move_rejected(self):
+        # Game 167543451010 move 35: Kg2 is the only legal move out of check
+        fen = "6nr/1P3k2/8/4R3/p1P3p1/8/P4P2/3R2Kr w - - 1 35"
+        res = self.classifier.verify_candidate(self.engine, fen, "g1g2", player_rating=1500)
+        self.assertEqual(res["classification"], "rejected")
+        self.assertTrue(res.get("is_forced_move"))
+        self.assertIn("Forced only legal move", res["notes"])
+
     def test_greek_gift_sacrifice(self):
         # Classical Greek gift sacrifice Bxh7+!
         fen = "r1bq1rk1/ppp2ppp/2n1pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 7"

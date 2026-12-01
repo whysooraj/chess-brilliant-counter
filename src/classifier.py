@@ -32,6 +32,13 @@ class BrilliantClassifier:
         if move not in board.legal_moves:
             return {"classification": "rejected", "notes": "Illegal move"}
 
+        if board.legal_moves.count() == 1:
+            return {
+                "classification": "rejected",
+                "is_forced_move": True,
+                "notes": "Forced only legal move; not a brilliant sacrifice",
+            }
+
         # 1. Verified Material Concession Check
         # Check direct sacrifice on destination square (e.g. piece lands en prise: see <= -150)
         dest_see = see_move(board, move)
@@ -163,7 +170,7 @@ class BrilliantClassifier:
             if not already_crushing:
                 if is_best_move:
                     classification = "brilliant"
-                    notes.append("Confirmed genuine sacrifice with sound continuation")
+                    notes.append("Engine-supported sacrifice candidate; awaiting human review")
                 else:
                     classification = "borderline"
                     notes.append("Near-best genuine sacrifice within rating tolerance")

@@ -1,7 +1,15 @@
 import json
+import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
-from scripts.human_review_workflow import sanitize_classifier_note, VALID_VERDICTS
+from scripts.human_review_workflow import (
+    sanitize_classifier_note,
+    build_pgn_for_game,
+    verify_pgn_against_candidate,
+    set_human_verdict,
+    VALID_VERDICTS,
+)
 
 
 class TestHumanReviewV5(unittest.TestCase):
@@ -11,13 +19,14 @@ class TestHumanReviewV5(unittest.TestCase):
         self.assertNotIn("Confirmed", cleaned)
         self.assertIn("awaiting human review", cleaned)
 
-    def test_human_review_schema_and_unreviewed_state(self):
+    def test_human_review_schema_and_pgn_replay(self):
         p = Path("validation_suite/human_review_v5.json")
         self.assertTrue(p.exists(), "human_review_v5.json must exist")
         data = json.loads(p.read_text())
         self.assertEqual(len(data), 3)
         required = {
-            "candidate_id", "game_id", "fen", "pgn", "move_san", "move_uci",
+            "candidate_id", "game_id", "move_number", "turn", "fen", "pgn",
+            "review_valid", "invalid_reason", "move_san", "move_uci",
             "eval_before", "eval_after", "best_continuation",
             "opponent_strongest_response", "material_sacrificed", "compensation",
             "original_engine_prediction", "engine_notes", "human_verdict", "reviewer_notes",
@@ -27,7 +36,49 @@ class TestHumanReviewV5(unittest.TestCase):
             self.assertIn(item["human_verdict"], VALID_VERDICTS)
             self.assertEqual(item["human_verdict"], "unreviewed")
             self.assertNotIn("Confirmed", item["engine_notes"])
-            self.assertIn("[White ", item["pgn"])
+            if item["review_valid"]:
+                res = verify_pgn_against_candidate(
+                    item["pgn"],
+                    item["fen"],
+                    item["move_uci"],
+                    item["move_san"],
+                    item["move_number"],
+                    item["turn"],
+                )
+                self.assertTrue(res["verified"])
+            else:
+                self.assertEqual(item["pgn"], "")
+                self.assertTrue(len(item["invalid_reason"]) > 0)
+
+    def test_all_four_verdicts_and_invalid_rejected(self):
+        item = {"human_verdict": "unreviewed", "reviewer_notes": ""}
+        for v in VALID_VERDICTS:
+            set_human_verdict(item, v, f"note for {v}")
+            self.assertEqual(item["human_verdict"], v)
+        with self.assertRaises(ValueError):
+            set_human_verdict(item, "invalid_verdict")
+
+    def test_missing_incomplete_illegal_and_invalid_fen(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = str(Path(td) / "test.db")
+            conn = sqlite3.connect(db)
+            conn.execute("CREATE TABLE games (id TEXT, white_username TEXT, black_username TEXT, date TEXT)")
+            conn.execute("CREATE TABLE moves (id TEXT, game_id TEXT, move_number INTEGER, uci TEXT, san TEXT)")
+            conn.execute("INSERT INTO games VALUES ('empty_game', 'a', 'b', '2026.01.01')")
+            conn.execute("INSERT INTO games VALUES ('bad_move_game', 'a', 'b', '2026.01.01')")
+            conn.execute("INSERT INTO moves VALUES ('bad_move_game_0_e2e5', 'bad_move_game', 1, 'e2e5', 'e5')")
+            conn.commit()
+            conn.close()
+
+            with self.assertRaisesRegex(ValueError, "Missing game"):
+                build_pgn_for_game(db, "nonexistent")
+            with self.assertRaisesRegex(ValueError, "No moves"):
+                build_pgn_for_game(db, "empty_game")
+            with self.assertRaisesRegex(ValueError, "Illegal move"):
+                build_pgn_for_game(db, "bad_move_game")
+
+        with self.assertRaisesRegex(ValueError, "Invalid expected FEN"):
+            verify_pgn_against_candidate("1. e4 e5 *", "not-a-fen", "e2e4", "e4", 1, "white")
 
 
 if __name__ == "__main__":

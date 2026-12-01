@@ -1,8 +1,5 @@
-"""Human-review workflow and terminology sanitization for V5.
-
-Builds `validation_suite/human_review_v5.json` from V4 held-out predictions
-without modifying `src/classifier.py` or its thresholds.
-"""
+"""Human-review workflow, strict PGN reconstruction, and terminology sanitization."""
+import io
 import json
 import sqlite3
 from pathlib import Path
@@ -26,27 +23,88 @@ def sanitize_classifier_note(note: str, is_reviewed: bool = False) -> str:
 
 
 def build_pgn_for_game(db_path: str, game_id: str) -> str:
+    """Rebuild complete PGN from stored game data. Raises ValueError on missing game or illegal move."""
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
-    g = conn.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
-    moves = conn.execute(
-        "SELECT uci FROM moves WHERE game_id = ? ORDER BY id", (game_id,)
-    ).fetchall()
-    conn.close()
+    try:
+        g = conn.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
+        if not g:
+            raise ValueError(f"Missing game in database: {game_id}")
+        moves = conn.execute(
+            "SELECT move_number, uci, san FROM moves WHERE game_id = ? ORDER BY move_number, LENGTH(id), id",
+            (game_id,),
+        ).fetchall()
+        if not moves:
+            raise ValueError(f"No moves stored for game: {game_id}")
+    finally:
+        conn.close()
 
     game = chess.pgn.Game()
     game.headers["Event"] = "Chess.com"
-    game.headers["Date"] = (g["date"] if g and g["date"] else "?")
-    game.headers["White"] = (g["white_username"] if g else "?")
-    game.headers["Black"] = (g["black_username"] if g else "?")
+    game.headers["Date"] = g["date"] or "?"
+    game.headers["White"] = g["white_username"]
+    game.headers["Black"] = g["black_username"]
     node = game
     board = chess.Board()
-    for m in moves:
-        mv = chess.Move.from_uci(m["uci"])
-        if mv in board.legal_moves:
-            node = node.add_variation(mv)
-            board.push(mv)
+    for idx, m in enumerate(moves, 1):
+        try:
+            mv = chess.Move.from_uci(m["uci"])
+        except Exception as exc:
+            raise ValueError(f"Invalid UCI {m['uci']!r} at ply {idx} in game {game_id}") from exc
+        if mv not in board.legal_moves:
+            raise ValueError(
+                f"Illegal move {m['uci']} ({m['san']}) at ply {idx} in game {game_id}"
+            )
+        node = node.add_variation(mv)
+        board.push(mv)
     return str(game)
+
+
+def verify_pgn_against_candidate(
+    pgn_text: str,
+    expected_fen: str,
+    expected_uci: str,
+    expected_san: str,
+    expected_move_number: int,
+    expected_turn: str,
+) -> dict:
+    """Replay PGN and verify board FEN, UCI, and SAN at the expected ply."""
+    try:
+        chess.Board(expected_fen)
+    except Exception as exc:
+        raise ValueError(f"Invalid expected FEN {expected_fen!r}: {exc}") from exc
+
+    game = chess.pgn.read_game(io.StringIO(pgn_text))
+    if game is None:
+        raise ValueError("Failed to parse PGN text")
+
+    target_color = chess.WHITE if expected_turn == "white" else chess.BLACK
+    board = game.board()
+    for mv in game.mainline_moves():
+        if board.fullmove_number == expected_move_number and board.turn == target_color:
+            actual_fen = board.fen()
+            actual_uci = mv.uci()
+            actual_san = board.san(mv)
+            if actual_fen != expected_fen:
+                raise ValueError(f"FEN mismatch: {actual_fen} != {expected_fen}")
+            if actual_uci != expected_uci:
+                raise ValueError(f"UCI mismatch: {actual_uci} != {expected_uci}")
+            if actual_san != expected_san:
+                raise ValueError(f"SAN mismatch: {actual_san} != {expected_san}")
+            return {"verified": True, "fen": actual_fen, "uci": actual_uci, "san": actual_san}
+        board.push(mv)
+
+    raise ValueError(
+        f"Candidate move {expected_move_number} ({expected_turn}) not found in PGN"
+    )
+
+
+def set_human_verdict(item: dict, verdict: str, reviewer_notes: str = "") -> dict:
+    if verdict not in VALID_VERDICTS:
+        raise ValueError(f"Invalid verdict {verdict!r}; must be one of {VALID_VERDICTS}")
+    item["human_verdict"] = verdict
+    item["reviewer_notes"] = reviewer_notes
+    return item
 
 
 def build_human_review_queue(
@@ -59,7 +117,6 @@ def build_human_review_queue(
         r for r in rep["results_run1"] if r["prediction"] in ("brilliant", "borderline")
     ]
 
-    # Static tactical metadata from V5 engine/board inspection (not human verdicts)
     analysis_meta = {
         "heldout4_013_173067152800": {
             "best_continuation": "46. Bc3 Ke6 47. Bxe5 Rb4 48. b8=Q Rxb8 49. Bxb8",
@@ -85,11 +142,28 @@ def build_human_review_queue(
     for c in candidates:
         cid = c["candidate_id"]
         meta = analysis_meta.get(cid, {})
+        turn = "white" if chess.Board(c["fen"]).turn == chess.WHITE else "black"
+        try:
+            pgn = build_pgn_for_game(db_path, c["game_id"])
+            verify_pgn_against_candidate(
+                pgn, c["fen"], c["move_uci"], c["move_san"], c["move_number"], turn
+            )
+            review_valid = True
+            invalid_reason = ""
+        except Exception as exc:
+            pgn = ""
+            review_valid = False
+            invalid_reason = str(exc)
+
         queue.append({
             "candidate_id": cid,
             "game_id": c["game_id"],
+            "move_number": c["move_number"],
+            "turn": turn,
             "fen": c["fen"],
-            "pgn": build_pgn_for_game(db_path, c["game_id"]),
+            "pgn": pgn,
+            "review_valid": review_valid,
+            "invalid_reason": invalid_reason,
             "move_san": c["move_san"],
             "move_uci": c["move_uci"],
             "eval_before": c["eval_before"],
@@ -110,4 +184,5 @@ def build_human_review_queue(
 
 if __name__ == "__main__":
     q = build_human_review_queue()
-    print(f"Wrote {len(q)} candidates to validation_suite/human_review_v5.json")
+    valid_cnt = sum(1 for x in q if x["review_valid"])
+    print(f"Wrote {len(q)} candidates ({valid_cnt} review_valid) to validation_suite/human_review_v5.json")
