@@ -28,6 +28,10 @@ class TestV8AuditIntegrity(unittest.TestCase):
         rep = json.loads(Path("validation_suite/v8_audit_report.json").read_text())
         repro = rep["reproducibility"]
         self.assertIn(repro["reproducibility_status"], ("complete", "partial_nnue_embedded"))
+        if repro["reproducibility_status"] == "complete":
+            self.assertEqual(repro["nnue_verification_status"], "external_nnue_hashed")
+        else:
+            self.assertEqual(repro["nnue_verification_status"], "embedded_in_binary_not_separately_hashed")
         self.assertTrue(repro["engine_binary_sha256"])
         self.assertTrue(repro["nnue_identity"])
         self.assertTrue(repro["dataset_sha256"])
