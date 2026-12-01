@@ -18,10 +18,17 @@ class BrilliantClassifier:
     6. All conditions evaluated from final deep engine analysis with MultiPV 2.
     """
 
-    def __init__(self, default_time: float = 0.4, deep_time: float = 1.2, multipv: int = 2):
+    def __init__(
+        self,
+        default_time: float = 0.4,
+        deep_time: float = 1.2,
+        multipv: int = 2,
+        exclude_forced_moves: bool = True,
+    ):
         self.default_time = default_time
         self.deep_time = deep_time
         self.multipv = multipv
+        self.exclude_forced_moves = exclude_forced_moves
 
     def verify_candidate(self, engine, fen_before: str, move_uci: str, player_rating: int = 1500) -> Dict[str, Any]:
         board = chess.Board(fen_before)
@@ -32,7 +39,8 @@ class BrilliantClassifier:
         if move not in board.legal_moves:
             return {"classification": "rejected", "notes": "Illegal move"}
 
-        if board.legal_moves.count() == 1:
+        is_forced_move = board.legal_moves.count() == 1
+        if self.exclude_forced_moves and is_forced_move:
             return {
                 "classification": "rejected",
                 "is_forced_move": True,
