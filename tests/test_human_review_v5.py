@@ -80,6 +80,37 @@ class TestHumanReviewV5(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid expected FEN"):
             verify_pgn_against_candidate("1. e4 e5 *", "not-a-fen", "e2e4", "e4", 1, "white")
 
+    def test_missing_duplicated_and_out_of_order_plies(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = str(Path(td) / "test.db")
+            conn = sqlite3.connect(db)
+            conn.execute("CREATE TABLE games (id TEXT, white_username TEXT, black_username TEXT, date TEXT)")
+            conn.execute("CREATE TABLE moves (id TEXT, game_id TEXT, move_number INTEGER, uci TEXT, san TEXT)")
+
+            # Out-of-order insertion (ply 1 before ply 0) must still reconstruct cleanly
+            conn.execute("INSERT INTO games VALUES ('ooo', 'w', 'b', '2026.01.01')")
+            conn.execute("INSERT INTO moves VALUES ('ooo_1_e7e5', 'ooo', 1, 'e7e5', 'e5')")
+            conn.execute("INSERT INTO moves VALUES ('ooo_0_e2e4', 'ooo', 1, 'e2e4', 'e4')")
+
+            # Missing ply (0, 2)
+            conn.execute("INSERT INTO games VALUES ('miss', 'w', 'b', '2026.01.01')")
+            conn.execute("INSERT INTO moves VALUES ('miss_0_e2e4', 'miss', 1, 'e2e4', 'e4')")
+            conn.execute("INSERT INTO moves VALUES ('miss_2_g1f3', 'miss', 2, 'g1f3', 'Nf3')")
+
+            # Duplicate ply (0, 0)
+            conn.execute("INSERT INTO games VALUES ('dup', 'w', 'b', '2026.01.01')")
+            conn.execute("INSERT INTO moves VALUES ('dup_0_e2e4', 'dup', 1, 'e2e4', 'e4')")
+            conn.execute("INSERT INTO moves VALUES ('dup_0_d2d4', 'dup', 1, 'd2d4', 'd4')")
+            conn.commit()
+            conn.close()
+
+            pgn = build_pgn_for_game(db, "ooo")
+            self.assertIn("1. e4 e5", pgn)
+            with self.assertRaisesRegex(ValueError, "Missing/non-contiguous plies"):
+                build_pgn_for_game(db, "miss")
+            with self.assertRaisesRegex(ValueError, "Duplicate ply"):
+                build_pgn_for_game(db, "dup")
+
 
 if __name__ == "__main__":
     unittest.main()

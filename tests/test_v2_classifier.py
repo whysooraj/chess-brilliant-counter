@@ -44,12 +44,19 @@ class TestChessBrilliantV2(unittest.TestCase):
         self.assertTrue(res["is_material_concession"])
 
     def test_forced_only_legal_move_rejected(self):
-        # Game 167543451010 move 35: Kg2 is the only legal move out of check
+        # Game 167543451010 move 35: Kg2 is the only legal move out of check (material sacrifice)
         fen = "6nr/1P3k2/8/4R3/p1P3p1/8/P4P2/3R2Kr w - - 1 35"
         res = self.classifier.verify_candidate(self.engine, fen, "g1g2", player_rating=1500)
         self.assertEqual(res["classification"], "rejected")
         self.assertTrue(res.get("is_forced_move"))
         self.assertIn("Forced only legal move", res["notes"])
+
+    def test_forced_ordinary_move_rejected(self):
+        # White king on h1 in check from Ra1+, only legal move is Kg2 (no sacrifice)
+        fen = "4k3/8/8/8/8/8/5P1P/r6K w - - 0 1"
+        res = self.classifier.verify_candidate(self.engine, fen, "h1g2", player_rating=1500)
+        self.assertEqual(res["classification"], "rejected")
+        self.assertTrue(res.get("is_forced_move"))
 
     def test_greek_gift_sacrifice(self):
         # Classical Greek gift sacrifice Bxh7+!

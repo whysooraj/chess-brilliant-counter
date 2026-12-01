@@ -22,6 +22,34 @@ def sanitize_classifier_note(note: str, is_reviewed: bool = False) -> str:
     )
 
 
+def _extract_ply(move_id: str, game_id: str) -> int:
+    prefix = f"{game_id}_"
+    if not move_id.startswith(prefix):
+        raise ValueError(f"Malformed move id {move_id!r} for game {game_id}")
+    rest = move_id[len(prefix):]
+    ply_str = rest.split("_", 1)[0]
+    if not ply_str.isdigit():
+        raise ValueError(f"Non-integer ply in move id {move_id!r}")
+    return int(ply_str)
+
+
+def _sort_and_validate_plies(raw_moves, game_id: str):
+    keyed = []
+    seen = set()
+    for m in raw_moves:
+        ply = _extract_ply(m["id"], game_id)
+        if ply in seen:
+            raise ValueError(f"Duplicate ply {ply} in game {game_id}")
+        seen.add(ply)
+        keyed.append((ply, m))
+    keyed.sort(key=lambda x: x[0])
+    expected = list(range(len(keyed)))
+    actual = [p for p, _ in keyed]
+    if actual != expected:
+        raise ValueError(f"Missing/non-contiguous plies in game {game_id}: expected 0..{len(keyed)-1}, got {actual[:5]}...")
+    return [m for _, m in keyed]
+
+
 def build_pgn_for_game(db_path: str, game_id: str) -> str:
     """Rebuild complete PGN from stored game data. Raises ValueError on missing game or illegal move."""
     conn = sqlite3.connect(db_path)
@@ -30,12 +58,13 @@ def build_pgn_for_game(db_path: str, game_id: str) -> str:
         g = conn.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
         if not g:
             raise ValueError(f"Missing game in database: {game_id}")
-        moves = conn.execute(
-            "SELECT move_number, uci, san FROM moves WHERE game_id = ? ORDER BY move_number, LENGTH(id), id",
+        raw_moves = conn.execute(
+            "SELECT id, move_number, uci, san FROM moves WHERE game_id = ?",
             (game_id,),
         ).fetchall()
-        if not moves:
+        if not raw_moves:
             raise ValueError(f"No moves stored for game: {game_id}")
+        moves = _sort_and_validate_plies(raw_moves, game_id)
     finally:
         conn.close()
 
