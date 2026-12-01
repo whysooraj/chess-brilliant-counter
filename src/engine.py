@@ -7,6 +7,15 @@ from typing import Optional, Dict, Any, List, Tuple
 import chess
 import chess.engine
 
+class EngineStateError(RuntimeError):
+    """Raised when the engine state (transposition table) cannot be reset or verified."""
+
+
+# Fixed position and depth used to verify that a hash clear really emptied the table.
+_PROBE_FEN = "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 0 9"
+_PROBE_DEPTH = 10
+
+
 class StockfishEngine:
     def __init__(self, binary_path: str = None,
                  threads: int = 4, hash_mb: int = 1024, db_conn = None):
@@ -71,6 +80,15 @@ class StockfishEngine:
             "Threads": self.threads,
             "Hash": self.hash_mb
         })
+        # With one thread a depth-limited search is deterministic, so the node count on a
+        # fresh process is the reference for "empty hash". Not available with >1 thread.
+        self._probe_baseline = self._probe_nodes() if self.threads == 1 else None
+        if self._probe_baseline is not None:
+            self.engine.configure({"Clear Hash": None})
+
+    def _probe_nodes(self) -> int:
+        info = self.engine.analyse(chess.Board(_PROBE_FEN), chess.engine.Limit(depth=_PROBE_DEPTH))
+        return int(info.get("nodes", 0))
 
     def close(self):
         if self.engine:
@@ -88,13 +106,25 @@ class StockfishEngine:
             self._start_engine()
 
     def clear_hash(self):
-        """Clear engine transposition table (Hash) to prevent state bleed between searches."""
+        """Empty the transposition table. Raises EngineStateError on any failure.
+
+        With threads == 1 the clear is verified: a fixed probe search must use the same
+        node count as on a freshly started process. With more threads search is not
+        deterministic, so only the command itself is checked (it must not raise).
+        """
         self.restart_if_needed()
-        if self.engine:
-            try:
-                self.engine.configure({"Clear Hash": None})
-            except Exception:
-                pass
+        try:
+            self.engine.configure({"Clear Hash": None})
+            if self._probe_baseline is not None:
+                nodes = self._probe_nodes()
+                if nodes != self._probe_baseline:
+                    raise EngineStateError(
+                        f"hash clear not effective: probe nodes {nodes} != baseline {self._probe_baseline}")
+                self.engine.configure({"Clear Hash": None})  # drop the probe's own entries
+        except EngineStateError:
+            raise
+        except Exception as exc:
+            raise EngineStateError(f"hash clear failed: {exc}") from exc
 
     def _make_cache_key(self, fen: str, time_limit: float, depth_limit: Optional[int], multipv: int) -> str:
         # Include FEN, engine version, search settings and MultiPV

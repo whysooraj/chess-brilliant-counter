@@ -1,4 +1,6 @@
-"""Held-out archive evaluation builder and runner.
+"""DEPRECATED: scans both players' moves (see run_held_out_v4.py). Kept for history.
+
+Held-out archive evaluation builder and runner.
 
 Selects 50 random games with zero overlap with V1, V2, V3, or classifier development.
 Scans all 3,494 moves using the production candidate sacrifice detector.
