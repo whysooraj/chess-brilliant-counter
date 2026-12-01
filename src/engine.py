@@ -87,6 +87,15 @@ class StockfishEngine:
         except Exception:
             self._start_engine()
 
+    def clear_hash(self):
+        """Clear engine transposition table (Hash) to prevent state bleed between searches."""
+        self.restart_if_needed()
+        if self.engine:
+            try:
+                self.engine.configure({"Clear Hash": None})
+            except Exception:
+                pass
+
     def _make_cache_key(self, fen: str, time_limit: float, depth_limit: Optional[int], multipv: int) -> str:
         # Include FEN, engine version, search settings and MultiPV
         raw = f"{fen}|{self.engine_version}|t={time_limit}|d={depth_limit}|th={self.threads}|h={self.hash_mb}|mpv={multipv}"

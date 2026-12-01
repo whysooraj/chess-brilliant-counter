@@ -15,6 +15,10 @@ class TestChessBrilliantV2(unittest.TestCase):
     def tearDownClass(cls):
         cls.engine.close()
 
+    def setUp(self):
+        # Clear engine hash between tests to prevent transposition table state pollution
+        self.engine.clear_hash()
+
     def test_free_rook_capture_not_sacrifice(self):
         fen = "r1bqk2r/pppp1ppp/2n5/8/2B1r3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 6"
         board = chess.Board(fen)
