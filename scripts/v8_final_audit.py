@@ -121,8 +121,9 @@ def main():
     orig_pgns = load_original_pgns(target_gids)
 
     engine = StockfishEngine(threads=1)
-    raw_sf = getattr(engine, "engine_path", None) or shutil.which("stockfish") or "/usr/games/stockfish"
-    stockfish_bin = str(Path(raw_sf).resolve()) if raw_sf and Path(raw_sf).exists() else ""
+    raw_sf = getattr(engine, "engine_path", None) or "stockfish"
+    resolved_sf = raw_sf if Path(raw_sf).exists() else shutil.which(raw_sf)
+    stockfish_bin = str(Path(resolved_sf).resolve()) if resolved_sf and Path(resolved_sf).exists() else ""
     stockfish_sha256 = sha256_file(stockfish_bin) if stockfish_bin and Path(stockfish_bin).exists() else ""
     nnue_identity = get_stockfish_nnue_identity(stockfish_bin) if stockfish_bin else {}
     nnue_files = sorted(glob.glob("**/*.nnue", recursive=True))
