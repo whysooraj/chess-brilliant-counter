@@ -69,7 +69,7 @@
       "multipv": 2,
       "hash_cleared_before_candidate": true
     },
-    "analysis_duration_sec": 2.99,
+    "analysis_duration_sec": 2.971,
     "original_engine_prediction": "brilliant",
     "engine_notes": "Engine-supported sacrifice candidate; awaiting human review.",
     "human_verdict": "unreviewed",
@@ -130,7 +130,7 @@
     "engine_best_move_uci": "e6a2",
     "engine_best_move_san": "Bxa2+",
     "eval_before": 682,
-    "eval_after": 728,
+    "eval_after": 725,
     "best_continuation": "18... Bxa2+ 19. Kxa2 Rxe4 20. Nh3 Qd5+ 21. Ka1 Qf5",
     "opponent_strongest_response": "19. Kxa2 (eval -670 cp for White)",
     "material_sacrificed": "Bishop on a2 (SEE = -230 cp)",
@@ -145,7 +145,7 @@
       "multipv": 2,
       "hash_cleared_before_candidate": true
     },
-    "analysis_duration_sec": 2.984,
+    "analysis_duration_sec": 2.973,
     "original_engine_prediction": "borderline",
     "engine_notes": "Position was already crushing before move (eval=668); Sacrifice played in already winning position",
     "human_verdict": "unreviewed",

@@ -1,8 +1,9 @@
 {
   "reproducibility": {
-    "reproducibility_status": "complete",
+    "reproducibility_status": "partial_nnue_embedded",
+    "nnue_verification_status": "embedded_in_binary_not_separately_hashed",
     "command": "/home/whysooraj/Projects/chess-brilliant-counter/.venv/bin/python scripts/v8_final_audit.py",
-    "git_commit": "0073af532ec41cb188efd698d61fb94f83bd60a2",
+    "git_commit": "240d93e9b7d2c4afb9279df8bd40ff7c908747ad",
     "dataset_path": "validation_suite/held_out_dataset_v4.json",
     "dataset_sha256": "ea835df6a59eb0f015be5b09e7fafb6db148c81d30b356db77ac1a87867d6b90",
     "dataset_seed": 20261201,
@@ -96,7 +97,7 @@
         "multipv": 2,
         "hash_cleared_before_candidate": true
       },
-      "analysis_duration_sec": 2.99,
+      "analysis_duration_sec": 2.971,
       "original_engine_prediction": "brilliant",
       "engine_notes": "Engine-supported sacrifice candidate; awaiting human review.",
       "human_verdict": "unreviewed",
@@ -157,7 +158,7 @@
       "engine_best_move_uci": "e6a2",
       "engine_best_move_san": "Bxa2+",
       "eval_before": 682,
-      "eval_after": 728,
+      "eval_after": 725,
       "best_continuation": "18... Bxa2+ 19. Kxa2 Rxe4 20. Nh3 Qd5+ 21. Ka1 Qf5",
       "opponent_strongest_response": "19. Kxa2 (eval -670 cp for White)",
       "material_sacrificed": "Bishop on a2 (SEE = -230 cp)",
@@ -172,7 +173,7 @@
         "multipv": 2,
         "hash_cleared_before_candidate": true
       },
-      "analysis_duration_sec": 2.984,
+      "analysis_duration_sec": 2.973,
       "original_engine_prediction": "borderline",
       "engine_notes": "Position was already crushing before move (eval=668); Sacrifice played in already winning position",
       "human_verdict": "unreviewed",
