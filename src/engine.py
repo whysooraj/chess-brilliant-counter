@@ -25,7 +25,12 @@ class StockfishEngine:
                  threads: int = 4, hash_mb: int = 1024, db_conn = None):
         if binary_path is None:
             project_root = Path(__file__).resolve().parent.parent
-            binary_path = str(project_root / "bin" / "stockfish" / "stockfish-ubuntu-x86-64-avx2")
+            bundled = project_root / "bin" / "stockfish" / "stockfish-ubuntu-x86-64-avx2"
+            if bundled.exists():
+                binary_path = str(bundled)
+            else:
+                import shutil
+                binary_path = shutil.which("stockfish") or "/usr/games/stockfish"
         self.binary_path = os.path.abspath(binary_path)
         if not os.path.exists(self.binary_path):
             raise FileNotFoundError(f"Stockfish binary not found at {self.binary_path}")
