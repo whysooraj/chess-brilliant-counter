@@ -26,7 +26,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install Stockfish
-        run: (sudo apt-get update || sudo apt-get update) && sudo apt-get install -y stockfish
+        run: |
+          sudo apt-get update || sudo apt-get update
+          sudo apt-get install -y stockfish
+          if [ -x /usr/games/stockfish ]; then sudo ln -sf /usr/games/stockfish /usr/local/bin/stockfish; fi
 
       - name: Install dependencies
         run: pip install -e . pytest httpx fastapi uvicorn jinja2
