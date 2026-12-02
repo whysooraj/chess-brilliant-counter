@@ -38,7 +38,11 @@ class BrilliantCounterApp:
             db_path = str(project_root / "data" / "chess_brilliants.db")
         self.db = Database(db_path)
         project_root = Path(__file__).resolve().parent.parent
-        self.downloader = ChessComDownloader(username=username, cache_dir=str(project_root / "data" / "archives"))
+        self.downloader = (
+            ChessComDownloader(username=username, cache_dir=str(project_root / "data" / "archives"))
+            if username
+            else None
+        )
         self.engine: StockfishEngine = None
         self.classifier = BrilliantClassifier(default_time=0.4, deep_time=1.5)
 

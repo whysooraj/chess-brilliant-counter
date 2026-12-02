@@ -191,7 +191,7 @@ class TestChessBrilliantV2(unittest.TestCase):
         fen = "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4"
         res = self.classifier.verify_candidate(FakeEngineIncomplete(), fen, "b5c6")
         self.assertFalse(res["search_complete"])
-        self.assertEqual(res["classification"], "rejected")
+        self.assertEqual(res["classification"], "unverified")
 
     def test_structured_evidence_fields_present(self):
         fen = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 1"

@@ -299,8 +299,8 @@
       btn.textContent = "Auditing...";
       progressSection.style.display = "block";
       resultsSection.style.display = "none";
-      progressBar.style.width = "10%";
-      percentLabel.textContent = "10%";
+      progressBar.style.width = "0%";
+      percentLabel.textContent = "0%";
 
       try {
         const res = await fetch("/api/analyze", {
@@ -324,17 +324,19 @@
             }
             statusLabel.textContent = String(job.status || "running").toUpperCase();
             statusMessage.textContent = job.message || "Calculating...";
-            const pct = job.progress || 15;
+            const pct = job.status === "queued" ? 0 : (typeof job.progress === "number" ? job.progress : 0);
             progressBar.style.width = `${pct}%`;
             percentLabel.textContent = `${pct}%`;
 
-            if (job.status === "completed") {
+            if (job.status === "completed" || job.status === "partial") {
               clearInterval(pollInterval);
               btn.disabled = false;
               pgnBtn.disabled = false;
               btn.textContent = "Find My Brilliants";
-              progressBar.style.width = "100%";
-              percentLabel.textContent = "100%";
+              if (job.status === "completed") {
+                progressBar.style.width = "100%";
+                percentLabel.textContent = "100%";
+              }
               progressSection.style.display = "none";
 
               let finalJob = job;
@@ -350,6 +352,17 @@
                 } catch (_) {}
               }
               renderResults(finalJob, false);
+              if (job.status === "partial") {
+                const banner = document.getElementById("demoBanner");
+                banner.firstElementChild.textContent = `Partial Results: ${job.message || "Analysis stopped early; showing completed moves so far."}`;
+              }
+            } else if (job.status === "cancelled") {
+              clearInterval(pollInterval);
+              btn.disabled = false;
+              pgnBtn.disabled = false;
+              btn.textContent = "Find My Brilliants";
+              progressSection.style.display = "none";
+              showError("Analysis cancelled: " + (job.message || "The job was cancelled before completion."));
             } else if (job.status === "failed") {
               clearInterval(pollInterval);
               btn.disabled = false;
@@ -376,6 +389,18 @@
       }
     }
 
+    const CLASSIFICATION_LABELS = {
+      engine_verified_brilliant: "Engine Verified Brilliant",
+      borderline_candidate: "Borderline Candidate",
+      rejected: "Rejected",
+      unverified: "Unverified",
+      heuristic_candidate: "Heuristic Candidate"
+    };
+
+    function formatClassification(value) {
+      return CLASSIFICATION_LABELS[value] || CLASSIFICATION_LABELS.unverified;
+    }
+
     function showWhyMove(moveObj) {
       const panel = document.getElementById("whyMovePanel");
       const title = document.getElementById("whyMoveTitle");
@@ -384,7 +409,8 @@
       const evalAfter = moveObj.eval_after !== undefined ? (moveObj.eval_after / 100).toFixed(2) : "N/A";
       const evalBefore = moveObj.eval_before !== undefined ? (moveObj.eval_before / 100).toFixed(2) : "N/A";
       const reason = moveObj.explanation || "Verified by Stockfish 18 as a sound material sacrifice with a winning or forcing continuation.";
-      body.textContent = `${reason} Eval swing: ${evalBefore} -> ${evalAfter}. Continuation: ${moveObj.continuation || "N/A"}.`;
+      const cls = moveObj.classification ? ` [${formatClassification(moveObj.classification)}]` : "";
+      body.textContent = `${reason}${cls} Eval swing: ${evalBefore} -> ${evalAfter}. Continuation: ${moveObj.continuation || "N/A"}.`;
       panel.classList.add("open");
     }
 
@@ -514,7 +540,16 @@
             renderResults(data, false);
             return;
           }
-        } catch (_) {}
+          let detail = `HTTP ${res.status}`;
+          try {
+            const errData = await res.json();
+            detail = errData.detail || errData.error || detail;
+          } catch (_) {}
+          showError(`Could not load shared job "${sharedJob}": ${detail}`);
+        } catch (err) {
+          showError(`Failed to load shared job "${sharedJob}": ${err.message || "Network error"}`);
+        }
+        return;
       }
       renderResults({
         total_games: 3117,

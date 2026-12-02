@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS verified_brilliants (
     candidate_id TEXT,
     game_id TEXT,
     move_id TEXT,
-    classification TEXT, -- 'brilliant', 'borderline', 'rejected'
+    classification TEXT, -- 'engine_verified_brilliant', 'borderline_candidate', 'rejected', 'unverified', 'heuristic_candidate'
     player_rating INTEGER,
     fen_before TEXT,
     move_uci TEXT,
@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS processing_jobs (
 
 CREATE TABLE IF NOT EXISTS jobs (
     job_id TEXT PRIMARY KEY,
-    username TEXT NOT NULL,
+    username TEXT,
     mode TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'queued',
     progress INTEGER NOT NULL DEFAULT 0,
@@ -131,7 +131,7 @@ class Database:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._local = threading.local()
         self._lock = threading.Lock()
-        self._connections: Set[sqlite3.Connection] = set()
+        self._connections: Dict[int, sqlite3.Connection] = {}
         self.init_db()
 
     def __enter__(self):
@@ -150,15 +150,17 @@ class Database:
             conn.execute("PRAGMA busy_timeout=5000;")
             conn.execute("PRAGMA foreign_keys=ON;")
             self._local.conn = conn
+            tid = threading.get_ident()
             with self._lock:
-                self._connections.add(conn)
+                self._connections[tid] = conn
         return conn
 
     def close(self):
         conn = getattr(self._local, "conn", None)
         if conn is not None:
+            tid = threading.get_ident()
             with self._lock:
-                self._connections.discard(conn)
+                self._connections.pop(tid, None)
             try:
                 conn.close()
             except Exception:
@@ -166,15 +168,9 @@ class Database:
             self._local.conn = None
 
     def close_all(self):
+        self.close()
         with self._lock:
-            conns = list(self._connections)
             self._connections.clear()
-        for conn in conns:
-            try:
-                conn.close()
-            except Exception:
-                pass
-        self._local.conn = None
 
     def init_db(self):
         conn = self.get_connection()
@@ -248,7 +244,7 @@ class Database:
         cur = conn.execute("SELECT * FROM engine_analyses WHERE fen = ?", (fen,))
         return cur.fetchone()
 
-    def create_job(self, job_id: str, username: str, mode: str, message: str = "Job queued...") -> Dict[str, Any]:
+    def create_job(self, job_id: str, username: Optional[str], mode: str, message: str = "Job queued...") -> Dict[str, Any]:
         conn = self.get_connection()
         conn.execute(
             """
@@ -298,3 +294,19 @@ class Database:
             "SELECT COUNT(*) FROM jobs WHERE status IN ('queued', 'syncing', 'analyzing')"
         ).fetchone()
         return int(row[0]) if row else 0
+
+    def fail_stale_jobs(self, message: str = "Interrupted by server restart") -> int:
+        conn = self.get_connection()
+        cur = conn.execute(
+            """
+            UPDATE jobs
+            SET status = 'failed',
+                error = ?,
+                message = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE status IN ('queued', 'syncing', 'analyzing', 'running')
+            """,
+            (message, message),
+        )
+        conn.commit()
+        return cur.rowcount

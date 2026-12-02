@@ -5,12 +5,14 @@ from .see import see_move, see_square, PIECE_VALUES
 CLASSIFICATION_VERIFIED_BRILLIANT = "engine_verified_brilliant"
 CLASSIFICATION_BORDERLINE = "borderline_candidate"
 CLASSIFICATION_REJECTED = "rejected"
+CLASSIFICATION_UNVERIFIED = "unverified"
 CLASSIFICATION_HEURISTIC = "heuristic_candidate"
 
 VALID_CLASSIFICATIONS = frozenset({
     CLASSIFICATION_VERIFIED_BRILLIANT,
     CLASSIFICATION_BORDERLINE,
     CLASSIFICATION_REJECTED,
+    CLASSIFICATION_UNVERIFIED,
     CLASSIFICATION_HEURISTIC,
 })
 
@@ -42,6 +44,39 @@ class BrilliantClassifier:
         self.multipv = multipv
         self.exclude_forced_moves = exclude_forced_moves
 
+    def _normalized_result(
+        self,
+        classification: str,
+        search_complete: bool,
+        notes: str,
+        **overrides: Any,
+    ) -> Dict[str, Any]:
+        result: Dict[str, Any] = {
+            "classification": classification,
+            "is_brilliant": classification == CLASSIFICATION_VERIFIED_BRILLIANT,
+            "best_uci": None,
+            "second_uci": None,
+            "eval_before": None,
+            "mate_before": None,
+            "eval_after": None,
+            "mate_after": None,
+            "opp_best_move": None,
+            "acceptance_eval": None,
+            "continuation": "",
+            "is_material_concession": False,
+            "material_concession": False,
+            "is_best_move": False,
+            "is_forced_move": False,
+            "eval_drop_cp": 0,
+            "score_after_cp": None,
+            "acceptance_score_cp": None,
+            "mate_status": "none",
+            "search_complete": search_complete,
+            "notes": notes,
+        }
+        result.update(overrides)
+        return result
+
     def verify_candidate(self, engine, fen_before: str, move_uci: str, player_rating: int = 1500) -> Dict[str, Any]:
         board = chess.Board(fen_before)
         player_turn = board.turn
@@ -49,16 +84,16 @@ class BrilliantClassifier:
         move = chess.Move.from_uci(move_uci)
 
         if move not in board.legal_moves:
-            return {"classification": CLASSIFICATION_REJECTED, "search_complete": True, "notes": "Illegal move"}
+            return self._normalized_result(CLASSIFICATION_REJECTED, True, "Illegal move")
 
         is_forced_move = board.legal_moves.count() == 1
         if self.exclude_forced_moves and is_forced_move:
-            return {
-                "classification": CLASSIFICATION_REJECTED,
-                "is_forced_move": True,
-                "search_complete": True,
-                "notes": "Forced only legal move; not a brilliant sacrifice",
-            }
+            return self._normalized_result(
+                CLASSIFICATION_REJECTED,
+                True,
+                "Forced only legal move; not a brilliant sacrifice",
+                is_forced_move=True,
+            )
 
         # 1. Verified Material Concession Check
         # Check direct sacrifice on destination square (e.g. piece lands en prise: see <= -150)
@@ -92,7 +127,13 @@ class BrilliantClassifier:
 
         if not pv_lines:
             board.pop()
-            return {"classification": CLASSIFICATION_REJECTED, "search_complete": False, "notes": "Engine evaluation failed"}
+            return self._normalized_result(
+                CLASSIFICATION_UNVERIFIED,
+                False,
+                "Engine evaluation failed",
+                is_material_concession=is_material_concession,
+                material_concession=is_material_concession,
+            )
 
         best_line = pv_lines[0]
         best_uci = best_line["best_move"]
@@ -201,7 +242,9 @@ class BrilliantClassifier:
         if already_crushing:
             notes.append(f"Position was already crushing before move (eval={eval_before_cp})")
 
-        if search_complete and is_material_concession and near_best and is_sound_after and not acceptance_refutes_sacrifice:
+        if not search_complete:
+            classification = CLASSIFICATION_UNVERIFIED
+        elif is_material_concession and near_best and is_sound_after and not acceptance_refutes_sacrifice:
             if not already_crushing:
                 if is_best_move:
                     classification = CLASSIFICATION_VERIFIED_BRILLIANT
@@ -218,24 +261,24 @@ class BrilliantClassifier:
             else (f"mated_in_{abs(mate_after)}" if (mate_after is not None and mate_after < 0) else "none")
         )
 
-        return {
-            "classification": classification,
-            "best_uci": best_uci,
-            "second_uci": second_uci,
-            "eval_before": eval_before_cp,
-            "mate_before": mate_before,
-            "eval_after": eval_after_cp,
-            "mate_after": mate_after,
-            "opp_best_move": opp_best_move,
-            "acceptance_eval": acceptance_eval,
-            "continuation": continuation,
-            "is_material_concession": is_material_concession,
-            "material_concession": is_material_concession,
-            "is_best_move": is_best_move,
-            "eval_drop_cp": eval_drop,
-            "score_after_cp": eval_after_cp,
-            "acceptance_score_cp": acceptance_eval,
-            "mate_status": mate_status,
-            "search_complete": search_complete,
-            "notes": "; ".join(notes) if notes else "Sound tactical sacrifice"
-        }
+        return self._normalized_result(
+            classification,
+            search_complete,
+            "; ".join(notes) if notes else "Sound tactical sacrifice",
+            best_uci=best_uci,
+            second_uci=second_uci,
+            eval_before=eval_before_cp,
+            mate_before=mate_before,
+            eval_after=eval_after_cp,
+            mate_after=mate_after,
+            opp_best_move=opp_best_move,
+            acceptance_eval=acceptance_eval,
+            continuation=continuation,
+            is_material_concession=is_material_concession,
+            material_concession=is_material_concession,
+            is_best_move=is_best_move,
+            eval_drop_cp=eval_drop,
+            score_after_cp=eval_after_cp,
+            acceptance_score_cp=acceptance_eval,
+            mate_status=mate_status,
+        )

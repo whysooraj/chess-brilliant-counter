@@ -1,19 +1,29 @@
+import io
 import logging
 import os
 import re
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Request
+import chess.pgn
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from src.app import BrilliantCounterApp
+from src.classifier import (
+    CLASSIFICATION_BORDERLINE,
+    CLASSIFICATION_HEURISTIC,
+    CLASSIFICATION_REJECTED,
+    CLASSIFICATION_UNVERIFIED,
+    CLASSIFICATION_VERIFIED_BRILLIANT,
+)
 from src.db import Database
 from src.engine import StockfishEngine
 from src.parser import parse_game
@@ -25,7 +35,13 @@ if not logger.handlers:
         format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
     )
 
-app = FastAPI(title="Chess.com Brilliant Counter Web")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    _get_jobs_db().fail_stale_jobs("Interrupted by server restart")
+    yield
+
+
+app = FastAPI(title="Chess.com Brilliant Counter Web", lifespan=lifespan)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "web" / "static")), name="static")
@@ -69,7 +85,8 @@ def _is_cancel_requested(job_id: str) -> bool:
 
 
 class AnalysisRequest(BaseModel):
-    username: str
+    username: Optional[str] = None
+    pgn: Optional[str] = None
     mode: str = "quick"  # "quick", "standard", or "full"
 
 
@@ -79,7 +96,35 @@ def _validate_job_id(job_id: str) -> str:
     return job_id
 
 
-def run_analysis_worker(job_id: str, username: str, mode: str):
+def _ingest_parsed_game(
+    app_instance: BrilliantCounterApp,
+    parsed: tuple,
+    archive_month: str = "pgn",
+) -> int:
+    game_rec, moves_list = parsed
+    game_rec["archive_month"] = archive_month
+    app_instance.db.insert_game(game_rec)
+    app_instance.db.insert_moves_batch(moves_list)
+
+    cands = [
+        (f"cand_{m['id']}", m["game_id"], m["id"], m["candidate_reason"])
+        for m in moves_list
+        if m["is_candidate"]
+    ]
+    if cands:
+        conn = app_instance.db.get_connection()
+        conn.executemany(
+            """
+            INSERT OR IGNORE INTO candidate_moves (id, game_id, move_id, reason, status)
+            VALUES (?, ?, ?, ?, 'pending')
+            """,
+            cands,
+        )
+        conn.commit()
+    return len(cands)
+
+
+def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Optional[str] = None):
     jobs_db = _get_jobs_db()
     app_instance: BrilliantCounterApp | None = None
     try:
@@ -87,72 +132,84 @@ def run_analysis_worker(job_id: str, username: str, mode: str):
             jobs_db.update_job(job_id, status="cancelled", message="Analysis cancelled by user.")
             return
 
-        jobs_db.update_job(
-            job_id,
-            status="syncing",
-            message=f"Fetching games from Chess.com for {username}...",
-        )
-        logger.info("job=%s event=sync_start username=%s mode=%s", job_id, username, mode)
-
-        db_path = str(BASE_DIR / "data" / f"user_{username}.db")
-        app_instance = BrilliantCounterApp(username=username, db_path=db_path)
-
-        archives = app_instance.downloader.fetch_archives_list()
-        if not archives:
-            jobs_db.update_job(
-                job_id,
-                status="failed",
-                error=f"Player '{username}' not found or has no games on Chess.com",
-            )
-            return
-
-        if mode == "quick":
-            archives = archives[-2:]
-        elif mode == "standard":
-            archives = archives[-6:]
-        # "full" keeps all archives without truncation
-
         total_games = 0
         total_candidates = 0
 
-        for i, arch in enumerate(archives):
-            if _is_cancel_requested(job_id):
-                jobs_db.update_job(job_id, status="cancelled", message="Analysis cancelled by user.")
-                logger.info("job=%s event=cancelled stage=sync", job_id)
-                return
+        if pgn is not None:
+            jobs_db.update_job(
+                job_id,
+                status="syncing",
+                message="Parsing uploaded PGN...",
+            )
+            logger.info("job=%s event=pgn_parse_start mode=%s", job_id, mode)
+            db_path = str(BASE_DIR / "data" / f"pgn_{job_id}.db")
+            app_instance = BrilliantCounterApp(username="", db_path=db_path)
 
-            jobs_db.update_job(job_id, message=f"Downloading archive {i + 1} of {len(archives)}...")
-            data = app_instance.downloader.fetch_archive_month(arch, force_refresh=(i == len(archives) - 1))
-            games = data.get("games", [])
-            parts = arch.strip("/").split("/")
-            month_str = f"{parts[-2]}-{parts[-1]}"
-
-            for g in games:
-                parsed = parse_game(g, target_username=username)
+            pgn_io = io.StringIO(pgn)
+            while True:
+                if _is_cancel_requested(job_id):
+                    jobs_db.update_job(job_id, status="cancelled", message="Analysis cancelled by user.")
+                    return
+                chess_game = chess.pgn.read_game(pgn_io)
+                if chess_game is None:
+                    break
+                target = chess_game.headers.get("White") or chess_game.headers.get("Black") or ""
+                parsed = parse_game({"pgn": str(chess_game)}, target_username=target)
                 if not parsed:
                     continue
-                game_rec, moves_list = parsed
-                game_rec["archive_month"] = month_str
-                app_instance.db.insert_game(game_rec)
-                app_instance.db.insert_moves_batch(moves_list)
-
-                cands = [
-                    (f"cand_{m['id']}", m["game_id"], m["id"], m["candidate_reason"])
-                    for m in moves_list
-                    if m["is_candidate"]
-                ]
-                if cands:
-                    conn = app_instance.db.get_connection()
-                    conn.executemany(
-                        """
-                        INSERT OR IGNORE INTO candidate_moves (id, game_id, move_id, reason, status)
-                        VALUES (?, ?, ?, ?, 'pending')
-                        """,
-                        cands,
-                    )
-                    conn.commit()
-                    total_candidates += len(cands)
+                total_candidates += _ingest_parsed_game(app_instance, parsed, archive_month="pgn")
                 total_games += 1
+
+            if total_games == 0:
+                jobs_db.update_job(
+                    job_id,
+                    status="failed",
+                    error="No valid chess games found in PGN",
+                )
+                return
+        else:
+            jobs_db.update_job(
+                job_id,
+                status="syncing",
+                message=f"Fetching games from Chess.com for {username}...",
+            )
+            logger.info("job=%s event=sync_start username=%s mode=%s", job_id, username, mode)
+
+            db_path = str(BASE_DIR / "data" / f"user_{username}.db")
+            app_instance = BrilliantCounterApp(username=username, db_path=db_path)
+
+            archives = app_instance.downloader.fetch_archives_list()
+            if not archives:
+                jobs_db.update_job(
+                    job_id,
+                    status="failed",
+                    error=f"Player '{username}' not found or has no games on Chess.com",
+                )
+                return
+
+            if mode == "quick":
+                archives = archives[-2:]
+            elif mode == "standard":
+                archives = archives[-6:]
+
+            for i, arch in enumerate(archives):
+                if _is_cancel_requested(job_id):
+                    jobs_db.update_job(job_id, status="cancelled", message="Analysis cancelled by user.")
+                    logger.info("job=%s event=cancelled stage=sync", job_id)
+                    return
+
+                jobs_db.update_job(job_id, message=f"Downloading archive {i + 1} of {len(archives)}...")
+                data = app_instance.downloader.fetch_archive_month(arch, force_refresh=(i == len(archives) - 1))
+                games = data.get("games", [])
+                parts = arch.strip("/").split("/")
+                month_str = f"{parts[-2]}-{parts[-1]}"
+
+                for g in games:
+                    parsed = parse_game(g, target_username=username)
+                    if not parsed:
+                        continue
+                    total_candidates += _ingest_parsed_game(app_instance, parsed, archive_month=month_str)
+                    total_games += 1
 
         jobs_db.update_job(
             job_id,
@@ -208,17 +265,17 @@ def run_analysis_worker(job_id: str, username: str, mode: str):
                     row["cand_id"],
                     row["game_id"],
                     row["move_id"],
-                    res["classification"],
+                    res.get("classification", CLASSIFICATION_UNVERIFIED),
                     row["player_rating"],
                     row["fen_before"],
                     row["uci"],
                     row["san"],
-                    res["best_uci"],
-                    res["eval_before"],
-                    res["eval_after"],
-                    res["acceptance_eval"],
-                    res["continuation"],
-                    res["notes"],
+                    res.get("best_uci"),
+                    res.get("eval_before"),
+                    res.get("eval_after"),
+                    res.get("acceptance_eval"),
+                    res.get("continuation", ""),
+                    res.get("notes", ""),
                 ),
             )
             conn.execute("UPDATE candidate_moves SET status = 'completed' WHERE id = ?", (row["cand_id"],))
@@ -231,10 +288,12 @@ def run_analysis_worker(job_id: str, username: str, mode: str):
             )
 
         confirmed = conn.execute(
-            "SELECT COUNT(*) FROM verified_brilliants WHERE classification = 'brilliant'"
+            "SELECT COUNT(*) FROM verified_brilliants WHERE classification = ?",
+            (CLASSIFICATION_VERIFIED_BRILLIANT,),
         ).fetchone()[0]
         borderline = conn.execute(
-            "SELECT COUNT(*) FROM verified_brilliants WHERE classification = 'borderline'"
+            "SELECT COUNT(*) FROM verified_brilliants WHERE classification = ?",
+            (CLASSIFICATION_BORDERLINE,),
         ).fetchone()[0]
         brilliants = [
             dict(r)
@@ -246,9 +305,10 @@ def run_analysis_worker(job_id: str, username: str, mode: str):
                 FROM verified_brilliants v
                 JOIN moves m ON v.move_id = m.id
                 JOIN games g ON v.game_id = g.id
-                WHERE v.classification = 'brilliant'
+                WHERE v.classification = ?
                 ORDER BY g.date DESC
-                """
+                """,
+                (CLASSIFICATION_VERIFIED_BRILLIANT,),
             ).fetchall()
         ]
 
@@ -291,11 +351,22 @@ def health():
 
 @app.post("/api/analyze", status_code=202)
 def start_analysis(req: AnalysisRequest):
-    username = req.username.strip().lower()
-    if not re.fullmatch(r"[a-z0-9_-]{1,64}", username):
-        raise HTTPException(status_code=400, detail="Invalid username")
     if req.mode not in ("quick", "standard", "full"):
         raise HTTPException(status_code=400, detail="Invalid mode; expected quick, standard, or full")
+
+    pgn_text: Optional[str] = None
+    username: Optional[str] = None
+
+    if req.pgn is not None:
+        pgn_text = req.pgn.strip()
+        if not pgn_text:
+            raise HTTPException(status_code=400, detail="PGN cannot be empty")
+    elif req.username is not None:
+        username = req.username.strip().lower()
+        if not re.fullmatch(r"[a-z0-9_-]{1,64}", username):
+            raise HTTPException(status_code=400, detail="Invalid username")
+    else:
+        raise HTTPException(status_code=400, detail="Either username or pgn must be provided")
 
     jobs_db = _get_jobs_db()
     if jobs_db.count_active_jobs() >= MAX_ACTIVE_JOBS:
@@ -303,9 +374,9 @@ def start_analysis(req: AnalysisRequest):
 
     job_id = str(uuid.uuid4())
     jobs_db.create_job(job_id, username, req.mode)
-    logger.info("job=%s event=queued username=%s mode=%s", job_id, username, req.mode)
+    logger.info("job=%s event=queued username=%s source=%s mode=%s", job_id, username, "pgn" if pgn_text else "chesscom", req.mode)
 
-    _executor.submit(run_analysis_worker, job_id, username, req.mode)
+    _executor.submit(run_analysis_worker, job_id, username, req.mode, pgn_text)
     return {"job_id": job_id, "status": "queued"}
 
 
@@ -316,6 +387,48 @@ def get_status(job_id: str):
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
     return job
+
+
+@app.get("/api/results/{job_id}")
+def get_results(
+    job_id: str,
+    page: int = Query(1, ge=1),
+    page_size: int = Query(25, ge=1, le=100),
+):
+    _validate_job_id(job_id)
+    job = _get_jobs_db().get_job(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    results = job.get("results", [])
+    counts = {
+        CLASSIFICATION_VERIFIED_BRILLIANT: 0,
+        CLASSIFICATION_BORDERLINE: 0,
+        CLASSIFICATION_REJECTED: 0,
+        CLASSIFICATION_UNVERIFIED: 0,
+        CLASSIFICATION_HEURISTIC: 0,
+    }
+    for r in results:
+        cls = r.get("classification")
+        if cls in counts:
+            counts[cls] += 1
+
+    start = (page - 1) * page_size
+    items = results[start : start + page_size]
+
+    return {
+        "job_id": job["job_id"],
+        "username": job["username"],
+        "mode": job["mode"],
+        "status": job["status"],
+        "total_games": job["total_games"],
+        "total_candidates": job["total_candidates"],
+        "page": page,
+        "page_size": page_size,
+        "total_results": len(results),
+        "counts": counts,
+        "results": items,
+    }
 
 
 @app.post("/api/jobs/{job_id}/cancel")
