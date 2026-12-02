@@ -89,7 +89,11 @@ def _get_worker_engine() -> StockfishEngine:
 
 
 def _is_cancel_requested(job_id: str) -> bool:
-    job = _get_jobs_db().get_job(job_id)
+    jobs_db = _get_jobs_db()
+    try:
+        job = jobs_db.get_job(job_id)
+    finally:
+        jobs_db.close()
     return bool(job and job.get("cancel_requested"))
 
 
@@ -403,7 +407,11 @@ def start_analysis(req: AnalysisRequest):
 @app.get("/api/status/{job_id}")
 def get_status(job_id: str):
     _validate_job_id(job_id)
-    job = _get_jobs_db().get_job(job_id)
+    jobs_db = _get_jobs_db()
+    try:
+        job = jobs_db.get_job(job_id)
+    finally:
+        jobs_db.close()
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
     return job
@@ -416,7 +424,11 @@ def get_results(
     page_size: int = Query(25, ge=1, le=100),
 ):
     _validate_job_id(job_id)
-    job = _get_jobs_db().get_job(job_id)
+    jobs_db = _get_jobs_db()
+    try:
+        job = jobs_db.get_job(job_id)
+    finally:
+        jobs_db.close()
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
 
@@ -455,21 +467,24 @@ def get_results(
 def cancel_job(job_id: str):
     _validate_job_id(job_id)
     jobs_db = _get_jobs_db()
-    job = jobs_db.get_job(job_id)
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found")
+    try:
+        job = jobs_db.get_job(job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found")
 
-    if job["status"] in ("completed", "failed", "cancelled"):
-        return {"job_id": job_id, "status": job["status"]}
+        if job["status"] in ("completed", "failed", "cancelled"):
+            return {"job_id": job_id, "status": job["status"]}
 
-    if job["status"] == "queued":
-        jobs_db.update_job(
-            job_id,
-            cancel_requested=True,
-            status="cancelled",
-            message="Analysis cancelled by user.",
-        )
-        return {"job_id": job_id, "status": "cancelled"}
+        if job["status"] == "queued":
+            jobs_db.update_job(
+                job_id,
+                cancel_requested=True,
+                status="cancelled",
+                message="Analysis cancelled by user.",
+            )
+            return {"job_id": job_id, "status": "cancelled"}
 
-    jobs_db.update_job(job_id, cancel_requested=True)
-    return {"job_id": job_id, "status": job["status"], "cancel_requested": True}
+        jobs_db.update_job(job_id, cancel_requested=True)
+        return {"job_id": job_id, "status": job["status"], "cancel_requested": True}
+    finally:
+        jobs_db.close()

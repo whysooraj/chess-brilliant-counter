@@ -349,3 +349,75 @@ def test_migration_from_pre_job_id_schema(tmp_path):
         assert "job_id" in vb_cols
     finally:
         db.close_all()
+
+
+def test_status_results_cancel_close_connections_on_all_paths(tmp_path, monkeypatch):
+    import web.server as server
+    from fastapi.testclient import TestClient
+
+    jobs_db = Database(str(tmp_path / "jobs.db"))
+    monkeypatch.setattr(server, "_jobs_db", jobs_db)
+
+    try:
+        jobs_db.create_job("job-queued", "alice", "quick")
+        jobs_db.create_job("job-done", "alice", "quick")
+        jobs_db.update_job("job-done", status="completed")
+        jobs_db.close()
+        assert len(jobs_db._connections) == 0
+
+        client = TestClient(server.app, raise_server_exceptions=False)
+        # Success paths
+        assert client.get("/api/status/job-queued").status_code == 200
+        assert len(jobs_db._connections) == 0
+
+        assert client.get("/api/results/job-done").status_code == 200
+        assert len(jobs_db._connections) == 0
+
+        # Early return: 404
+        assert client.get("/api/status/missing-job").status_code == 404
+        assert len(jobs_db._connections) == 0
+
+        assert client.get("/api/results/missing-job").status_code == 404
+        assert len(jobs_db._connections) == 0
+
+        assert client.post("/api/jobs/missing-job/cancel").status_code == 404
+        assert len(jobs_db._connections) == 0
+
+        # Early return: already terminal
+        resp = client.post("/api/jobs/job-done/cancel")
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "completed"
+        assert len(jobs_db._connections) == 0
+
+        # Success: cancel queued job
+        resp = client.post("/api/jobs/job-queued/cancel")
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "cancelled"
+        assert len(jobs_db._connections) == 0
+
+        # Error path: 400 invalid job_id
+        assert client.get("/api/status/bad!id").status_code == 400
+        assert len(jobs_db._connections) == 0
+
+        assert client.get("/api/results/bad!id").status_code == 400
+        assert len(jobs_db._connections) == 0
+
+        assert client.post("/api/jobs/bad!id/cancel").status_code == 400
+        assert len(jobs_db._connections) == 0
+
+        # Error path: DB error
+        def boom(_job_id):
+            jobs_db.get_connection()
+            raise RuntimeError("db failure")
+
+        monkeypatch.setattr(jobs_db, "get_job", boom)
+        assert client.get("/api/status/job-queued").status_code == 500
+        assert len(jobs_db._connections) == 0
+
+        assert client.get("/api/results/job-queued").status_code == 500
+        assert len(jobs_db._connections) == 0
+
+        assert client.post("/api/jobs/job-queued/cancel").status_code == 500
+        assert len(jobs_db._connections) == 0
+    finally:
+        jobs_db.close_all()
