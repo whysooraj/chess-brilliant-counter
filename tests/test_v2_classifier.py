@@ -40,7 +40,7 @@ class TestChessBrilliantV2(unittest.TestCase):
         move_uci = "b3b8"
         self.assertTrue(chess.Move.from_uci(move_uci) in board.legal_moves)
         res = self.classifier.verify_candidate(self.engine, fen, move_uci, player_rating=1500)
-        self.assertEqual(res["classification"], "brilliant")
+        self.assertEqual(res["classification"], "engine_verified_brilliant")
         self.assertTrue(res["is_material_concession"])
 
     def test_forced_only_legal_move_rejected(self):
@@ -80,7 +80,7 @@ class TestChessBrilliantV2(unittest.TestCase):
         board = chess.Board(fen)
         move_uci = "c1c8"
         res = self.classifier.verify_candidate(self.engine, fen, move_uci, player_rating=1500)
-        self.assertNotEqual(res["classification"], "brilliant", "Already crushing positions must not yield Brilliant (!!)")
+        self.assertNotEqual(res["classification"], "engine_verified_brilliant", "Already crushing positions must not yield Brilliant (!!)")
 
     def test_best_move_not_sacrifice_rejected(self):
         # Best move is quiet castling O-O. Not a sacrifice!
@@ -167,6 +167,88 @@ class TestChessBrilliantV2(unittest.TestCase):
         board = chess.Board(fen)
         res = self.classifier.verify_candidate(self.engine, fen, "b2b3")
         self.assertTrue(res["is_material_concession"], "Leaving hanging bishop without capturing must flag concession")
+
+    def test_incomplete_acceptance_search_not_brilliant(self):
+        class FakeEngineIncomplete:
+            def evaluate_position(self, fen, time_limit=0.4, multipv=1):
+                if multipv > 1:
+                    return {
+                        "multipv_lines": [
+                            {"best_move": "b5c6", "score_cp": 150, "mate_score": None},
+                            {"best_move": "a2a3", "score_cp": 20, "mate_score": None},
+                        ]
+                    }
+                return {"score_cp": None, "mate_score": None}
+
+            def evaluate_specific_move(self, fen, move_uci, time_limit=0.4):
+                return {
+                    "player_score_cp": 150,
+                    "player_mate_score": None,
+                    "opp_best_move": "b7c6",
+                    "pv": "b7c6",
+                }
+
+        fen = "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4"
+        res = self.classifier.verify_candidate(FakeEngineIncomplete(), fen, "b5c6")
+        self.assertFalse(res["search_complete"])
+        self.assertEqual(res["classification"], "rejected")
+
+    def test_structured_evidence_fields_present(self):
+        fen = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 1"
+        res = self.classifier.verify_candidate(self.engine, fen, "c4f7")
+        for key in (
+            "classification",
+            "material_concession",
+            "is_best_move",
+            "eval_drop_cp",
+            "score_after_cp",
+            "acceptance_score_cp",
+            "mate_status",
+            "search_complete",
+            "notes",
+        ):
+            self.assertIn(key, res)
+
+    def test_pgn_export_reconstructs_full_game(self):
+        import io
+        import chess.pgn
+        from src.app import BrilliantCounterApp
+
+        sample_pgn = (
+            '[Event "Live Chess"]\n'
+            '[Site "Chess.com"]\n'
+            '[White "whysooraj"]\n'
+            '[Black "opponent"]\n'
+            '[Result "1-0"]\n\n'
+            '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Bxf7+ Kxf7 1-0\n'
+        )
+        row = {
+            "pgn": sample_pgn,
+            "ply": 7,
+            "move_uci": "c4f7",
+            "move_san": "Bxf7+",
+            "eval_after": 120,
+            "continuation": "Kxf7",
+            "date": "2026-01-01",
+            "color": "white",
+            "opponent_username": "opponent",
+            "fen_before": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        }
+        annotated = BrilliantCounterApp._build_annotated_pgn(row, "whysooraj")
+        parsed = chess.pgn.read_game(io.StringIO(annotated))
+        self.assertIsNotNone(parsed)
+        node = parsed
+        for _ in range(7):
+            node = node.variation(0)
+        self.assertEqual(node.move.uci(), "c4f7")
+        self.assertIn(chess.pgn.NAG_BRILLIANT_MOVE, node.nags)
+        self.assertIn("Engine-verified brilliant candidate", node.comment)
+
+        # Fallback when original PGN is unavailable
+        row_no_pgn = dict(row, pgn=None)
+        fallback = BrilliantCounterApp._build_annotated_pgn(row_no_pgn, "whysooraj")
+        self.assertIn("Position Study (Original PGN Unavailable)", fallback)
+
 
 if __name__ == "__main__":
     unittest.main()

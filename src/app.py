@@ -3,9 +3,13 @@ import sys
 import time
 import argparse
 import csv
+import io
 import json
+import tempfile
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
+
+import chess.pgn
 
 from rich.console import Console
 from rich.table import Table
@@ -16,7 +20,12 @@ from .db import Database
 from .downloader import ChessComDownloader
 from .parser import parse_game
 from .engine import StockfishEngine
-from .classifier import BrilliantClassifier
+from .classifier import (
+    BrilliantClassifier,
+    CLASSIFICATION_VERIFIED_BRILLIANT,
+    CLASSIFICATION_BORDERLINE,
+    CLASSIFICATION_REJECTED,
+)
 
 console = Console()
 
@@ -184,8 +193,18 @@ class BrilliantCounterApp:
             total_games = conn.execute("SELECT COUNT(*) FROM games").fetchone()[0]
             total_my_moves = conn.execute("SELECT COUNT(*) FROM moves WHERE is_player_move = 1").fetchone()[0]
             total_cand = conn.execute("SELECT COUNT(*) FROM candidate_moves").fetchone()[0]
-            confirmed = conn.execute("SELECT COUNT(*) FROM verified_brilliants WHERE classification = 'brilliant'").fetchone()[0]
-            borderline = conn.execute("SELECT COUNT(*) FROM verified_brilliants WHERE classification = 'borderline'").fetchone()[0]
+            verified_candidate_count = conn.execute(
+                "SELECT COUNT(*) FROM verified_brilliants WHERE classification IN (?, 'brilliant')",
+                (CLASSIFICATION_VERIFIED_BRILLIANT,),
+            ).fetchone()[0]
+            borderline_count = conn.execute(
+                "SELECT COUNT(*) FROM verified_brilliants WHERE classification IN (?, 'borderline')",
+                (CLASSIFICATION_BORDERLINE,),
+            ).fetchone()[0]
+            rejected_count = conn.execute(
+                "SELECT COUNT(*) FROM verified_brilliants WHERE classification = ?",
+                (CLASSIFICATION_REJECTED,),
+            ).fetchone()[0]
 
             cur = conn.execute("""
                 SELECT v.classification, v.move_san, v.eval_after, v.continuation,
@@ -194,9 +213,9 @@ class BrilliantCounterApp:
                 FROM verified_brilliants v
                 JOIN moves m ON v.move_id = m.id
                 JOIN games g ON v.game_id = g.id
-                WHERE v.classification = 'brilliant'
+                WHERE v.classification IN (?, 'brilliant')
                 ORDER BY g.date DESC
-            """)
+            """, (CLASSIFICATION_VERIFIED_BRILLIANT,))
             brilliants = cur.fetchall()
 
         console.print("\n")
@@ -205,10 +224,11 @@ class BrilliantCounterApp:
         console.print(f"[bold]Games processed:[/] {total_games}")
         console.print(f"[bold]My moves analysed:[/] {total_my_moves}")
         console.print(f"[bold]Sacrifice candidates evaluated:[/] {total_cand}")
-        console.print(f"[bold green]Brilliant moves confirmed:[/] {confirmed}")
-        console.print(f"[bold yellow]Borderline candidates:[/] {borderline}\n")
+        console.print(f"[bold green]Engine-verified brilliant candidates (by project rules):[/] {verified_candidate_count}")
+        console.print(f"[bold yellow]Borderline candidates:[/] {borderline_count}")
+        console.print(f"[bold red]Rejected candidates:[/] {rejected_count}\n")
 
-        table = Table(title="Confirmed Brilliant Moves (Locally Estimated Chess.com-Style)", show_header=True, header_style="bold magenta")
+        table = Table(title="Engine-Verified Brilliant Candidates (Project Rules)", show_header=True, header_style="bold magenta")
         table.add_column("Date", style="dim", width=12)
         table.add_column("Opponent", width=16)
         table.add_column("Color", width=6)
@@ -231,7 +251,65 @@ class BrilliantCounterApp:
 
         console.print(table)
 
-    def export_data(self):
+    @staticmethod
+    def _atomic_write_text(target_path: Path, content: str) -> None:
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(dir=str(target_path.parent), prefix=f".{target_path.name}.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(content)
+            os.replace(tmp_name, target_path)
+        except Exception:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+            raise
+
+    @staticmethod
+    def _build_annotated_pgn(row: Dict[str, Any], username: str) -> str:
+        comment = (
+            f"Engine-verified brilliant candidate: {row['move_san']} ({row['move_uci']}), "
+            f"Eval: {row['eval_after']} cp. Continuation: {row.get('continuation') or ''}"
+        ).strip()
+
+        raw_pgn = row.get("pgn")
+        if raw_pgn:
+            game = chess.pgn.read_game(io.StringIO(raw_pgn))
+            if game is not None:
+                target_ply = row.get("ply")
+                target_uci = row.get("move_uci")
+                node = game
+                ply_idx = 0
+                matched_node = None
+                while node.variations:
+                    next_node = node.variation(0)
+                    ply_idx += 1
+                    if (target_ply is not None and ply_idx == target_ply) or (
+                        target_ply is None and next_node.move.uci() == target_uci
+                    ):
+                        if next_node.move.uci() == target_uci:
+                            matched_node = next_node
+                            break
+                    node = next_node
+                if matched_node is not None:
+                    matched_node.nags.add(chess.pgn.NAG_BRILLIANT_MOVE)
+                    matched_node.comment = f"{matched_node.comment} | {comment}".strip(" |") if matched_node.comment else comment
+                    exporter = chess.pgn.StringExporter(headers=True, variations=True, comments=True)
+                    return game.accept(exporter) + "\n\n"
+
+        # Fallback: clearly labelled position-study PGN when original game cannot be reconstructed
+        white = row["opponent_username"] if row["color"] == "black" else username
+        black = username if row["color"] == "black" else row["opponent_username"]
+        return (
+            f'[Event "Position Study (Original PGN Unavailable)"]\n'
+            f'[Date "{row["date"]}"]\n'
+            f'[White "{white}"]\n'
+            f'[Black "{black}"]\n'
+            f'[FEN "{row["fen_before"]}"]\n'
+            f'[SetUp "1"]\n\n'
+            f'1. {row["move_san"]} $3 {{ {comment} }} *\n\n'
+        )
+
+    def export_data(self, output_dir: Optional[str] = None):
         with self.db.get_connection() as conn:
             cur = conn.execute("""
                 SELECT v.id, v.classification, v.move_san, v.move_uci, v.eval_before, v.eval_after,
@@ -240,40 +318,36 @@ class BrilliantCounterApp:
                 FROM verified_brilliants v
                 JOIN moves m ON v.move_id = m.id
                 JOIN games g ON v.game_id = g.id
-                WHERE v.classification IN ('brilliant', 'borderline')
+                WHERE v.classification IN (?, ?, 'brilliant', 'borderline')
                 ORDER BY g.date DESC
-            """)
+            """, (CLASSIFICATION_VERIFIED_BRILLIANT, CLASSIFICATION_BORDERLINE))
             rows = [dict(r) for r in cur.fetchall()]
 
-        project_root = Path(__file__).resolve().parent.parent
+        out_root = Path(output_dir) if output_dir else Path(__file__).resolve().parent.parent
+        out_root.mkdir(parents=True, exist_ok=True)
 
         # Export CSV
-        csv_path = project_root / "brilliants.csv"
+        csv_path = out_root / "brilliants.csv"
         fieldnames = ["classification", "date", "opponent_username", "color", "move_number", "move_san", "move_uci", "eval_before", "eval_after", "continuation", "notes", "url", "fen_before"]
-        with open(csv_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
-            writer.writeheader()
-            for r in rows:
-                writer.writerow(r)
+        csv_buf = io.StringIO()
+        writer = csv.DictWriter(csv_buf, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for r in rows:
+            writer.writerow(r)
+        self._atomic_write_text(csv_path, csv_buf.getvalue())
 
         # Export JSON
-        json_path = project_root / "analysis.json"
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(rows, f, indent=2)
+        json_path = out_root / "analysis.json"
+        self._atomic_write_text(json_path, json.dumps(rows, indent=2))
 
         # Export PGN
-        pgn_path = project_root / "brilliants.pgn"
-        with open(pgn_path, "w", encoding="utf-8") as f:
-            for r in rows:
-                if r["classification"] == "brilliant":
-                    f.write(f"[Event \"Chess.com Brilliant Move\"]\n")
-                    f.write(f"[Date \"{r['date']}\"]\n")
-                    f.write(f"[White \"{r['opponent_username'] if r['color'] == 'black' else self.username}\"]\n")
-                    f.write(f"[Black \"{self.username if r['color'] == 'black' else r['opponent_username']}\"]\n")
-                    f.write(f"[FEN \"{r['fen_before']}\"]\n")
-                    f.write(f"[SetUp \"1\"]\n")
-                    f.write(f"[Comment \"Move: {r['move_san']} ({r['move_uci']}), Eval: {r['eval_after']}\"]\n\n")
-                    f.write(f"1. {r['move_san']} {{ {r['continuation']} }} *\n\n")
+        pgn_path = out_root / "brilliants.pgn"
+        pgn_chunks = [
+            self._build_annotated_pgn(r, self.username)
+            for r in rows
+            if r["classification"] in (CLASSIFICATION_VERIFIED_BRILLIANT, "brilliant")
+        ]
+        self._atomic_write_text(pgn_path, "".join(pgn_chunks))
 
         console.print(f"[green]✓ Exported:[/] {csv_path}, {json_path}, {pgn_path}")
 

@@ -1,7 +1,8 @@
+import json
 import sqlite3
 import threading
 from pathlib import Path
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Set
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS games (
@@ -95,10 +96,33 @@ CREATE TABLE IF NOT EXISTS processing_jobs (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS jobs (
+    job_id TEXT PRIMARY KEY,
+    username TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'queued',
+    progress INTEGER NOT NULL DEFAULT 0,
+    message TEXT DEFAULT '',
+    error TEXT,
+    total_games INTEGER NOT NULL DEFAULT 0,
+    total_candidates INTEGER NOT NULL DEFAULT 0,
+    pending_count INTEGER NOT NULL DEFAULT 0,
+    processed_count INTEGER NOT NULL DEFAULT 0,
+    verified_candidate_count INTEGER NOT NULL DEFAULT 0,
+    borderline_count INTEGER NOT NULL DEFAULT 0,
+    confirmed_brilliants INTEGER NOT NULL DEFAULT 0,
+    borderline_candidates INTEGER NOT NULL DEFAULT 0,
+    results_json TEXT DEFAULT '[]',
+    cancel_requested INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE INDEX IF NOT EXISTS idx_games_status ON games(status);
 CREATE INDEX IF NOT EXISTS idx_moves_game_id ON moves(game_id);
 CREATE INDEX IF NOT EXISTS idx_moves_candidate ON moves(is_candidate, is_player_move);
 CREATE INDEX IF NOT EXISTS idx_candidates_status ON candidate_moves(status);
+CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status);
 """
 
 class Database:
@@ -106,26 +130,51 @@ class Database:
         self.db_path = Path(db_path).resolve()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._local = threading.local()
+        self._lock = threading.Lock()
+        self._connections: Set[sqlite3.Connection] = set()
         self.init_db()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close_all()
 
     def get_connection(self):
         conn = getattr(self._local, "conn", None)
         if conn is None:
-            conn = sqlite3.connect(str(self.db_path))
+            conn = sqlite3.connect(str(self.db_path), timeout=30.0)
             conn.row_factory = sqlite3.Row
             conn.execute("PRAGMA journal_mode=WAL;")
             conn.execute("PRAGMA synchronous=NORMAL;")
+            conn.execute("PRAGMA busy_timeout=5000;")
+            conn.execute("PRAGMA foreign_keys=ON;")
             self._local.conn = conn
+            with self._lock:
+                self._connections.add(conn)
         return conn
 
     def close(self):
         conn = getattr(self._local, "conn", None)
-        if conn:
+        if conn is not None:
+            with self._lock:
+                self._connections.discard(conn)
             try:
                 conn.close()
             except Exception:
                 pass
             self._local.conn = None
+
+    def close_all(self):
+        with self._lock:
+            conns = list(self._connections)
+            self._connections.clear()
+        for conn in conns:
+            try:
+                conn.close()
+            except Exception:
+                pass
+        self._local.conn = None
 
     def init_db(self):
         conn = self.get_connection()
@@ -198,3 +247,54 @@ class Database:
         conn = self.get_connection()
         cur = conn.execute("SELECT * FROM engine_analyses WHERE fen = ?", (fen,))
         return cur.fetchone()
+
+    def create_job(self, job_id: str, username: str, mode: str, message: str = "Job queued...") -> Dict[str, Any]:
+        conn = self.get_connection()
+        conn.execute(
+            """
+            INSERT INTO jobs (job_id, username, mode, status, message)
+            VALUES (?, ?, ?, 'queued', ?)
+            """,
+            (job_id, username, mode, message),
+        )
+        conn.commit()
+        return self.get_job(job_id)
+
+    def get_job(self, job_id: str) -> Optional[Dict[str, Any]]:
+        conn = self.get_connection()
+        row = conn.execute("SELECT * FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        d["results"] = json.loads(d.pop("results_json", "[]") or "[]")
+        d["cancel_requested"] = bool(d.get("cancel_requested", 0))
+        return d
+
+    def update_job(self, job_id: str, **fields: Any):
+        if not fields:
+            return
+        if "results" in fields:
+            fields["results_json"] = json.dumps(fields.pop("results"))
+        if "cancel_requested" in fields:
+            fields["cancel_requested"] = 1 if fields["cancel_requested"] else 0
+        allowed = {
+            "status", "progress", "message", "error",
+            "total_games", "total_candidates", "pending_count", "processed_count",
+            "verified_candidate_count", "borderline_count", "confirmed_brilliants",
+            "borderline_candidates", "results_json", "cancel_requested",
+        }
+        updates = {k: v for k, v in fields.items() if k in allowed}
+        if not updates:
+            return
+        set_clause = ", ".join(f"{k} = ?" for k in updates) + ", updated_at = CURRENT_TIMESTAMP"
+        values = list(updates.values()) + [job_id]
+        conn = self.get_connection()
+        conn.execute(f"UPDATE jobs SET {set_clause} WHERE job_id = ?", values)
+        conn.commit()
+
+    def count_active_jobs(self) -> int:
+        conn = self.get_connection()
+        row = conn.execute(
+            "SELECT COUNT(*) FROM jobs WHERE status IN ('queued', 'syncing', 'analyzing')"
+        ).fetchone()
+        return int(row[0]) if row else 0

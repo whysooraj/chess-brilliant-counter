@@ -2,6 +2,18 @@ from typing import Dict, Any, Tuple, Optional, List
 import chess
 from .see import see_move, see_square, PIECE_VALUES
 
+CLASSIFICATION_VERIFIED_BRILLIANT = "engine_verified_brilliant"
+CLASSIFICATION_BORDERLINE = "borderline_candidate"
+CLASSIFICATION_REJECTED = "rejected"
+CLASSIFICATION_HEURISTIC = "heuristic_candidate"
+
+VALID_CLASSIFICATIONS = frozenset({
+    CLASSIFICATION_VERIFIED_BRILLIANT,
+    CLASSIFICATION_BORDERLINE,
+    CLASSIFICATION_REJECTED,
+    CLASSIFICATION_HEURISTIC,
+})
+
 class BrilliantClassifier:
     """
     Chess.com-style Genuine Brilliant Move Classifier:
@@ -37,13 +49,14 @@ class BrilliantClassifier:
         move = chess.Move.from_uci(move_uci)
 
         if move not in board.legal_moves:
-            return {"classification": "rejected", "notes": "Illegal move"}
+            return {"classification": CLASSIFICATION_REJECTED, "search_complete": True, "notes": "Illegal move"}
 
         is_forced_move = board.legal_moves.count() == 1
         if self.exclude_forced_moves and is_forced_move:
             return {
-                "classification": "rejected",
+                "classification": CLASSIFICATION_REJECTED,
                 "is_forced_move": True,
+                "search_complete": True,
                 "notes": "Forced only legal move; not a brilliant sacrifice",
             }
 
@@ -79,7 +92,7 @@ class BrilliantClassifier:
 
         if not pv_lines:
             board.pop()
-            return {"classification": "rejected", "notes": "Engine evaluation failed"}
+            return {"classification": CLASSIFICATION_REJECTED, "search_complete": False, "notes": "Engine evaluation failed"}
 
         best_line = pv_lines[0]
         best_uci = best_line["best_move"]
@@ -102,7 +115,10 @@ class BrilliantClassifier:
         # Tolerances based on rating
         max_cp_drop = 35 if player_rating < 1200 else (25 if player_rating < 1600 else 15)
         is_best_move = (move_uci == best_uci)
-        near_best = is_best_move or (eval_drop <= max_cp_drop and eval_after_cp >= -50)
+        near_best = is_best_move or (
+            eval_drop <= max_cp_drop
+            and ((eval_after_cp is not None and eval_after_cp >= -50) or (mate_after is not None and mate_after > 0))
+        )
 
         # Filter: Already completely winning before move (unless move delivers/forces mate)
         already_crushing = False
@@ -138,6 +154,7 @@ class BrilliantClassifier:
                     capture_moves_to_test.append(cand_cap)
 
         # Evaluate acceptance lines with deepened search for ambiguous positions
+        search_complete = True
         for cap_move in capture_moves_to_test:
             if cap_move in board.legal_moves and board.is_capture(cap_move):
                 board.push(cap_move)
@@ -145,8 +162,14 @@ class BrilliantClassifier:
                 cap_eval_res = engine.evaluate_position(board.fen(), time_limit=0.5)
                 board.pop()
 
-                player_score_if_accepted = cap_eval_res["score_cp"] if cap_eval_res["score_cp"] is not None else 0
-                player_mate_if_accepted = cap_eval_res["mate_score"] if cap_eval_res["mate_score"] is not None else None
+                raw_cp = cap_eval_res.get("score_cp")
+                raw_mate = cap_eval_res.get("mate_score")
+                if raw_cp is None and raw_mate is None:
+                    search_complete = False
+                    continue
+
+                player_score_if_accepted = raw_cp if raw_cp is not None else 0
+                player_mate_if_accepted = raw_mate
 
                 # Keep track of worst case for player (opponent's best rebuttal)
                 if player_score_if_accepted < worst_player_score_after_acceptance:
@@ -162,9 +185,11 @@ class BrilliantClassifier:
 
         board.pop()
 
-        classification = "rejected"
+        classification = CLASSIFICATION_REJECTED
         notes = []
 
+        if not search_complete:
+            notes.append("Acceptance search incomplete")
         if not is_material_concession:
             notes.append("No verified material sacrifice occurred via SEE")
         if not near_best:
@@ -176,17 +201,22 @@ class BrilliantClassifier:
         if already_crushing:
             notes.append(f"Position was already crushing before move (eval={eval_before_cp})")
 
-        if is_material_concession and near_best and is_sound_after and not acceptance_refutes_sacrifice:
+        if search_complete and is_material_concession and near_best and is_sound_after and not acceptance_refutes_sacrifice:
             if not already_crushing:
                 if is_best_move:
-                    classification = "brilliant"
-                    notes.append("Engine-supported sacrifice candidate; awaiting human review")
+                    classification = CLASSIFICATION_VERIFIED_BRILLIANT
+                    notes.append("Engine-verified brilliant candidate by project rules")
                 else:
-                    classification = "borderline"
+                    classification = CLASSIFICATION_BORDERLINE
                     notes.append("Near-best genuine sacrifice within rating tolerance")
             else:
-                classification = "borderline"
+                classification = CLASSIFICATION_BORDERLINE
                 notes.append("Sacrifice played in already winning position")
+
+        mate_status = (
+            f"mate_in_{mate_after}" if (mate_after is not None and mate_after > 0)
+            else (f"mated_in_{abs(mate_after)}" if (mate_after is not None and mate_after < 0) else "none")
+        )
 
         return {
             "classification": classification,
@@ -200,6 +230,12 @@ class BrilliantClassifier:
             "acceptance_eval": acceptance_eval,
             "continuation": continuation,
             "is_material_concession": is_material_concession,
+            "material_concession": is_material_concession,
             "is_best_move": is_best_move,
+            "eval_drop_cp": eval_drop,
+            "score_after_cp": eval_after_cp,
+            "acceptance_score_cp": acceptance_eval,
+            "mate_status": mate_status,
+            "search_complete": search_complete,
             "notes": "; ".join(notes) if notes else "Sound tactical sacrifice"
         }

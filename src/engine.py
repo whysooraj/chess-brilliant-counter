@@ -1,4 +1,6 @@
+import logging
 import os
+import sqlite3
 import subprocess
 import time
 import hashlib
@@ -6,6 +8,8 @@ from pathlib import Path
 from typing import Optional, Dict, Any, List, Tuple
 import chess
 import chess.engine
+
+logger = logging.getLogger(__name__)
 
 class EngineStateError(RuntimeError):
     """Raised when the engine state (transposition table) cannot be reset or verified."""
@@ -34,6 +38,8 @@ class StockfishEngine:
         self._start_engine()
         self.cache_hits = 0
         self.cache_misses = 0
+        self.cache_read_errors = 0
+        self.cache_write_errors = 0
 
     @staticmethod
     def _compute_engine_version(binary_path: str) -> str:
@@ -73,8 +79,8 @@ class StockfishEngine:
         if self.engine:
             try:
                 self.engine.quit()
-            except Exception:
-                pass
+            except (chess.engine.EngineError, OSError) as exc:
+                logger.warning("Engine quit failed: %s", exc)
         self.engine = chess.engine.SimpleEngine.popen_uci(self.binary_path)
         self.engine.configure({
             "Threads": self.threads,
@@ -94,8 +100,8 @@ class StockfishEngine:
         if self.engine:
             try:
                 self.engine.quit()
-            except Exception:
-                pass
+            except (chess.engine.EngineError, OSError) as exc:
+                logger.warning("Engine quit failed: %s", exc)
             self.engine = None
 
     def restart_if_needed(self):
@@ -156,8 +162,9 @@ class StockfishEngine:
                         "pv": row["pv"],
                         "multipv_lines": mpv_lines
                     }
-            except Exception:
-                pass
+            except (sqlite3.Error, ValueError) as exc:
+                self.cache_read_errors = getattr(self, "cache_read_errors", 0) + 1
+                logger.warning("Cache read failed key=%s: %s", cache_key[:12], exc)
 
         self.cache_misses += 1
         self.restart_if_needed()
@@ -225,8 +232,9 @@ class StockfishEngine:
                     json.dumps(pv_lines)
                 ))
                 self.db_conn.commit()
-            except Exception:
-                pass
+            except (sqlite3.Error, ValueError) as exc:
+                self.cache_write_errors = getattr(self, "cache_write_errors", 0) + 1
+                logger.warning("Cache write failed key=%s: %s", cache_key[:12], exc)
 
         return {
             "fen": fen,

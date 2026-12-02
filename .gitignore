@@ -5,5 +5,7 @@ bin/stockfish/
 bin/*.tar
 bin/*.zip
 data/chess_brilliants.db*
+data/*.db*
 data/archives/
+.wrangler/
 .DS_Store

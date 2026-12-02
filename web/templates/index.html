@@ -3,81 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess.com Brilliant Counter · Pop Edition</title>
-  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <title>Chess.com Brilliant Counter · Stockfish 18 Audit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/pop.css">
+  <style>
+    .input-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 14px; border-radius: 10px; border: 2px solid var(--color-border, #1E232A); background: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: var(--color-yellow-soft, #FFF3B0); }
+    .pgn-panel { display: none; flex-direction: column; gap: 10px; width: 100%; }
+    .pgn-panel.active { display: flex; }
+    .pgn-textarea { width: 100%; min-height: 110px; padding: 10px; border-radius: 12px; border: 2px solid var(--color-border, #1E232A); font-family: monospace; font-size: 12px; resize: vertical; }
+    .demo-banner { background: var(--color-yellow-soft, #FFF3B0); border: 2px solid var(--color-border, #1E232A); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+    .detail-panel { background: #fff; border: 2px solid var(--color-border, #1E232A); border-radius: 14px; padding: 16px; margin-top: 16px; display: none; }
+    .detail-panel.open { display: block; }
+    .why-not-section { margin-top: 24px; background: #fff; border: 2px solid var(--color-border, #1E232A); border-radius: 14px; padding: 16px; }
+    .share-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-secondary { padding: 8px 14px; border-radius: 10px; border: 2px solid var(--color-border, #1E232A); background: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .error-banner { background: #FFE5E5; border: 2px solid #C62828; color: #7F1D1D; border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-weight: 600; display: none; }
+    @media (max-width: 640px) {
+      .search-widget { flex-direction: column; align-items: stretch; }
+      .header-nav { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
 </head>
 <body>
   <div class="app-wrapper">
-    <!-- Header Nav -->
     <header class="header-nav">
-      <a href="/" class="brand-badge">
-        <div class="logo-sq">!!</div>
+      <a href="/" class="brand-badge" aria-label="brilliant.fun home">
+        <div class="logo-sq" aria-hidden="true">!!</div>
         <span class="brand-name">brilliant.fun</span>
       </a>
       <div class="header-meta">
-        <span class="pill-tag">⚡ Stockfish 18 NNUE</span>
-        <span class="pill-tag" style="background: var(--color-yellow-soft); border-color: var(--color-border);">Arch Linux</span>
+        <span class="pill-tag">Stockfish 18 NNUE</span>
+        <span class="pill-tag" style="background: var(--color-yellow-soft); border-color: var(--color-border);">Open Audit</span>
       </div>
     </header>
 
-    <!-- Hero Section -->
     <main>
       <section class="hero-section">
-        <!-- Hero Text & Search Column -->
         <div class="hero-content">
           <div class="kicker-pill">
-            <span>✦</span> 100% UNBIASED CHESS SACRIFICE AUDIT
+            <span aria-hidden="true">✦</span> 100% UNBIASED CHESS SACRIFICE AUDIT
           </div>
           <h1 class="hero-title">
             Did you actually play a <span class="highlight">brilliant move?</span>
           </h1>
           <p class="hero-deck">
-            Stop guessing behind diamond paywalls. We run your entire Chess.com history through genuine Stockfish 18 NNUE to calculate your real, mathematically sound piece sacrifices.
+            Stop guessing behind diamond paywalls. Run your Chess.com history or PGN games through Stockfish 18 NNUE to verify mathematically sound piece sacrifices.
           </p>
 
-          <!-- Chunky Pop Search Widget -->
-          <div class="search-widget">
-            <input id="username" type="text" value="whysooraj" placeholder="Your Chess.com username..." class="search-input" />
-            <select id="mode" class="mode-select">
-              <option value="quick">Quick Scan (Recent Months)</option>
-              <option value="full">Full Lifetime Archive</option>
-            </select>
-            <button id="startBtn" onclick="startScan()" class="btn-pop">Find My Brilliants</button>
+          <div class="input-tabs" role="tablist" aria-label="Input source">
+            <button type="button" id="tabUsername" class="tab-btn active" role="tab" aria-selected="true" onclick="switchInputMode('username')">Chess.com Username</button>
+            <button type="button" id="tabPgn" class="tab-btn" role="tab" aria-selected="false" onclick="switchInputMode('pgn')">Upload / Paste PGN</button>
           </div>
 
-          <!-- Feature Bullets -->
-          <div style="display: flex; gap: 24px; font-size: 13px; font-weight: 700; color: var(--color-text-secondary);">
+          <div class="search-widget" id="usernamePanel">
+            <label for="username" class="sr-only" style="position:absolute;left:-9999px;">Chess.com username</label>
+            <input id="username" type="text" value="whysooraj" placeholder="Your Chess.com username..." class="search-input" aria-label="Chess.com username" />
+            <label for="mode" class="sr-only" style="position:absolute;left:-9999px;">Scan mode</label>
+            <select id="mode" class="mode-select" aria-label="Scan mode">
+              <option value="quick">Quick Scan (Recent Months)</option>
+              <option value="standard">Standard Scan</option>
+              <option value="full">Full Lifetime Archive</option>
+            </select>
+            <button type="button" id="startBtn" onclick="startScan()" class="btn-pop">Find My Brilliants</button>
+          </div>
+
+          <div id="pgnPanel" class="pgn-panel">
+            <label for="pgnFile" style="font-size:13px;font-weight:700;">Upload .pgn file or paste PGN text below:</label>
+            <input id="pgnFile" type="file" accept=".pgn,text/plain" aria-label="Upload PGN file" onchange="handlePgnFile(event)" />
+            <textarea id="pgnText" class="pgn-textarea" placeholder="[Event &quot;Live Chess&quot;]&#10;1. e4 e5 2. Nf3 Nc6 ..." aria-label="Paste PGN text"></textarea>
+            <div>
+              <button type="button" id="startPgnBtn" onclick="startScan()" class="btn-pop">Analyze PGN</button>
+            </div>
+          </div>
+
+          <div id="errorBanner" class="error-banner" role="alert"></div>
+
+          <div style="display: flex; gap: 24px; font-size: 13px; font-weight: 700; color: var(--color-text-secondary); flex-wrap: wrap; margin-top: 12px;">
             <span>✓ Dual-Pass Sacrifice Filter</span>
             <span>✓ No Subscription Required</span>
-            <span>✓ Instant Verification</span>
+            <span>✓ Verifiable Engine Output</span>
           </div>
         </div>
 
-        <!-- Hero Mascot Stage -->
-        <div class="hero-art-stage">
+        <div class="hero-art-stage" aria-hidden="true">
           <div class="art-backdrop-circle"></div>
           <svg class="art-svg-mascot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" width="320" height="360">
-            <!-- Smiling Knight Mascot with Pop Outlines -->
             <g transform="translate(40, 20)">
-              <!-- Knight Body -->
-              <path d="M 60 300 L 200 300 C 190 220 220 160 240 110 C 255 70 230 20 190 20 C 160 20 140 50 120 90 C 100 130 80 190 100 300 Z" 
-                    fill="#FFFFFF" stroke="#1E232A" stroke-width="10" stroke-linejoin="round" />
-              
-              <!-- Tiny Crown -->
+              <path d="M 60 300 L 200 300 C 190 220 220 160 240 110 C 255 70 230 20 190 20 C 160 20 140 50 120 90 C 100 130 80 190 100 300 Z" fill="#FFFFFF" stroke="#1E232A" stroke-width="10" stroke-linejoin="round" />
               <path d="M 160,5 L 175,22 L 190,5 L 205,22 L 220,5 L 215,35 L 165,35 Z" fill="#FF5E36" stroke="#1E232A" stroke-width="5" />
-              
-              <!-- Wink & Friendly Eyes -->
               <circle cx="185" cy="85" r="7" fill="#1E232A" />
               <path d="M 150 82 Q 160 92 170 82" stroke="#1E232A" stroke-width="5" fill="none" stroke-linecap="round" />
-              
-              <!-- Rosy Cheek -->
               <ellipse cx="198" cy="100" rx="9" ry="5" fill="#FFAAA6" opacity="0.8" />
-              
-              <!-- Floating Sparkle Badge (!!) -->
               <g transform="translate(230, 20)">
                 <rect x="0" y="0" width="44" height="44" rx="14" fill="#3D5AFE" stroke="#1E232A" stroke-width="4" />
                 <text x="12" y="32" font-family="'Fredoka', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">!!</text>
@@ -87,8 +108,7 @@
         </div>
       </section>
 
-      <!-- Live Engine Progress Indicator -->
-      <section id="progressSection" class="progress-container">
+      <section id="progressSection" class="progress-container" aria-live="polite" aria-label="Analysis progress">
         <div class="progress-header">
           <span id="statusLabel" style="color: var(--color-blue);">CONNECTING TO ENGINE...</span>
           <span id="percentLabel">0%</span>
@@ -99,9 +119,14 @@
         <div id="statusMessage" class="progress-status-text">Fetching Chess.com monthly game archives...</div>
       </section>
 
-      <!-- Results Grid & Showcase -->
-      <section id="resultsSection" class="results-section">
-        <!-- Stat Cards -->
+      <section id="resultsSection" class="results-section" aria-label="Analysis results">
+        <div id="demoBanner" class="demo-banner">
+          <span><strong>Sample Demo Dataset (whysooraj):</strong> Pre-computed example results. Run a scan above for live Stockfish 18 analysis.</span>
+          <div class="share-bar">
+            <button type="button" id="copyShareBtn" class="btn-secondary" onclick="copyShareLink()" style="display:none;">Copy Share Link</button>
+          </div>
+        </div>
+
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-label">Games Analyzed</div>
@@ -121,11 +146,25 @@
           </div>
         </div>
 
-        <!-- Verified Sacrifices Table -->
+        <div class="analytics-grid" aria-label="Analytics summary">
+          <div class="stat-card">
+            <div class="stat-label">Brilliant Rate</div>
+            <div id="statRate" class="stat-num">0.22%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Eval After</div>
+            <div id="statAvgEval" class="stat-num">+4.17</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">White / Black Split</div>
+            <div id="statColorSplit" class="stat-num">4W / 1B</div>
+          </div>
+        </div>
+
         <div class="table-container">
           <div class="table-header">
-            <h3 class="table-title">🎉 Confirmed Brilliant Sacrifices</h3>
-            <span style="font-size: 13px; font-weight: 700; color: var(--color-text-secondary);">Verified by Stockfish 18</span>
+            <h3 class="table-title">Confirmed Brilliant Sacrifices</h3>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-text-secondary);">Click any move for "Why this move?"</span>
           </div>
           <div style="overflow-x: auto;">
             <table class="moves-table">
@@ -138,77 +177,116 @@
                   <th>Move</th>
                   <th>Evaluation</th>
                   <th>Tactical Continuation</th>
+                  <th>Details</th>
                 </tr>
               </thead>
-              <tbody id="movesTbody">
-                <tr>
-                  <td>2025.10.14</td>
-                  <td><strong>andre7zI</strong></td>
-                  <td>White</td>
-                  <td>#12</td>
-                  <td><span class="badge-brilliant-pop">axb4 !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+4.87</td>
-                  <td style="color: var(--color-text-secondary);">d1g4 e8e7 g4g5 e7d7 f1b5 d7c8 f2f4 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.10.12</td>
-                  <td><strong>Gov1ndK</strong></td>
-                  <td>Black</td>
-                  <td>#18</td>
-                  <td><span class="badge-brilliant-pop">Bxc4 !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+M6</td>
-                  <td style="color: var(--color-text-secondary);">c8e6 d8c7 f7e8 c4e6 h8g8 a1d1 b8d7 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.08.20</td>
-                  <td><strong>Loser999lv</strong></td>
-                  <td>White</td>
-                  <td>#6</td>
-                  <td><span class="badge-brilliant-pop">Qxf6 !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+3.83</td>
-                  <td style="color: var(--color-text-secondary);">g8e7 e2e4 e8g8 f1b5 f7f5 g1e2 a7a6 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.08.20</td>
-                  <td><strong>Loser999lv</strong></td>
-                  <td>White</td>
-                  <td>#7</td>
-                  <td><span class="badge-brilliant-pop">Qxf7+ !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+3.91</td>
-                  <td style="color: var(--color-text-secondary);">g8e7 f3f4 a8b8 b5d3 e8g8 g1f3 f7f6 ...</td>
-                </tr>
-                <tr>
-                  <td>2025.08.20</td>
-                  <td><strong>Loser999lv</strong></td>
-                  <td>White</td>
-                  <td>#14</td>
-                  <td><span class="badge-brilliant-pop">Bxf7+ !!</span></td>
-                  <td style="font-weight: 800; color: var(--color-teal);">+4.06</td>
-                  <td style="color: var(--color-text-secondary);">b8b2 e1g1 d7e5 c4a6 f8b8 c1a1 b8b6 ...</td>
-                </tr>
-              </tbody>
+              <tbody id="movesTbody"></tbody>
             </table>
           </div>
+        </div>
+
+        <div id="whyMovePanel" class="detail-panel" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h4 id="whyMoveTitle" style="margin:0;">Why this move?</h4>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('whyMovePanel').classList.remove('open')">Close</button>
+          </div>
+          <p id="whyMoveBody" style="margin:10px 0 0 0;font-size:14px;"></p>
+        </div>
+
+        <div id="whyNotSection" class="why-not-section">
+          <h3 style="margin-top:0;">Why Not? (Borderline &amp; Rejected Candidates)</h3>
+          <p id="whyNotEmpty" style="font-size:14px;color:var(--color-text-secondary);margin-bottom:0;">
+            No borderline or rejected candidate details were returned for this run.
+          </p>
+          <ul id="whyNotList" style="margin:8px 0 0 0;padding-left:20px;font-size:14px;"></ul>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="app-footer">
-      <div>Stockfish 18 Dual-NNUE Engine · Built for Arch Linux</div>
+      <div>Stockfish 18 Dual-NNUE Engine</div>
       <div>brilliant.fun · Zero paywalls, honest chess analysis</div>
     </footer>
   </div>
 
   <script>
     let pollInterval = null;
+    let currentInputMode = "username";
+    let currentJobId = null;
+
+    const DEMO_RESULTS = [
+      { date: "2025.10.14", opponent_username: "andre7zI", color: "white", move_number: 12, move_san: "axb4", eval_after: 487, eval_before: 120, continuation: "d1g4 e8e7 g4g5 e7d7 f1b5 d7c8 f2f4", explanation: "Pawn sacrifice opens the a-file and forces the king into a mating net." },
+      { date: "2025.10.12", opponent_username: "Gov1ndK", color: "black", move_number: 18, move_san: "Bxc4", eval_after: 600, eval_before: 150, continuation: "c8e6 d8c7 f7e8 c4e6 h8g8 a1d1 b8d7", explanation: "Bishop sacrifice strips kingside defenders and leads to a forced mate-in-6." },
+      { date: "2025.08.20", opponent_username: "Loser999lv", color: "white", move_number: 6, move_san: "Qxf6", eval_after: 383, eval_before: 80, continuation: "g8e7 e2e4 e8g8 f1b5 f7f5 g1e2 a7a6", explanation: "Queen sacrifice on f6 shatters the kingside pawn shield with decisive initiative." },
+      { date: "2025.08.20", opponent_username: "Loser999lv", color: "white", move_number: 7, move_san: "Qxf7+", eval_after: 391, eval_before: 95, continuation: "g8e7 f3f4 a8b8 b5d3 e8g8 g1f3 f7f6", explanation: "Checking sacrifice on f7 drags the king out and wins material back with interest." },
+      { date: "2025.08.20", opponent_username: "Loser999lv", color: "white", move_number: 14, move_san: "Bxf7+", eval_after: 406, eval_before: 110, continuation: "b8b2 e1g1 d7e5 c4a6 f8b8 c1a1 b8b6", explanation: "Classic f7 bishop sacrifice exposing the uncastled king." }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function switchInputMode(mode) {
+      currentInputMode = mode;
+      const isUser = mode === "username";
+      document.getElementById("tabUsername").classList.toggle("active", isUser);
+      document.getElementById("tabPgn").classList.toggle("active", !isUser);
+      document.getElementById("tabUsername").setAttribute("aria-selected", String(isUser));
+      document.getElementById("tabPgn").setAttribute("aria-selected", String(!isUser));
+      document.getElementById("usernamePanel").style.display = isUser ? "flex" : "none";
+      document.getElementById("pgnPanel").classList.toggle("active", !isUser);
+    }
+
+    function handlePgnFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById("pgnText").value = String(e.target.result || "");
+      };
+      reader.readAsText(file);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("errorBanner");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function clearError() {
+      const el = document.getElementById("errorBanner");
+      el.textContent = "";
+      el.style.display = "none";
+    }
 
     async function startScan() {
-      const username = document.getElementById("username").value.trim();
+      clearError();
       const mode = document.getElementById("mode").value;
-      if (!username) return alert("Please enter your Chess.com username");
+      const payload = { mode };
+
+      if (currentInputMode === "username") {
+        const username = document.getElementById("username").value.trim();
+        if (!username) {
+          showError("Please enter your Chess.com username.");
+          return;
+        }
+        payload.username = username;
+      } else {
+        const pgn = document.getElementById("pgnText").value.trim();
+        if (!pgn) {
+          showError("Please paste or upload a PGN file.");
+          return;
+        }
+        payload.pgn = pgn;
+      }
 
       const btn = document.getElementById("startBtn");
+      const pgnBtn = document.getElementById("startPgnBtn");
       const progressSection = document.getElementById("progressSection");
       const resultsSection = document.getElementById("resultsSection");
       const statusLabel = document.getElementById("statusLabel");
@@ -217,85 +295,235 @@
       const percentLabel = document.getElementById("percentLabel");
 
       btn.disabled = true;
-      btn.innerText = "Auditing...";
+      pgnBtn.disabled = true;
+      btn.textContent = "Auditing...";
       progressSection.style.display = "block";
       resultsSection.style.display = "none";
       progressBar.style.width = "10%";
-      percentLabel.innerText = "10%";
+      percentLabel.textContent = "10%";
 
       try {
         const res = await fetch("/api/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username, mode })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
-        const jobId = data.job_id;
+        if (!res.ok) {
+          throw new Error(data.detail || data.error || "Failed to start analysis");
+        }
+        currentJobId = data.job_id;
+        if (pollInterval) clearInterval(pollInterval);
 
         pollInterval = setInterval(async () => {
-          const sRes = await fetch(`/api/status/${jobId}`);
-          const job = await sRes.json();
-          
-          statusLabel.innerText = job.status.toUpperCase();
-          statusMessage.innerText = job.message || "Calculating...";
-          const pct = job.progress || 15;
-          progressBar.style.width = `${pct}%`;
-          percentLabel.innerText = `${pct}%`;
+          try {
+            const sRes = await fetch(`/api/status/${encodeURIComponent(currentJobId)}`);
+            const job = await sRes.json();
+            if (!sRes.ok) {
+              throw new Error(job.detail || job.error || "Status check failed");
+            }
+            statusLabel.textContent = String(job.status || "running").toUpperCase();
+            statusMessage.textContent = job.message || "Calculating...";
+            const pct = job.progress || 15;
+            progressBar.style.width = `${pct}%`;
+            percentLabel.textContent = `${pct}%`;
 
-          if (job.status === "completed") {
+            if (job.status === "completed") {
+              clearInterval(pollInterval);
+              btn.disabled = false;
+              pgnBtn.disabled = false;
+              btn.textContent = "Find My Brilliants";
+              progressBar.style.width = "100%";
+              percentLabel.textContent = "100%";
+              progressSection.style.display = "none";
+
+              let finalJob = job;
+              if (!job.results || job.results.length === 0) {
+                try {
+                  const rRes = await fetch(`/api/results/${encodeURIComponent(currentJobId)}`);
+                  if (rRes.ok) {
+                    const rData = await rRes.json();
+                    if (rData && Array.isArray(rData.results)) {
+                      finalJob = Object.assign({}, job, rData);
+                    }
+                  }
+                } catch (_) {}
+              }
+              renderResults(finalJob, false);
+            } else if (job.status === "failed") {
+              clearInterval(pollInterval);
+              btn.disabled = false;
+              pgnBtn.disabled = false;
+              btn.textContent = "Find My Brilliants";
+              progressSection.style.display = "none";
+              showError("Analysis failed: " + (job.error || "Unknown error"));
+            }
+          } catch (pollErr) {
             clearInterval(pollInterval);
             btn.disabled = false;
-            btn.innerText = "Find My Brilliants";
-            progressBar.style.width = "100%";
-            percentLabel.innerText = "100%";
+            pgnBtn.disabled = false;
+            btn.textContent = "Find My Brilliants";
             progressSection.style.display = "none";
-            renderResults(job);
-          } else if (job.status === "failed") {
-            clearInterval(pollInterval);
-            btn.disabled = false;
-            btn.innerText = "Find My Brilliants";
-            alert("Analysis failed: " + job.error);
+            showError("Polling error: " + pollErr.message);
           }
         }, 1200);
-
       } catch (e) {
         btn.disabled = false;
-        btn.innerText = "Find My Brilliants";
-        alert("Connection error: " + e);
+        pgnBtn.disabled = false;
+        btn.textContent = "Find My Brilliants";
+        progressSection.style.display = "none";
+        showError("Connection error: " + e.message);
       }
     }
 
-    function renderResults(job) {
+    function showWhyMove(moveObj) {
+      const panel = document.getElementById("whyMovePanel");
+      const title = document.getElementById("whyMoveTitle");
+      const body = document.getElementById("whyMoveBody");
+      title.textContent = `Why ${moveObj.move_san || "this move"} (Move #${moveObj.move_number || "?"})?`;
+      const evalAfter = moveObj.eval_after !== undefined ? (moveObj.eval_after / 100).toFixed(2) : "N/A";
+      const evalBefore = moveObj.eval_before !== undefined ? (moveObj.eval_before / 100).toFixed(2) : "N/A";
+      const reason = moveObj.explanation || "Verified by Stockfish 18 as a sound material sacrifice with a winning or forcing continuation.";
+      body.textContent = `${reason} Eval swing: ${evalBefore} -> ${evalAfter}. Continuation: ${moveObj.continuation || "N/A"}.`;
+      panel.classList.add("open");
+    }
+
+    function renderResults(job, isDemo) {
       const resultsSection = document.getElementById("resultsSection");
       resultsSection.style.display = "block";
 
-      document.getElementById("statGames").innerText = job.total_games || 0;
-      document.getElementById("statCandidates").innerText = job.total_candidates || 0;
-      document.getElementById("statBrilliants").innerText = job.confirmed_brilliants || 0;
-      document.getElementById("statBorderline").innerText = job.borderline_candidates || 0;
+      const demoBanner = document.getElementById("demoBanner");
+      const shareBtn = document.getElementById("copyShareBtn");
+      if (isDemo) {
+        demoBanner.firstElementChild.textContent = "Sample Demo Dataset (whysooraj): Pre-computed example results. Run a scan above for live Stockfish 18 analysis.";
+        shareBtn.style.display = "none";
+      } else {
+        demoBanner.firstElementChild.textContent = `Live Stockfish 18 Results${job.username ? " for " + job.username : ""}`;
+        if (currentJobId) {
+          shareBtn.style.display = "inline-block";
+        }
+      }
 
-      if (!job.results || job.results.length === 0) return;
+      const totalGames = job.total_games || 0;
+      const confirmed = job.confirmed_brilliants || (job.results ? job.results.length : 0);
+      document.getElementById("statGames").textContent = totalGames;
+      document.getElementById("statCandidates").textContent = job.total_candidates || 0;
+      document.getElementById("statBrilliants").textContent = confirmed;
+      document.getElementById("statBorderline").textContent = job.borderline_candidates || 0;
+
+      const results = Array.isArray(job.results) ? job.results : [];
+      const rate = totalGames > 0 ? ((confirmed / totalGames) * 100).toFixed(2) + "%" : "0.00%";
+      document.getElementById("statRate").textContent = rate;
+
+      if (results.length > 0) {
+        const avg = results.reduce((acc, m) => acc + (Number(m.eval_after) || 0), 0) / results.length / 100;
+        document.getElementById("statAvgEval").textContent = (avg >= 0 ? "+" : "") + avg.toFixed(2);
+        const w = results.filter(m => String(m.color || "").toLowerCase() === "white").length;
+        const b = results.filter(m => String(m.color || "").toLowerCase() === "black").length;
+        document.getElementById("statColorSplit").textContent = `${w}W / ${b}B`;
+      } else {
+        document.getElementById("statAvgEval").textContent = "N/A";
+        document.getElementById("statColorSplit").textContent = "0W / 0B";
+      }
 
       const tbody = document.getElementById("movesTbody");
-      tbody.innerHTML = "";
-      job.results.forEach(m => {
+      tbody.textContent = "";
+      results.forEach(m => {
         const tr = document.createElement("tr");
-        const evalStr = m.eval_after > 0 ? `+${(m.eval_after/100).toFixed(2)}` : `${(m.eval_after/100).toFixed(2)}`;
-        tr.innerHTML = `
-          <td>${(m.date || '').slice(0, 10)}</td>
-          <td><strong>${m.opponent_username || 'Opponent'}</strong></td>
-          <td style="text-transform: capitalize;">${m.color}</td>
-          <td>#${m.move_number}</td>
-          <td><span class="badge-brilliant-pop">${m.move_san} !!</span></td>
-          <td style="font-weight: 800; color: var(--color-teal);">${evalStr}</td>
-          <td style="color: var(--color-text-secondary); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${m.continuation || ''}">${m.continuation || '-'}</td>
-        `;
+
+        const tdDate = document.createElement("td");
+        tdDate.textContent = String(m.date || "").slice(0, 10);
+
+        const tdOpp = document.createElement("td");
+        const strongOpp = document.createElement("strong");
+        strongOpp.textContent = m.opponent_username || "Opponent";
+        tdOpp.appendChild(strongOpp);
+
+        const tdColor = document.createElement("td");
+        tdColor.style.textTransform = "capitalize";
+        tdColor.textContent = m.color || "-";
+
+        const tdPly = document.createElement("td");
+        tdPly.textContent = `#${m.move_number ?? "?"}`;
+
+        const tdMove = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge-brilliant-pop";
+        badge.textContent = `${m.move_san || "?"} !!`;
+        tdMove.appendChild(badge);
+
+        const tdEval = document.createElement("td");
+        tdEval.style.fontWeight = "800";
+        tdEval.style.color = "var(--color-teal)";
+        const evalNum = Number(m.eval_after) || 0;
+        tdEval.textContent = evalNum > 0 ? `+${(evalNum / 100).toFixed(2)}` : `${(evalNum / 100).toFixed(2)}`;
+
+        const tdCont = document.createElement("td");
+        tdCont.style.color = "var(--color-text-secondary)";
+        tdCont.style.maxWidth = "260px";
+        tdCont.style.overflow = "hidden";
+        tdCont.style.textOverflow = "ellipsis";
+        tdCont.style.whiteSpace = "nowrap";
+        tdCont.title = m.continuation || "";
+        tdCont.textContent = m.continuation || "-";
+
+        const tdAction = document.createElement("td");
+        const whyBtn = document.createElement("button");
+        whyBtn.type = "button";
+        whyBtn.className = "btn-secondary";
+        whyBtn.textContent = "Why?";
+        whyBtn.onclick = () => showWhyMove(m);
+        tdAction.appendChild(whyBtn);
+
+        tr.append(tdDate, tdOpp, tdColor, tdPly, tdMove, tdEval, tdCont, tdAction);
         tbody.appendChild(tr);
       });
+
+      const whyNotList = document.getElementById("whyNotList");
+      const whyNotEmpty = document.getElementById("whyNotEmpty");
+      whyNotList.textContent = "";
+      const rejected = Array.isArray(job.borderline_results) ? job.borderline_results : [];
+      if (rejected.length > 0) {
+        whyNotEmpty.style.display = "none";
+        rejected.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = `${item.move_san || "Move"} (#${item.move_number || "?"}): ${item.reason || "Did not meet sacrifice threshold."}`;
+          whyNotList.appendChild(li);
+        });
+      } else {
+        whyNotEmpty.style.display = "block";
+      }
     }
 
-    // Default to show results view with real parsed games on page load
-    document.getElementById("resultsSection").style.display = "block";
+    function copyShareLink() {
+      if (!currentJobId) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("job", currentJobId);
+      navigator.clipboard?.writeText(url.toString());
+    }
+
+    (async function initPage() {
+      const params = new URLSearchParams(window.location.search);
+      const sharedJob = params.get("job");
+      if (sharedJob) {
+        currentJobId = sharedJob;
+        try {
+          const res = await fetch(`/api/results/${encodeURIComponent(sharedJob)}`);
+          if (res.ok) {
+            const data = await res.json();
+            renderResults(data, false);
+            return;
+          }
+        } catch (_) {}
+      }
+      renderResults({
+        total_games: 3117,
+        total_candidates: 19910,
+        confirmed_brilliants: 7,
+        borderline_candidates: 4,
+        results: DEMO_RESULTS
+      }, true);
+    })();
   </script>
 </body>
 </html>

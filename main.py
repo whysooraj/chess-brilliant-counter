@@ -1,4 +1,4 @@
-#!/usr/bin/env /home/whysooraj/Projects/chess-brilliant-counter/.venv/bin/python
+#!/usr/bin/env python3
 import argparse
 from src.app import BrilliantCounterApp, console
 
