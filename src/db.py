@@ -1,8 +1,11 @@
 import json
+import logging
 import sqlite3
 import threading
 from pathlib import Path
 from typing import Optional, List, Dict, Any, Set
+
+logger = logging.getLogger(__name__)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS games (
@@ -165,20 +168,18 @@ class Database:
                 self._connections.pop(tid, None)
             try:
                 conn.close()
-            except Exception:
-                pass
-            self._local.conn = None
+            finally:
+                self._local.conn = None
 
     def close_all(self):
+        self.close()
         with self._lock:
-            conns = list(self._connections.values())
-            self._connections.clear()
-        for conn in conns:
-            try:
-                conn.close()
-            except Exception:
-                pass
-        self._local.conn = None
+            remaining = len(self._connections)
+        if remaining:
+            logger.warning(
+                "close_all() called with %d connection(s) still owned by other threads",
+                remaining,
+            )
 
     def init_db(self):
         conn = self.get_connection()

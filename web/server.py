@@ -354,9 +354,13 @@ def index(request: Request):
 @app.get("/api/health")
 def health():
     jobs_db = _get_jobs_db()
+    try:
+        active = jobs_db.count_active_jobs()
+    finally:
+        jobs_db.close()
     return {
         "status": "ok",
-        "active_jobs": jobs_db.count_active_jobs(),
+        "active_jobs": active,
         "max_active_jobs": MAX_ACTIVE_JOBS,
         "pool_workers": STOCKFISH_POOL_SIZE,
     }
@@ -382,11 +386,14 @@ def start_analysis(req: AnalysisRequest):
         raise HTTPException(status_code=400, detail="Either username or pgn must be provided")
 
     jobs_db = _get_jobs_db()
-    if jobs_db.count_active_jobs() >= MAX_ACTIVE_JOBS:
-        raise HTTPException(status_code=429, detail="Too many active analysis jobs; try again later")
+    try:
+        if jobs_db.count_active_jobs() >= MAX_ACTIVE_JOBS:
+            raise HTTPException(status_code=429, detail="Too many active analysis jobs; try again later")
 
-    job_id = str(uuid.uuid4())
-    jobs_db.create_job(job_id, username, req.mode)
+        job_id = str(uuid.uuid4())
+        jobs_db.create_job(job_id, username, req.mode)
+    finally:
+        jobs_db.close()
     logger.info("job=%s event=queued username=%s source=%s mode=%s", job_id, username, "pgn" if pgn_text else "chesscom", req.mode)
 
     _executor.submit(run_analysis_worker, job_id, username, req.mode, pgn_text)

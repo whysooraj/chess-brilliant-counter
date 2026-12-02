@@ -1,3 +1,5 @@
+import sqlite3
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import MagicMock, patch
@@ -147,3 +149,203 @@ def test_lifespan_shutdown_closes_engines_and_db_connections(isolated_server):
     mock_engine.close.assert_called_once()
     assert len(server._worker_engines) == 0
     assert len(server._get_jobs_db()._connections) == 0
+
+
+def test_database_close_actually_closes_connection_and_close_all_is_same_thread_only(tmp_path):
+    db = Database(str(tmp_path / "lifecycle.db"))
+    main_conn = db.get_connection()
+    worker_conn_holder = {}
+    worker_ready = threading.Event()
+    allow_worker_close = threading.Event()
+
+    def worker():
+        conn = db.get_connection()
+        worker_conn_holder["conn"] = conn
+        worker_ready.set()
+        allow_worker_close.wait(timeout=5.0)
+        db.close()
+        try:
+            conn.execute("SELECT 1")
+        except sqlite3.ProgrammingError as exc:
+            worker_conn_holder["exc"] = exc
+
+    t = threading.Thread(target=worker)
+    t.start()
+    assert worker_ready.wait(timeout=5.0)
+
+    # close_all() from main thread only closes main thread's connection
+    db.close_all()
+    with pytest.raises(sqlite3.ProgrammingError, match="Cannot operate on a closed database."):
+        main_conn.execute("SELECT 1")
+
+    # Worker connection is still open until worker closes it on its own thread
+    allow_worker_close.set()
+    t.join(timeout=5.0)
+    assert "exc" in worker_conn_holder
+    assert "Cannot operate on a closed database." in str(worker_conn_holder["exc"])
+    assert len(db._connections) == 0
+
+
+def test_concurrent_jobs_separate_usernames_isolated(isolated_server):
+    mock_engine = MagicMock()
+    verifier_result = {
+        "classification": CLASSIFICATION_VERIFIED_BRILLIANT,
+        "best_uci": "c4f7",
+        "eval_before": 50,
+        "eval_after": 350,
+        "acceptance_eval": 350,
+        "continuation": "Kxf7",
+        "notes": "brilliant",
+    }
+
+    def fake_fetch_archive_month(self, url, force_refresh=False):
+        if "alice" in url:
+            return {
+                "games": [
+                    {
+                        "url": "https://www.chess.com/game/live/101",
+                        "pgn": SAMPLE_PGN_1.replace('White "testuser"', 'White "alice"'),
+                        "time_class": "blitz",
+                        "rules": "chess",
+                    }
+                ]
+            }
+        return {
+            "games": [
+                {
+                    "url": "https://www.chess.com/game/live/202",
+                    "pgn": SAMPLE_PGN_2.replace('White "testuser"', 'White "bob"'),
+                    "time_class": "blitz",
+                    "rules": "chess",
+                }
+            ]
+        }
+
+    with (
+        patch("web.server._get_worker_engine", return_value=mock_engine),
+        patch("src.classifier.BrilliantClassifier.verify_candidate", return_value=verifier_result),
+        patch(
+            "src.downloader.ChessComDownloader.fetch_archives_list",
+            side_effect=lambda self_or_url=None, *a, **kw: ["https://api.chess.com/pub/player/alice/games/2025/01"],
+        ),
+        patch("src.downloader.ChessComDownloader.fetch_archive_month", fake_fetch_archive_month),
+        TestClient(app) as client,
+    ):
+        r1 = client.post("/api/analyze", json={"username": "alice", "mode": "quick"})
+        r2 = client.post("/api/analyze", json={"username": "bob", "mode": "quick"})
+        assert r1.status_code in (200, 202)
+        assert r2.status_code in (200, 202)
+        job1, job2 = r1.json()["job_id"], r2.json()["job_id"]
+
+        s1 = _poll_until_done(client, job1)
+        s2 = _poll_until_done(client, job2)
+        assert s1["status"] == "completed"
+        assert s2["status"] == "completed"
+
+        res1 = client.get(f"/api/results/{job1}").json()
+        res2 = client.get(f"/api/results/{job2}").json()
+        assert res1["total_results"] == s1["confirmed_brilliants"]
+        assert res2["total_results"] == s2["confirmed_brilliants"]
+
+
+def test_concurrent_pgn_jobs_isolated(isolated_server):
+    mock_engine = MagicMock()
+    verifier_result = {
+        "classification": CLASSIFICATION_VERIFIED_BRILLIANT,
+        "best_uci": "c4f7",
+        "eval_before": 50,
+        "eval_after": 350,
+        "acceptance_eval": 350,
+        "continuation": "Kxf7",
+        "notes": "brilliant",
+    }
+
+    with (
+        patch("web.server._get_worker_engine", return_value=mock_engine),
+        patch("src.classifier.BrilliantClassifier.verify_candidate", return_value=verifier_result),
+        TestClient(app) as client,
+    ):
+        r1 = client.post("/api/analyze", json={"pgn": SAMPLE_PGN_1, "mode": "quick"})
+        r2 = client.post("/api/analyze", json={"pgn": SAMPLE_PGN_2, "mode": "quick"})
+        assert r1.status_code in (200, 202)
+        assert r2.status_code in (200, 202)
+        job1, job2 = r1.json()["job_id"], r2.json()["job_id"]
+        assert job1 != job2
+
+        s1 = _poll_until_done(client, job1)
+        s2 = _poll_until_done(client, job2)
+        assert s1["status"] == "completed"
+        assert s2["status"] == "completed"
+
+        res1 = client.get(f"/api/results/{job1}").json()
+        res2 = client.get(f"/api/results/{job2}").json()
+        assert res1["total_results"] == s1["confirmed_brilliants"]
+        assert res2["total_results"] == s2["confirmed_brilliants"]
+
+
+def test_shutdown_while_jobs_active(isolated_server):
+    mock_engine = MagicMock()
+    started = threading.Event()
+    release = threading.Event()
+
+    def slow_fetch_archives(self):
+        started.set()
+        release.wait(timeout=5.0)
+        return []
+
+    with (
+        patch("web.server._get_worker_engine", return_value=mock_engine),
+        patch("src.downloader.ChessComDownloader.fetch_archives_list", slow_fetch_archives),
+    ):
+        with TestClient(app) as client:
+            resp = client.post("/api/analyze", json={"username": "testuser", "mode": "quick"})
+            assert resp.status_code in (200, 202)
+            assert started.wait(timeout=5.0)
+            release.set()
+
+        assert len(server._worker_engines) == 0
+        assert len(server._get_jobs_db()._connections) == 0
+
+
+def test_migration_from_pre_job_id_schema(tmp_path):
+    db_path = tmp_path / "legacy.db"
+    conn = sqlite3.connect(str(db_path))
+    conn.executescript(
+        """
+        CREATE TABLE games (
+            id TEXT PRIMARY KEY,
+            url TEXT,
+            status TEXT DEFAULT 'pending'
+        );
+        CREATE TABLE engine_analyses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            game_id TEXT,
+            ply INTEGER
+        );
+        CREATE TABLE candidate_moves (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            game_id TEXT,
+            ply INTEGER,
+            status TEXT DEFAULT 'pending'
+        );
+        CREATE TABLE verified_brilliants (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            game_id TEXT,
+            ply INTEGER,
+            classification TEXT
+        );
+        """
+    )
+    conn.close()
+
+    db = Database(str(db_path))
+    try:
+        migrated_conn = db.get_connection()
+        ea_cols = {r["name"] for r in migrated_conn.execute("PRAGMA table_info(engine_analyses)").fetchall()}
+        cm_cols = {r["name"] for r in migrated_conn.execute("PRAGMA table_info(candidate_moves)").fetchall()}
+        vb_cols = {r["name"] for r in migrated_conn.execute("PRAGMA table_info(verified_brilliants)").fetchall()}
+        assert "multipv_data" in ea_cols
+        assert "job_id" in cm_cols
+        assert "job_id" in vb_cols
+    finally:
+        db.close_all()
