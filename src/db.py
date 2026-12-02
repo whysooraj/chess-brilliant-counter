@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS engine_analyses (
 
 CREATE TABLE IF NOT EXISTS candidate_moves (
     id TEXT PRIMARY KEY,
+    job_id TEXT DEFAULT '',
     game_id TEXT,
     move_id TEXT,
     reason TEXT,
@@ -70,6 +71,7 @@ CREATE TABLE IF NOT EXISTS candidate_moves (
 
 CREATE TABLE IF NOT EXISTS verified_brilliants (
     id TEXT PRIMARY KEY,
+    job_id TEXT DEFAULT '',
     candidate_id TEXT,
     game_id TEXT,
     move_id TEXT,
@@ -168,9 +170,15 @@ class Database:
             self._local.conn = None
 
     def close_all(self):
-        self.close()
         with self._lock:
+            conns = list(self._connections.values())
             self._connections.clear()
+        for conn in conns:
+            try:
+                conn.close()
+            except Exception:
+                pass
+        self._local.conn = None
 
     def init_db(self):
         conn = self.get_connection()
@@ -178,6 +186,12 @@ class Database:
         cols = {row["name"] for row in conn.execute("PRAGMA table_info(engine_analyses)").fetchall()}
         if "multipv_data" not in cols:
             conn.execute("ALTER TABLE engine_analyses ADD COLUMN multipv_data TEXT")
+        for tbl in ("candidate_moves", "verified_brilliants"):
+            tbl_cols = {row["name"] for row in conn.execute(f"PRAGMA table_info({tbl})").fetchall()}
+            if "job_id" not in tbl_cols:
+                conn.execute(f"ALTER TABLE {tbl} ADD COLUMN job_id TEXT DEFAULT ''")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_candidates_job_status ON candidate_moves(job_id, status)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_verified_job_class ON verified_brilliants(job_id, classification)")
         conn.commit()
 
     def insert_game(self, game_dict: Dict[str, Any]):

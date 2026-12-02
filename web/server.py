@@ -39,6 +39,15 @@ if not logger.handlers:
 async def lifespan(app: FastAPI):
     _get_jobs_db().fail_stale_jobs("Interrupted by server restart")
     yield
+    _executor.shutdown(wait=True)
+    with _engine_lock:
+        for eng in _worker_engines:
+            try:
+                eng.close()
+            except Exception:
+                pass
+        _worker_engines.clear()
+    _get_jobs_db().close_all()
 
 
 app = FastAPI(title="Chess.com Brilliant Counter Web", lifespan=lifespan)
@@ -100,6 +109,7 @@ def _ingest_parsed_game(
     app_instance: BrilliantCounterApp,
     parsed: tuple,
     archive_month: str = "pgn",
+    job_id: str = "",
 ) -> int:
     game_rec, moves_list = parsed
     game_rec["archive_month"] = archive_month
@@ -107,7 +117,7 @@ def _ingest_parsed_game(
     app_instance.db.insert_moves_batch(moves_list)
 
     cands = [
-        (f"cand_{m['id']}", m["game_id"], m["id"], m["candidate_reason"])
+        (f"cand_{job_id}_{m['id']}" if job_id else f"cand_{m['id']}", job_id, m["game_id"], m["id"], m["candidate_reason"])
         for m in moves_list
         if m["is_candidate"]
     ]
@@ -115,8 +125,8 @@ def _ingest_parsed_game(
         conn = app_instance.db.get_connection()
         conn.executemany(
             """
-            INSERT OR IGNORE INTO candidate_moves (id, game_id, move_id, reason, status)
-            VALUES (?, ?, ?, ?, 'pending')
+            INSERT OR IGNORE INTO candidate_moves (id, job_id, game_id, move_id, reason, status)
+            VALUES (?, ?, ?, ?, ?, 'pending')
             """,
             cands,
         )
@@ -157,7 +167,7 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
                 parsed = parse_game({"pgn": str(chess_game)}, target_username=target)
                 if not parsed:
                     continue
-                total_candidates += _ingest_parsed_game(app_instance, parsed, archive_month="pgn")
+                total_candidates += _ingest_parsed_game(app_instance, parsed, archive_month="pgn", job_id=job_id)
                 total_games += 1
 
             if total_games == 0:
@@ -208,7 +218,7 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
                     parsed = parse_game(g, target_username=username)
                     if not parsed:
                         continue
-                    total_candidates += _ingest_parsed_game(app_instance, parsed, archive_month=month_str)
+                    total_candidates += _ingest_parsed_game(app_instance, parsed, archive_month=month_str, job_id=job_id)
                     total_games += 1
 
         jobs_db.update_job(
@@ -229,8 +239,9 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
             FROM candidate_moves c
             JOIN moves m ON c.move_id = m.id
             JOIN games g ON c.game_id = g.id
-            WHERE c.status = 'pending'
-            """
+            WHERE c.status = 'pending' AND c.job_id = ?
+            """,
+            (job_id,),
         ).fetchall()
 
         if mode == "quick" and len(pending) > 60:
@@ -255,13 +266,14 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
             conn.execute(
                 """
                 INSERT OR REPLACE INTO verified_brilliants (
-                    id, candidate_id, game_id, move_id, classification,
+                    id, job_id, candidate_id, game_id, move_id, classification,
                     player_rating, fen_before, move_uci, move_san, best_uci,
                     eval_before, eval_after, acceptance_eval, continuation, notes
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     ver_id,
+                    job_id,
                     row["cand_id"],
                     row["game_id"],
                     row["move_id"],
@@ -288,12 +300,12 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
             )
 
         confirmed = conn.execute(
-            "SELECT COUNT(*) FROM verified_brilliants WHERE classification = ?",
-            (CLASSIFICATION_VERIFIED_BRILLIANT,),
+            "SELECT COUNT(*) FROM verified_brilliants WHERE job_id = ? AND classification = ?",
+            (job_id, CLASSIFICATION_VERIFIED_BRILLIANT),
         ).fetchone()[0]
         borderline = conn.execute(
-            "SELECT COUNT(*) FROM verified_brilliants WHERE classification = ?",
-            (CLASSIFICATION_BORDERLINE,),
+            "SELECT COUNT(*) FROM verified_brilliants WHERE job_id = ? AND classification = ?",
+            (job_id, CLASSIFICATION_BORDERLINE),
         ).fetchone()[0]
         brilliants = [
             dict(r)
@@ -305,10 +317,10 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
                 FROM verified_brilliants v
                 JOIN moves m ON v.move_id = m.id
                 JOIN games g ON v.game_id = g.id
-                WHERE v.classification = ?
+                WHERE v.job_id = ? AND v.classification = ?
                 ORDER BY g.date DESC
                 """,
-                (CLASSIFICATION_VERIFIED_BRILLIANT,),
+                (job_id, CLASSIFICATION_VERIFIED_BRILLIANT),
             ).fetchall()
         ]
 
@@ -331,6 +343,7 @@ def run_analysis_worker(job_id: str, username: Optional[str], mode: str, pgn: Op
     finally:
         if app_instance is not None:
             app_instance.close()
+        jobs_db.close()
 
 
 @app.get("/", response_class=HTMLResponse)
