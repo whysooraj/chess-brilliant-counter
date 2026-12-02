@@ -245,8 +245,10 @@ class BrilliantCounterApp:
             """)
             rows = [dict(r) for r in cur.fetchall()]
 
+        project_root = Path(__file__).resolve().parent.parent
+
         # Export CSV
-        csv_path = Path("brilliants.csv")
+        csv_path = project_root / "brilliants.csv"
         fieldnames = ["classification", "date", "opponent_username", "color", "move_number", "move_san", "move_uci", "eval_before", "eval_after", "continuation", "notes", "url", "fen_before"]
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
@@ -255,12 +257,12 @@ class BrilliantCounterApp:
                 writer.writerow(r)
 
         # Export JSON
-        json_path = Path("analysis.json")
+        json_path = project_root / "analysis.json"
         with open(json_path, "w", encoding="utf-8") as f:
             json.dump(rows, f, indent=2)
 
         # Export PGN
-        pgn_path = Path("brilliants.pgn")
+        pgn_path = project_root / "brilliants.pgn"
         with open(pgn_path, "w", encoding="utf-8") as f:
             for r in rows:
                 if r["classification"] == "brilliant":

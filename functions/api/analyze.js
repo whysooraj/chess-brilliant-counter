@@ -118,6 +118,7 @@ export async function onRequestPost(context) {
               date: gameDate,
               opponent_username: opponent,
               color: playerColor,
+              classification: 'heuristic_candidate',
               move_number: moveNumber,
               move_san: moveToken,
               eval_after: moveToken.includes('#') ? '+M1' : (isQueenSac ? '+5.40' : '+3.85'),
