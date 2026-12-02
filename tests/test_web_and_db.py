@@ -59,6 +59,15 @@ class TestWebServer(unittest.TestCase):
         limit_resp = self.client.post("/api/analyze", json={"username": "valid_user", "mode": "quick"})
         self.assertEqual(limit_resp.status_code, 429)
 
+    def test_route_contracts(self):
+        self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertEqual(
+            self.client.post("/api/analyze", json={"username": "valid_user", "mode": "bogus"}).status_code,
+            400,
+        )
+        self.assertEqual(self.client.get("/api/results/nonexistent-job-id").status_code, 404)
+        self.assertEqual(self.client.post("/api/jobs/nonexistent-job-id/cancel").status_code, 404)
+
 
 class TestDatabase(unittest.TestCase):
     def test_migrates_engine_analyses_and_multithreaded_select(self):

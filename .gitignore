@@ -9,3 +9,4 @@ data/*.db*
 data/archives/
 .wrangler/
 .DS_Store
+cloudflare-build/functions/
