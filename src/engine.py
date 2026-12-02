@@ -35,7 +35,7 @@ class StockfishEngine:
         if not os.path.exists(self.binary_path):
             raise FileNotFoundError(f"Stockfish binary not found at {self.binary_path}")
 
-        self.threads = threads
+        self.threads = min(threads, os.cpu_count() or 1)
         self.hash_mb = hash_mb
         self.engine_version = self._compute_engine_version(self.binary_path)
         self.engine: Optional[chess.engine.SimpleEngine] = None
