@@ -131,7 +131,9 @@ class BrilliantClassifier:
 
         for t_sq in target_squares:
             for a_sq in board.attackers(opp_color, t_sq):
-                cand_cap = chess.Move(a_sq, t_sq)
+                att_piece = board.piece_at(a_sq)
+                prom = chess.QUEEN if (att_piece and att_piece.piece_type == chess.PAWN and chess.square_rank(t_sq) in (0, 7)) else None
+                cand_cap = chess.Move(a_sq, t_sq, promotion=prom)
                 if cand_cap in board.legal_moves and cand_cap not in capture_moves_to_test:
                     capture_moves_to_test.append(cand_cap)
 

@@ -1,4 +1,5 @@
 import os
+import re
 import uuid
 import threading
 from typing import Dict, Any, List
@@ -163,8 +164,8 @@ def index(request: Request):
 @app.post("/api/analyze")
 def start_analysis(req: AnalysisRequest, background_tasks: BackgroundTasks):
     username = req.username.strip().lower()
-    if not username:
-        raise HTTPException(status_code=400, detail="Username is required")
+    if not re.fullmatch(r"[a-z0-9_-]{1,64}", username):
+        raise HTTPException(status_code=400, detail="Invalid username")
 
     job_id = str(uuid.uuid4())
     JOBS[job_id] = {

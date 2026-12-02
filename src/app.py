@@ -34,7 +34,7 @@ class BrilliantCounterApp:
         self.classifier = BrilliantClassifier(default_time=0.4, deep_time=1.5)
 
     def init_engine(self, threads: int = 4, hash_mb: int = 1024):
-        self.engine = StockfishEngine(threads=threads, hash_mb=hash_mb)
+        self.engine = StockfishEngine(threads=threads, hash_mb=hash_mb, db_conn=self.db.get_connection())
 
     def sync_games(self, limit_archives: int = None):
         archives = self.downloader.fetch_archives_list()
@@ -278,3 +278,4 @@ class BrilliantCounterApp:
     def close(self):
         if self.engine:
             self.engine.close()
+        self.db.close()

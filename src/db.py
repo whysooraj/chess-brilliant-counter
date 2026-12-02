@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS engine_analyses (
     nodes INTEGER,
     nps INTEGER,
     time_ms INTEGER,
+    multipv_data TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -125,6 +126,9 @@ class Database:
     def init_db(self):
         conn = self.get_connection()
         conn.executescript(SCHEMA)
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(engine_analyses)").fetchall()}
+        if "multipv_data" not in cols:
+            conn.execute("ALTER TABLE engine_analyses ADD COLUMN multipv_data TEXT")
         conn.commit()
 
     def insert_game(self, game_dict: Dict[str, Any]):
